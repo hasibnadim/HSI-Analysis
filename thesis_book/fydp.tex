@@ -1,0 +1,118 @@
+\documentclass[a4paper,11pt]{report}
+
+\usepackage{makeidx}
+\usepackage{url}
+\usepackage[square,sort,comma,numbers]{natbib}
+\usepackage{framed}
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage[noend,ruled,noline,linesnumbered,algochapter]{algorithm2e}
+\usepackage[linktoc=page]{hyperref}
+\usepackage[margin=3cm]{geometry}
+\usepackage{setspace} 
+\usepackage{fancyhdr}
+
+\graphicspath{{./}{./figures/}{./images/}}
+
+\pagestyle{fancy}
+\rhead{\nouppercase\leftmark}
+\lhead{\nouppercase\rightmark}
+
+\makeindex
+\onehalfspacing 
+
+\renewcommand*\contentsname{Table of Contents}
+
+\begin{document}
+
+\pagenumbering{roman}
+
+% Title Page
+\input{0.0.title.tex}
+\clearpage
+
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+% Declaration
+\phantomsection
+\addcontentsline{toc}{chapter}{Declaration}
+\input{0.1.dec.tex}
+\clearpage
+
+% Certificate
+\phantomsection
+\addcontentsline{toc}{chapter}{Certificate}
+\input{0.2.cer.tex}
+\clearpage
+
+% Acknowledgements
+\phantomsection
+\addcontentsline{toc}{chapter}{Acknowledgements}
+\input{0.3.ack.tex}
+\clearpage
+
+% Publication List
+\phantomsection
+\addcontentsline{toc}{chapter}{Publication List}
+\input{0.4.pub.tex}
+\clearpage
+
+% Table of Contents
+\phantomsection
+\tableofcontents
+\renewcommand{\contentsname}{Table of Contents}
+\addcontentsline{toc}{chapter}{Table of Contents}
+\clearpage
+
+% List of Abbreviations
+\phantomsection
+\addcontentsline{toc}{chapter}{List of Abbreviations}
+\input{abb.tex}
+\clearpage
+
+% List of Figures
+\phantomsection
+\addcontentsline{toc}{chapter}{List of Figures}
+\listoffigures
+\clearpage
+
+% List of Tables
+\phantomsection
+\addcontentsline{toc}{chapter}{List of Tables}
+\listoftables
+\clearpage
+
+% Abstract
+\phantomsection
+\addcontentsline{toc}{chapter}{Abstract}
+\input{0.5.abstract.tex}
+\clearpage
+
+% Main Body Chapters
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\renewcommand\bibname{References}
+
+\clearpage
+\phantomsection
+
+\input{1.intro.tex}
+\input{2.back.tex}
+\input{3.design.tex}
+\input{4.implementation.tex}
+\input{5.sic.tex}
+\input{6.conclusion.tex}
+
+% Bibliography
+\bibliographystyle{unsrt}
+\bibliography{fydp}
+\addcontentsline{toc}{chapter}{References}
+
+\end{document}
+

@@ -1,0 +1,22 @@
+{
+  "records": [
+    {
+      "Model / Pipeline": "Proposed ExtraTrees + PSO (IP)",
+      "Hardware Platform": "Standard CPU (95W)",
+      "Execution Latency": "31.20 seconds (0.0087 hrs)",
+      "Energy Consumed (kWh)": "0.000823",
+      "Carbon Emission (kg CO2)": "0.000552",
+      "Carbon Emission (grams CO2)": "0.55 g",
+      "Memory Footprint (MB)": "0.72 MB (95.5% reduction)"
+    },
+    {
+      "Model / Pipeline": "Baseline Deep Learning (3D-CNN / HybridSN)",
+      "Hardware Platform": "Dedicated GPU (250W)",
+      "Execution Latency": "9000.00 seconds (2.5000 hrs)",
+      "Energy Consumed (kWh)": "0.625000",
+      "Carbon Emission (kg CO2)": "0.418750",
+      "Carbon Emission (grams CO2)": "418.75 g",
+      "Memory Footprint (MB)": "16.04 MB (Full bands)"
+    }
+  ]
+}

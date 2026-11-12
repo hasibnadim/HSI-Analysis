@@ -1,0 +1,71 @@
+\relax 
+\citation{landgrebe2005signal}
+\citation{hughes1968mean}
+\citation{ahmed2021band}
+\citation{camps2006composite,ghamisi2017advances}
+\citation{roy2020hybridsn}
+\@writefile{toc}{\contentsline {section}{\numberline {I}Introduction}{1}{}\protected@file@percent }
+\citation{peng2005feature}
+\citation{kennedy1995particle}
+\@writefile{toc}{\contentsline {section}{\numberline {II}Proposed Methodology}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-A}}Phase 1: Spectral Correlation Band Segmentation}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-B}}Phase 2: Per-Segment Localized Dimensionality Reduction}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-C}}Phase 3: mRMR Information-Theoretic Pre-Selection}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-D}}Phase 4: Metaheuristic Swarm Feature Optimization}{2}{}\protected@file@percent }
+\citation{geurts2006extremely}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Overall operational workflow of the proposed multi-stage spatial-spectral HSI classification pipeline.}}{3}{}\protected@file@percent }
+\newlabel{fig:workflow}{{1}{3}{}{figure.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-E}}Phase 5: Spatial-Spectral Tensor Patching}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-F}}Phase 6: ExtraTrees Ensemble Classification}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {III}Experimental Evaluation and Discussion}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-A}}Benchmark Dataset and Experimental Protocol}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-B}}Study 1: Feature Extraction Paradigm Comparison}{3}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Feature Extraction Dimensionality Sweep (1 to 30 Components) across Multiple Classifiers on Indian Pines}}{3}{}\protected@file@percent }
+\newlabel{tab:study1}{{I}{3}{}{table.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Feature Extraction comparison (Global PCA, Segmented PCA, Global FA, Segmented FA) sweeping components from 1 to 30.}}{3}{}\protected@file@percent }
+\newlabel{fig:feat_comp}{{2}{3}{}{figure.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-C}}Study 2: Joint PCA $\times $ mRMR Interaction Landscapes}{4}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces 2D accuracy landscape: Segmented PCA components ($P$) $\times $ mRMR features ($K$) via 5-Fold Stratified CV.}}{4}{}\protected@file@percent }
+\newlabel{fig:heatmap_seg_pca}{{3}{4}{}{figure.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-D}}Study 3: Metaheuristic Optimizer Benchmark}{4}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Metaheuristic Optimizer Benchmark over 25 Optimization Epochs}}{4}{}\protected@file@percent }
+\newlabel{tab:opt_bench}{{II}{4}{}{table.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Convergence fitness trajectory comparing PSO with GA, GWO, and MFO over 25 optimization epochs.}}{4}{}\protected@file@percent }
+\newlabel{fig:convergence}{{4}{4}{}{figure.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-E}}Study 4: Spatial-Spectral Patch Scaling}{4}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Spatial Patch Window Size Scaling across Machine Learning Classifiers}}{4}{}\protected@file@percent }
+\newlabel{tab:patch_scale}{{III}{4}{}{table.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Spatial patch window scaling sensitivity ($W \in [1, 29]$) evaluated across ExtraTrees, Random Forest, SVM, and KNN.}}{4}{}\protected@file@percent }
+\newlabel{fig:patch_sweep}{{5}{4}{}{figure.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-F}}Study 5: Sample Efficiency Under Restricted Training Proportions}{4}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-G}}Study 6: Final Classifier Benchmark and Thematic Land-Cover Mapping}{4}{}\protected@file@percent }
+\citation{roy2020hybridsn}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Classification performance retention under restricted training sample proportions (5\% to 50\%).}}{5}{}\protected@file@percent }
+\newlabel{fig:sample_eff}{{6}{5}{}{figure.6}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces Final Classifier Comparison Benchmark on Indian Pines (5-Fold Stratified CV)}}{5}{}\protected@file@percent }
+\newlabel{tab:final_clfs}{{IV}{5}{}{table.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Normalized confusion matrix for the proposed pipeline (5-Fold CV).}}{5}{}\protected@file@percent }
+\newlabel{fig:cm}{{7}{5}{}{figure.7}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Thematic classification map of Indian Pines: (Left) Ground truth; (Right) Predicted map via 50/50 stratified train/test split.}}{5}{}\protected@file@percent }
+\newlabel{fig:map}{{8}{5}{}{figure.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-H}}Study 7: Architectural Cross-Ablation Analysis}{5}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {V}{\ignorespaces Comprehensive Architectural Cross-Ablation Study (5-Fold CV)}}{5}{}\protected@file@percent }
+\newlabel{tab:ablation}{{V}{5}{}{table.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-I}}Study 8: Computational Complexity and Green Computing Carbon Profiling}{5}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {VI}{\ignorespaces Computational Complexity, Energy Use, and Carbon Emissions Comparison}}{5}{}\protected@file@percent }
+\newlabel{tab:carbon}{{VI}{5}{}{table.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-J}}Dataset Generalization Roadmap: Pavia University and Salinas}{5}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {IV}Conclusion}{5}{}\protected@file@percent }
+\bibstyle{IEEEtran}
+\bibdata{references}
+\bibcite{landgrebe2005signal}{1}
+\bibcite{hughes1968mean}{2}
+\bibcite{ahmed2021band}{3}
+\bibcite{camps2006composite}{4}
+\bibcite{ghamisi2017advances}{5}
+\bibcite{roy2020hybridsn}{6}
+\bibcite{peng2005feature}{7}
+\bibcite{kennedy1995particle}{8}
+\bibcite{geurts2006extremely}{9}
+\@writefile{toc}{\contentsline {section}{References}{6}{}\protected@file@percent }
+\gdef \@abspage@last{6}

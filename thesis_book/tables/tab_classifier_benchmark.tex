@@ -1,0 +1,20 @@
+% -------------------------------------------------------------
+% Table: Classifier Comparison Benchmark (K-Fold Model Comparison)
+% -------------------------------------------------------------
+\begin{table}[htbp]
+\centering
+\caption{Performance Comparison of Diverse Machine Learning Classifiers (5-Fold Cross-Validation)}
+\label{tab:classifier_benchmark}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|l|c|c|c|c|c|c|c|}
+\hline
+\textbf{Classifier} & \textbf{OA (\%)} & \textbf{AA (\%)} & \textbf{Cohen $\kappa$} & \textbf{Precision (\%)} & \textbf{F1-Score (\%)} & \textbf{Train (s)} & \textbf{Test (s)} \\
+\hline
+\textbf{ExtraTrees (Proposed)} & \textbf{98.57 $\pm$ 0.70} & \textbf{97.08 $\pm$ 1.80} & \textbf{0.9837 $\pm$ 0.0080} & \textbf{99.32 $\pm$ 0.33} & \textbf{97.95 $\pm$ 1.26} & 1.7993 & 0.0462 \\
+RF & 98.14 $\pm$ 0.56 & 93.18 $\pm$ 4.60 & 0.9788 $\pm$ 0.0064 & 95.32 $\pm$ 3.44 & 93.99 $\pm$ 4.20 & 6.2328 & 0.0446 \\
+SVM & 99.74 $\pm$ 0.23 & 99.72 $\pm$ 0.26 & 0.9971 $\pm$ 0.0027 & 99.84 $\pm$ 0.15 & 99.78 $\pm$ 0.21 & 29.3732 & 8.8409 \\
+KNN & 96.11 $\pm$ 0.34 & 93.49 $\pm$ 2.44 & 0.9556 $\pm$ 0.0039 & 96.27 $\pm$ 2.50 & 94.56 $\pm$ 2.46 & 0.0169 & 0.4592 \\
+\hline
+\end{tabular}
+}
+\end{table}

@@ -1,0 +1,52 @@
+{
+  "records": [
+    {
+      "Train Ratio (%)": 5,
+      "Mean OA (%)": 88.38,
+      "Std OA (%)": 1.28,
+      "Mean AA (%)": 72.06,
+      "Mean Kappa": 0.8659,
+      "Mean F1 (%)": 77.04
+    },
+    {
+      "Train Ratio (%)": 10,
+      "Mean OA (%)": 93.83,
+      "Std OA (%)": 0.36,
+      "Mean AA (%)": 83.85,
+      "Mean Kappa": 0.9292,
+      "Mean F1 (%)": 88.02
+    },
+    {
+      "Train Ratio (%)": 15,
+      "Mean OA (%)": 96.5,
+      "Std OA (%)": 0.18,
+      "Mean AA (%)": 88.19,
+      "Mean Kappa": 0.9599,
+      "Mean F1 (%)": 91.55
+    },
+    {
+      "Train Ratio (%)": 20,
+      "Mean OA (%)": 97.82,
+      "Std OA (%)": 0.13,
+      "Mean AA (%)": 92.93,
+      "Mean Kappa": 0.9752,
+      "Mean F1 (%)": 95.23
+    },
+    {
+      "Train Ratio (%)": 25,
+      "Mean OA (%)": 98.19,
+      "Std OA (%)": 0.2,
+      "Mean AA (%)": 94.39,
+      "Mean Kappa": 0.9793,
+      "Mean F1 (%)": 96.33
+    },
+    {
+      "Train Ratio (%)": 50,
+      "Mean OA (%)": 99.56,
+      "Std OA (%)": 0.08,
+      "Mean AA (%)": 98.89,
+      "Mean Kappa": 0.995,
+      "Mean F1 (%)": 99.32
+    }
+  ]
+}

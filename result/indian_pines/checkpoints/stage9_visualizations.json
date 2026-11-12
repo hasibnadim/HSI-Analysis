@@ -1,0 +1,148 @@
+{
+  "records": [
+    {
+      "Class ID": 1,
+      "Class Name": "Alfalfa",
+      "Samples": 46,
+      "Accuracy (%)": 100.0,
+      "Precision (%)": 100.0,
+      "Recall (%)": 100.0,
+      "F1-Score (%)": 100.0
+    },
+    {
+      "Class ID": 2,
+      "Class Name": "Corn-notill",
+      "Samples": 1428,
+      "Accuracy (%)": 99.93,
+      "Precision (%)": 99.86,
+      "Recall (%)": 99.93,
+      "F1-Score (%)": 99.89
+    },
+    {
+      "Class ID": 3,
+      "Class Name": "Corn-mintill",
+      "Samples": 830,
+      "Accuracy (%)": 99.88,
+      "Precision (%)": 100.0,
+      "Recall (%)": 99.88,
+      "F1-Score (%)": 99.94
+    },
+    {
+      "Class ID": 4,
+      "Class Name": "Corn",
+      "Samples": 237,
+      "Accuracy (%)": 100.0,
+      "Precision (%)": 100.0,
+      "Recall (%)": 100.0,
+      "F1-Score (%)": 100.0
+    },
+    {
+      "Class ID": 5,
+      "Class Name": "Grass-pasture",
+      "Samples": 483,
+      "Accuracy (%)": 100.0,
+      "Precision (%)": 100.0,
+      "Recall (%)": 100.0,
+      "F1-Score (%)": 100.0
+    },
+    {
+      "Class ID": 6,
+      "Class Name": "Grass-trees",
+      "Samples": 730,
+      "Accuracy (%)": 100.0,
+      "Precision (%)": 100.0,
+      "Recall (%)": 100.0,
+      "F1-Score (%)": 100.0
+    },
+    {
+      "Class ID": 7,
+      "Class Name": "Grass-pasture-mowed",
+      "Samples": 28,
+      "Accuracy (%)": 100.0,
+      "Precision (%)": 100.0,
+      "Recall (%)": 100.0,
+      "F1-Score (%)": 100.0
+    },
+    {
+      "Class ID": 8,
+      "Class Name": "Hay-windrowed",
+      "Samples": 478,
+      "Accuracy (%)": 100.0,
+      "Precision (%)": 100.0,
+      "Recall (%)": 100.0,
+      "F1-Score (%)": 100.0
+    },
+    {
+      "Class ID": 9,
+      "Class Name": "Oats",
+      "Samples": 20,
+      "Accuracy (%)": 100.0,
+      "Precision (%)": 100.0,
+      "Recall (%)": 100.0,
+      "F1-Score (%)": 100.0
+    },
+    {
+      "Class ID": 10,
+      "Class Name": "Soybean-notill",
+      "Samples": 972,
+      "Accuracy (%)": 100.0,
+      "Precision (%)": 100.0,
+      "Recall (%)": 100.0,
+      "F1-Score (%)": 100.0
+    },
+    {
+      "Class ID": 11,
+      "Class Name": "Soybean-mintill",
+      "Samples": 2455,
+      "Accuracy (%)": 100.0,
+      "Precision (%)": 99.96,
+      "Recall (%)": 100.0,
+      "F1-Score (%)": 99.98
+    },
+    {
+      "Class ID": 12,
+      "Class Name": "Soybean-clean",
+      "Samples": 593,
+      "Accuracy (%)": 99.83,
+      "Precision (%)": 99.83,
+      "Recall (%)": 99.83,
+      "F1-Score (%)": 99.83
+    },
+    {
+      "Class ID": 13,
+      "Class Name": "Wheat",
+      "Samples": 205,
+      "Accuracy (%)": 100.0,
+      "Precision (%)": 100.0,
+      "Recall (%)": 100.0,
+      "F1-Score (%)": 100.0
+    },
+    {
+      "Class ID": 14,
+      "Class Name": "Woods",
+      "Samples": 1265,
+      "Accuracy (%)": 99.92,
+      "Precision (%)": 100.0,
+      "Recall (%)": 99.92,
+      "F1-Score (%)": 99.96
+    },
+    {
+      "Class ID": 15,
+      "Class Name": "Buildings-Grass-Trees-Drives",
+      "Samples": 386,
+      "Accuracy (%)": 99.74,
+      "Precision (%)": 99.74,
+      "Recall (%)": 99.74,
+      "F1-Score (%)": 99.74
+    },
+    {
+      "Class ID": 16,
+      "Class Name": "Stone-Steel-Towers",
+      "Samples": 93,
+      "Accuracy (%)": 98.92,
+      "Precision (%)": 98.92,
+      "Recall (%)": 98.92,
+      "F1-Score (%)": 98.92
+    }
+  ]
+}

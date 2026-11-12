@@ -1,0 +1,48 @@
+{
+  "records": [
+    {
+      "Classifier": "ExtraTrees",
+      "Overall Accuracy (OA %)": "98.57 \u00b1 0.70",
+      "Average Accuracy (AA %)": "97.08 \u00b1 1.80",
+      "Cohen Kappa": "0.9837 \u00b1 0.0080",
+      "Macro Precision (%)": "99.32 \u00b1 0.33",
+      "Macro Recall (%)": "97.08 \u00b1 1.80",
+      "Macro F1-Score (%)": "97.95 \u00b1 1.26",
+      "Avg Train Time (s)": "1.7993",
+      "Avg Test Time (s)": "0.0462"
+    },
+    {
+      "Classifier": "RF",
+      "Overall Accuracy (OA %)": "98.14 \u00b1 0.56",
+      "Average Accuracy (AA %)": "93.18 \u00b1 4.60",
+      "Cohen Kappa": "0.9788 \u00b1 0.0064",
+      "Macro Precision (%)": "95.32 \u00b1 3.44",
+      "Macro Recall (%)": "93.18 \u00b1 4.60",
+      "Macro F1-Score (%)": "93.99 \u00b1 4.20",
+      "Avg Train Time (s)": "6.2328",
+      "Avg Test Time (s)": "0.0446"
+    },
+    {
+      "Classifier": "SVM",
+      "Overall Accuracy (OA %)": "99.74 \u00b1 0.23",
+      "Average Accuracy (AA %)": "99.72 \u00b1 0.26",
+      "Cohen Kappa": "0.9971 \u00b1 0.0027",
+      "Macro Precision (%)": "99.84 \u00b1 0.15",
+      "Macro Recall (%)": "99.72 \u00b1 0.26",
+      "Macro F1-Score (%)": "99.78 \u00b1 0.21",
+      "Avg Train Time (s)": "29.3732",
+      "Avg Test Time (s)": "8.8409"
+    },
+    {
+      "Classifier": "KNN",
+      "Overall Accuracy (OA %)": "96.11 \u00b1 0.34",
+      "Average Accuracy (AA %)": "93.49 \u00b1 2.44",
+      "Cohen Kappa": "0.9556 \u00b1 0.0039",
+      "Macro Precision (%)": "96.27 \u00b1 2.50",
+      "Macro Recall (%)": "93.49 \u00b1 2.44",
+      "Macro F1-Score (%)": "94.56 \u00b1 2.46",
+      "Avg Train Time (s)": "0.0169",
+      "Avg Test Time (s)": "0.4592"
+    }
+  ]
+}

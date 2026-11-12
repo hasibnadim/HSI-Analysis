@@ -1,0 +1,101 @@
+\begin{thebibliography}{10}
+
+\bibitem{landgrebe2005signal}
+David~A Landgrebe.
+\newblock {\em Signal theory methods in multispectral remote sensing}.
+\newblock John Wiley \& Sons, 2005.
+
+\bibitem{hughes1968mean}
+Gordon Hughes.
+\newblock On the mean accuracy of statistical pattern recognizers.
+\newblock {\em IEEE Transactions on Information Theory}, 14(1):55--63, 1968.
+
+\bibitem{jolliffe2002principal}
+Ian~T Jolliffe.
+\newblock {\em Principal component analysis for special types of data}.
+\newblock Springer, 2002.
+
+\bibitem{ahmed2021band}
+Tanver Ahmed, Humayun Kabir, and Md~Mahbubur Rahman.
+\newblock Band correlation-based segmentation and spectral-spatial
+  classification of hyperspectral imagery.
+\newblock {\em Remote Sensing Applications: Society and Environment},
+  22:100512, 2021.
+
+\bibitem{peng2005feature}
+Hanchuan Peng, Fuhui Long, and Chris Ding.
+\newblock Feature selection based on mutual information criteria of
+  max-dependency, max-relevance, and min-redundancy.
+\newblock {\em IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  27(8):1226--1238, 2005.
+
+\bibitem{kennedy1995particle}
+James Kennedy and Russell Eberhart.
+\newblock Particle swarm optimization.
+\newblock In {\em Proceedings of ICNN'95-International Conference on Neural
+  Networks}, volume~4, pages 1942--1948. IEEE, 1995.
+
+\bibitem{holland1992adaptation}
+John~H Holland.
+\newblock {\em Adaptation in natural and artificial systems: an introductory
+  analysis with applications to biology, control, and artificial intelligence}.
+\newblock MIT press, 1992.
+
+\bibitem{mirjalili2014grey}
+Seyedali Mirjalili, Seyed~Mohammad Mirjalili, and Andrew Lewis.
+\newblock Grey wolf optimizer.
+\newblock {\em Advances in Engineering Software}, 69:46--61, 2014.
+
+\bibitem{mirjalili2015moth}
+Seyedali Mirjalili.
+\newblock Moth-flame optimization algorithm: A novel nature-inspired heuristic
+  paradigm.
+\newblock {\em Knowledge-Based Systems}, 89:228--249, 2015.
+
+\bibitem{camps2006composite}
+Gustavo Camps-Valls, Luis Gomez-Chova, Jordi Munoz-Mari, Joan Vila-Frances, and
+  Javier Calpe-Maravilla.
+\newblock Composite kernels for hyperspectral image classification.
+\newblock {\em IEEE Geoscience and Remote Sensing Letters}, 3(1):93--97, 2006.
+
+\bibitem{ghamisi2017advances}
+Pedram Ghamisi, Javier Plaza, Yushi Chen, Jun Li, and Antonio Plaza.
+\newblock Advances in spectral-spatial classification of hyperspectral images.
+\newblock {\em IEEE Geoscience and Remote Sensing Magazine}, 5(4):8--36, 2017.
+
+\bibitem{geurts2006extremely}
+Pierre Geurts, Damien Ernst, and Louis Wehenkel.
+\newblock Extremely randomized trees.
+\newblock {\em Machine Learning}, 63(1):3--42, 2006.
+
+\bibitem{breiman2001random}
+Leo Breiman.
+\newblock Random forests.
+\newblock {\em Machine Learning}, 45(1):5--32, 2001.
+
+\bibitem{cortes1995support}
+Corinna Cortes and Vladimir Vapnik.
+\newblock Support-vector networks.
+\newblock {\em Machine Learning}, 20(3):273--297, 1995.
+
+\bibitem{plaza2009recent}
+Antonio Plaza, Jon~Atli Benediktsson, Joseph~W Boardman, Jason Brazile, Lorenzo
+  Bruzzone, Gustavo Camps-Valls, Jocelyn Chanussot, Mathieu Fauvel, Paolo
+  Gamba, Anthony Gualtieri, et~al.
+\newblock Recent advances in techniques for hyperspectral image processing.
+\newblock {\em Remote Sensing of Environment}, 113:S110--S122, 2009.
+
+\bibitem{roy2020hybridsn}
+Swalpa~Kumar Roy, Gopal Krishna, Shiv~Ram Dubey, and Bidyut~B Chaudhuri.
+\newblock Hybridsn: Exploring 3-d--2-d cnn feature hierarchy for hyperspectral
+  image classification.
+\newblock {\em IEEE Geoscience and Remote Sensing Letters}, 17(2):277--281,
+  2020.
+
+\bibitem{baumgardner2015220}
+MF~Baumgardner, LL~Biehl, and DA~Landgrebe.
+\newblock 220 band aviris hyperspectral image data of june 12, 1992 indian pine
+  test site 3.
+\newblock {\em Purdue University Research Repository}, 10, 2015.
+
+\end{thebibliography}

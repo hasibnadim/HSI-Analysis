@@ -1,0 +1,80 @@
+\contentsline {chapter}{Declaration}{i}{section*.1}%
+\contentsline {chapter}{Certificate}{ii}{section*.2}%
+\contentsline {chapter}{Acknowledgements}{iii}{section*.3}%
+\contentsline {chapter}{Publication List}{iv}{section*.4}%
+\contentsline {chapter}{Table of Contents}{vii}{chapter*.7}%
+\contentsline {chapter}{List of Abbreviations}{viii}{section*.8}%
+\contentsline {chapter}{List of Figures}{ix}{section*.9}%
+\contentsline {chapter}{List of Tables}{xi}{section*.11}%
+\contentsline {chapter}{Abstract}{xii}{section*.13}%
+\contentsline {chapter}{\numberline {1}Introduction}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Thesis Overview}{1}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Motivation}{2}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Objectives}{3}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Methodology}{4}{section.1.4}%
+\contentsline {section}{\numberline {1.5}Thesis Outcomes}{4}{section.1.5}%
+\contentsline {section}{\numberline {1.6}Organization of the Report}{5}{section.1.6}%
+\contentsline {chapter}{\numberline {2}Background and Literature Review}{6}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Preliminaries of Hyperspectral Imaging}{6}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Dimensionality Reduction: Global vs. Segmented Approaches}{6}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Principal Component Analysis (PCA)}{7}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.2.2}Factor Analysis (FA)}{7}{subsection.2.2.2}%
+\contentsline {subsection}{\numberline {2.2.3}Segmented vs. Global Dimensionality Reduction}{7}{subsection.2.2.3}%
+\contentsline {section}{\numberline {2.3}Feature Selection Paradigms}{7}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Filter Methods and mRMR}{8}{subsection.2.3.1}%
+\contentsline {subsection}{\numberline {2.3.2}Wrapper Methods and Metaheuristic Optimization}{8}{subsection.2.3.2}%
+\contentsline {section}{\numberline {2.4}Spatial-Spectral Neighborhood Representation}{8}{section.2.4}%
+\contentsline {section}{\numberline {2.5}Supervised Machine Learning Classifiers}{9}{section.2.5}%
+\contentsline {section}{\numberline {2.6}Related Research}{9}{section.2.6}%
+\contentsline {section}{\numberline {2.7}Research Gap Analysis}{10}{section.2.7}%
+\contentsline {section}{\numberline {2.8}Summary}{10}{section.2.8}%
+\contentsline {chapter}{\numberline {3}System Architecture and Proposed Methodology}{11}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Requirement Analysis}{11}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}Functional Requirements}{11}{subsection.3.1.1}%
+\contentsline {subsection}{\numberline {3.1.2}Non-Functional Requirements}{12}{subsection.3.1.2}%
+\contentsline {section}{\numberline {3.2}System Architecture and Pipeline Workflow}{12}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Detailed Phase-Wise Mathematical Formulation}{12}{section.3.3}%
+\contentsline {subsection}{\numberline {3.3.1}Phase 1: Correlation-Based Band Segmentation}{12}{subsection.3.3.1}%
+\contentsline {subsection}{\numberline {3.3.2}Phase 2: Per-Segment Localized Dimensionality Reduction}{13}{subsection.3.3.2}%
+\contentsline {subsection}{\numberline {3.3.3}Phase 3: mRMR Information-Theoretic Pre-Selection}{14}{subsection.3.3.3}%
+\contentsline {subsection}{\numberline {3.3.4}Phase 4: Metaheuristic Feature Selection}{14}{subsection.3.3.4}%
+\contentsline {subsection}{\numberline {3.3.5}Phase 5: Spatial-Spectral Neighborhood Patch Extraction}{14}{subsection.3.3.5}%
+\contentsline {subsection}{\numberline {3.3.6}Phase 6: Classifier Training and Stratified Validation}{15}{subsection.3.3.6}%
+\contentsline {section}{\numberline {3.4}Tools and Technologies Used}{15}{section.3.4}%
+\contentsline {section}{\numberline {3.5}Work Division and Team Management}{16}{section.3.5}%
+\contentsline {section}{\numberline {3.6}Project Timeline and Milestone Schedule}{16}{section.3.6}%
+\contentsline {section}{\numberline {3.7}Summary}{17}{section.3.7}%
+\contentsline {chapter}{\numberline {4}Implementation and Experimental Results}{18}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Computational Setup and Environment Configuration}{18}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Benchmark Dataset: AVIRIS Indian Pines}{18}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Quantitative Performance Metrics}{19}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Study 1: Feature Extraction Paradigm Comparison (Global vs. Segmented)}{20}{section.4.4}%
+\contentsline {section}{\numberline {4.5}Study 2: Joint PCA $\times $ mRMR Interaction Landscapes and 1D Sensitivity}{22}{section.4.5}%
+\contentsline {section}{\numberline {4.6}Study 3: Metaheuristic Optimizer Benchmark and Cartesian Grid Sweep}{22}{section.4.6}%
+\contentsline {section}{\numberline {4.7}Study 4: Spatial-Spectral Patch Scaling and Best Wins Landscape}{27}{section.4.7}%
+\contentsline {section}{\numberline {4.8}Study 5: Sample Efficiency Under Restricted Training Proportions}{27}{section.4.8}%
+\contentsline {section}{\numberline {4.9}Study 6: Final Classifier Benchmark and Thematic Map Generation}{31}{section.4.9}%
+\contentsline {section}{\numberline {4.10}Study 7: Architectural Cross-Ablation Analysis}{33}{section.4.10}%
+\contentsline {section}{\numberline {4.11}Study 8: Computational Complexity and Green Computing Carbon Profiling}{34}{section.4.11}%
+\contentsline {section}{\numberline {4.12}Future Roadmap: Pavia University and Salinas Datasets Integration}{34}{section.4.12}%
+\contentsline {section}{\numberline {4.13}Summary}{34}{section.4.13}%
+\contentsline {chapter}{\numberline {5}Standards and Design Constraints}{35}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Compliance with Engineering Standards}{35}{section.5.1}%
+\contentsline {subsection}{\numberline {5.1.1}Software and Coding Standards}{35}{subsection.5.1.1}%
+\contentsline {subsection}{\numberline {5.1.2}Hardware and Interface Standards}{36}{subsection.5.1.2}%
+\contentsline {subsection}{\numberline {5.1.3}Data and Communication Standards}{36}{subsection.5.1.3}%
+\contentsline {section}{\numberline {5.2}Constraints and Limitations}{36}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}Economic Constraints}{36}{subsection.5.2.1}%
+\contentsline {subsection}{\numberline {5.2.2}Environmental Constraints and Green Computing Model}{36}{subsection.5.2.2}%
+\contentsline {subsection}{\numberline {5.2.3}Ethical Constraints}{37}{subsection.5.2.3}%
+\contentsline {subsection}{\numberline {5.2.4}Health and Safety Constraints}{37}{subsection.5.2.4}%
+\contentsline {subsection}{\numberline {5.2.5}Social and Societal Impact}{37}{subsection.5.2.5}%
+\contentsline {subsection}{\numberline {5.2.6}Sustainability}{37}{subsection.5.2.6}%
+\contentsline {section}{\numberline {5.3}Lifelong Learning and Personal Development}{38}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Cost-Benefit Analysis}{38}{section.5.4}%
+\contentsline {section}{\numberline {5.5}Summary}{39}{section.5.5}%
+\contentsline {chapter}{\numberline {6}Conclusion and Future Work}{40}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Summary of Contributions}{40}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Limitations}{41}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Future Work}{41}{section.6.3}%
+\contentsline {chapter}{References}{43}{chapter*.15}%

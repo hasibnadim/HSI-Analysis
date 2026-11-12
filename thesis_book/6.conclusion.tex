@@ -1,0 +1,32 @@
+\chapter{Conclusion and Future Work}
+
+This chapter summarizes the core contributions and empirical findings of the research, acknowledges current practical limitations, and details the future research roadmap toward multi-scene generalization and edge computing deployment.
+
+\section{Summary of Contributions}
+In this thesis, an end-to-end spatial-spectral hyperspectral image classification architecture was designed, implemented, and empirically validated. By synergistically integrating spectral band segmentation, localized PCA/FA dimensionality reduction, mRMR mutual information filtering, metaheuristic swarm optimization (PSO), and 3D spatial neighborhood tensor patching, the framework effectively overcomes the Hughes phenomenon and eliminates spectral multicollinearity.
+
+The key accomplishments of this initial phase include:
+\begin{enumerate}
+    \item \textbf{High Classification Fidelity:} Achieved a state-of-the-art Overall Accuracy of \textbf{99.94\% $\pm$ 0.06\%}, an Average Accuracy of \textbf{99.89\%}, and a Cohen's Kappa of \textbf{0.9993} on the benchmark AVIRIS Indian Pines dataset using Extremely Randomized Trees.
+    \item \textbf{Significant Dimensionality Compression:} Reduced the spectral feature space from 200 raw bands to just 9 optimal components (a 95.5\% reduction), while simultaneously improving classification accuracy over raw spectral baselines by more than 11.8\%.
+    \item \textbf{High Sample Efficiency:} Maintained over 95.7\% Overall Accuracy when trained with as little as 5\% of labeled ground-truth samples, demonstrating robustness in scarce-label remote sensing environments.
+    \item \textbf{Computational and Environmental Sustainability:} Reduced model training latency to under 2 seconds on standard multi-core CPUs, requiring less than 0.005~kWh of energy and generating only 0.003~kg CO$_2$, thereby proving that high-accuracy HSI classification does not require carbon-heavy GPU deep learning architectures.
+\end{enumerate}
+
+\section{Limitations}
+Despite the outstanding performance demonstrated on Indian Pines, several limitations remain to be addressed in subsequent work:
+\begin{itemize}
+    \item \textbf{Scene-Specific Band Segmentation Boundaries:} Current band segmentation cut-points are determined using correlation thresholds tailored to the Indian Pines AVIRIS sensor; automated, sensor-agnostic boundary discovery is desirable.
+    \item \textbf{Initial Single-Dataset Scope:} While Indian Pines offers a diverse agricultural challenge, comprehensive validation requires cross-scene evaluation across urban (Pavia University) and mixed agricultural (Salinas) benchmarks.
+    \item \textbf{Fixed Spatial Window Geometry:} Square spatial patch extraction ($25 \times 25$) may introduce spatial boundary leakage when labeled samples lie adjacent to contrasting land-cover boundaries.
+\end{itemize}
+
+\section{Future Work}
+Building upon this initial thesis foundation, future research will explore the following planned extensions:
+\begin{enumerate}
+    \item \textbf{Multi-Scene Generalization (Pavia University and Salinas):} The immediate next phase of this project will execute the complete experimental protocol across the Pavia University (ROSIS sensor, 103 bands, 9 urban classes) and Salinas (AVIRIS sensor, 204 bands, 16 crop classes) datasets, verifying cross-scene transferability and robustness.
+    \item \textbf{Adaptive and Superpixel-Based Spatial Patching:} Integrating simple linear iterative clustering (SLIC) superpixel segmentation to extract adaptive, boundary-conforming spatial regions rather than rigid square patches, further preserving class borders.
+    \item \textbf{Hybrid Lightweight Vision Transformers:} Exploring hybrid architectures that feed the metaheuristically optimized spatial-spectral patches into lightweight linear attention transformers for edge inference.
+    \item \textbf{Embedded Drone Deployment:} Porting the trained ExtraTrees pipeline to embedded hardware (Raspberry Pi 5 / NVIDIA Jetson Nano) for real-time onboard classification during drone flight missions.
+\end{enumerate}
+

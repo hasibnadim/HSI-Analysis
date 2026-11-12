@@ -1,0 +1,47 @@
+% =============================================================
+% LaTeX Snippets for All Experimental Figures
+% You can either copy-paste these into your chapter or \input them!
+% =============================================================
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/IP_sensitivity_curves.png}
+\caption{Impact of spatial patch window size on classification metrics (OA, AA, Cohen's Kappa, and F1-Score). Notice the peak at $25\times 25$.}
+\label{fig:sensitivity_curve}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/IP_optimizer_convergence.png}
+\caption{Convergence fitness trajectory comparing PSO with GA, GWO, ACO, and WOA over 20 iterations.}
+\label{fig:optimizer_convergence}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/IP_sample_efficiency_curve.png}
+\caption{Classification performance retention under restricted training sample proportions (5\% to 80\%).}
+\label{fig:sample_efficiency}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/IP_per_class_metrics_barchart.png}
+\caption{Per-class precision, recall, and F1-score across all 16 Indian Pines land-cover classes.}
+\label{fig:per_class_barchart}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/IP_confusion_matrix.png}
+\caption{Normalized confusion matrix for the proposed pipeline on the Indian Pines test set.}
+\label{fig:confusion_matrix}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/IP_classification_map.png}
+\caption{Visual classification maps: (Left) Ground truth land-cover labels; (Right) Full predicted classification thematic map.}
+\label{fig:classification_map}
+\end{figure}
+

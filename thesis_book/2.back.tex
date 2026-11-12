@@ -1,0 +1,113 @@
+\chapter{Background and Literature Review}
+
+This chapter establishes the theoretical foundations of hyperspectral imaging, examines the principles of dimensionality reduction and feature selection, surveys related academic literature, and presents a structured gap analysis motivating the proposed framework.
+
+\section{Preliminaries of Hyperspectral Imaging}
+Hyperspectral Imaging (HSI) combines optical spectroscopy with two-dimensional spatial imaging, generating a three-dimensional data hypercube $\mathbf{X} \in \mathbb{R}^{H \times W \times B}$, where $H$ and $W$ denote spatial height and width, and $B$ represents the number of contiguous spectral channels \cite{landgrebe2005signal}. Each spatial pixel coordinate $(i, j)$ contains a continuous spectral reflectance vector $\mathbf{x}_{i, j} \in \mathbb{R}^B$ that serves as an optical ``fingerprint'' corresponding to the physical and chemical composition of the ground material.
+
+While the presence of hundreds of spectral channels enables discrimination of subtle land-cover categories, adjacent bands frequently exhibit correlation coefficients exceeding 0.95 due to sensor overlap and continuous atmospheric transmission windows. This high dimensionality causes the Hughes phenomenon \cite{hughes1968mean}: as dimensionality increases with fixed training samples $N$, the parameter space expands exponentially, causing supervised classifiers to severely overfit. Consequently, dimensionality reduction and feature selection are non-negotiable prerequisites in HSI processing.
+
+\section{Dimensionality Reduction: Global vs. Segmented Approaches}
+Dimensionality reduction transforms the original high-dimensional space $\mathbb{R}^B$ into a lower-dimensional representation $\mathbb{R}^d$ ($d \ll B$). 
+
+\subsection{Principal Component Analysis (PCA)}
+Principal Component Analysis (PCA) computes an orthogonal projection that maximizes the variance of projected samples \cite{jolliffe2002principal}. Given zero-mean centered spectral data $\mathbf{X} \in \mathbb{R}^{N \times B}$, PCA diagonalizes the empirical sample covariance matrix $\boldsymbol{\Sigma} = \frac{1}{N} \mathbf{X}^T \mathbf{X}$:
+\begin{equation}
+    \boldsymbol{\Sigma} \mathbf{v}_i = \lambda_i \mathbf{v}_i, \quad i = 1, 2, \dots, B
+\end{equation}
+where $\lambda_1 \ge \lambda_2 \ge \dots \ge \lambda_B \ge 0$ are the sorted eigenvalues, and $\mathbf{v}_i$ are the corresponding orthonormal eigenvectors. The first $d$ eigenvectors form the projection transformation $\mathbf{W}_d = [\mathbf{v}_1, \dots, \mathbf{v}_d] \in \mathbb{R}^{B \times d}$.
+
+\subsection{Factor Analysis (FA)}
+Factor Analysis assumes that observed spectral bands are linear combinations of a smaller set of unobserved latent factors plus independent Gaussian noise:
+\begin{equation}
+    \mathbf{x} = \boldsymbol{\mu} + \mathbf{L} \mathbf{f} + \boldsymbol{\epsilon}
+\end{equation}
+where $\mathbf{L} \in \mathbb{R}^{B \times d}$ is the factor loading matrix, $\mathbf{f} \sim \mathcal{N}(\mathbf{0}, \mathbf{I}_d)$ are the common latent factors, and $\boldsymbol{\epsilon} \sim \mathcal{N}(\mathbf{0}, \boldsymbol{\Psi})$ is the unique variance specific to each individual band. Unlike PCA, which models total variance, FA isolates common variance from band-specific sensor noise.
+
+\subsection{Segmented vs. Global Dimensionality Reduction}
+Conventional global dimensionality reduction applies PCA or FA across all $B$ bands simultaneously. However, because dominant variance across the entire spectrum is dominated by broad illumination variations and continuous solar reflectance curves, global projection frequently discards localized narrow-band absorption features (e.g., chlorophyll absorption valleys or narrow mineral absorption bands). 
+
+Segmented dimensionality reduction \cite{ahmed2021band} partitions the contiguous spectrum into $M$ disjoint spectral sub-regions $\{ \mathcal{R}_1, \mathcal{R}_2, \dots, \mathcal{R}_M \}$ along high inter-band correlation boundaries. Localized dimensionality reduction is executed independently within each region:
+\begin{equation}
+    \mathbf{Z}_m = \text{Extract}(\mathcal{R}_m, P), \quad m = 1, 2, \dots, M
+\end{equation}
+The extracted components are then concatenated along the spectral axis: $\mathbf{Z} = [\mathbf{Z}_1, \dots, \mathbf{Z}_M] \in \mathbb{R}^{H \times W \times (M \times P)}$. This localized strategy guarantees that significant spectral variations within each distinct spectral domain are faithfully preserved.
+
+\section{Feature Selection Paradigms}
+Feature selection isolates an optimal subset of features without altering their physical interpretation. Methodologies are categorized into filter, wrapper, and embedded strategies.
+
+\subsection{Filter Methods and mRMR}
+Filter techniques rank features using statistical or information-theoretic metrics independent of any learning algorithm. The Minimum Redundancy Maximum Relevance (mRMR) algorithm proposed by Peng et al. \cite{peng2005feature} optimizes two complementary objectives based on Mutual Information (MI):
+\begin{equation}
+    I(x; y) = \iint p(x, y) \log \frac{p(x, y)}{p(x) p(y)} \, dx \, dy
+\end{equation}
+Given candidate feature set $\mathcal{F}$ and class labels $C$, mRMR maximizes the relevance $V$ with the target class while minimizing redundancy $W$ among selected features $\mathcal{S}$:
+\begin{equation}
+    \max_{\mathcal{S}} \left[ \frac{1}{|\mathcal{S}|} \sum_{f_i \in \mathcal{S}} I(f_i; C) - \frac{1}{|\mathcal{S}|^2} \sum_{f_i, f_j \in \mathcal{S}} I(f_i; f_j) \right]
+\end{equation}
+Features are greedily selected one by one, ensuring high discriminative power with minimal mutual redundancy.
+
+\subsection{Wrapper Methods and Metaheuristic Optimization}
+Wrapper techniques evaluate feature subsets using an actual learning model's cross-validation performance. Because evaluating all $2^K$ feature subsets is NP-hard, nature-inspired metaheuristics provide effective approximate global search:
+\begin{itemize}
+    \item \textbf{Particle Swarm Optimization (PSO):} Inspired by the collective flocking of birds \cite{kennedy1995particle}. Particles update position $\mathbf{x}_i$ and velocity $\mathbf{v}_i$ guided by personal historical best $\mathbf{p}_i$ and global swarm best $\mathbf{g}^*$:
+    \begin{align}
+        \mathbf{v}_i^{t+1} &= w \mathbf{v}_i^t + c_1 r_1 (\mathbf{p}_i^t - \mathbf{x}_i^t) + c_2 r_2 (\mathbf{g}^{*t} - \mathbf{x}_i^t) \\
+        \mathbf{x}_i^{t+1} &= \mathbf{x}_i^t + \mathbf{v}_i^{t+1}
+    \end{align}
+    \item \textbf{Genetic Algorithm (GA):} Mimics Darwinian natural selection through reproduction, crossover, and random mutation \cite{holland1992adaptation}.
+    \item \textbf{Grey Wolf Optimizer (GWO):} Models the social hunting hierarchy ($\alpha$, $\beta$, $\delta$, $\omega$) and encircling behavior of grey wolves \cite{mirjalili2014grey}.
+    \item \textbf{Moth-Flame Optimization (MFO):} Models the transverse orientation navigation mechanism of moths spiraling toward light flames \cite{mirjalili2015moth}.
+\end{itemize}
+
+\section{Spatial-Spectral Neighborhood Representation}
+Early HSI classification techniques relied exclusively on pixel-wise spectral vectors, ignoring spatial context and resulting in noisy, salt-and-pepper classification maps. Spatial-spectral modeling exploits the spatial coherence of geographic terrain \cite{camps2006composite, ghamisi2017advances}. For each pixel $(r, c)$, a symmetrical 3D cube of spatial window size $W \times W$ centered at $(r, c)$ is extracted:
+\begin{equation}
+    \mathcal{P}(r, c) = \mathbf{X}\left[ r - \frac{W-1}{2} : r + \frac{W-1}{2}, \; c - \frac{W-1}{2} : c + \frac{W-1}{2}, \; : \right]
+\end{equation}
+Flattening this spatial-spectral patch yields a feature vector of dimension $W \times W \times C$, capturing rich contextual patterns alongside spectral profiles.
+
+\section{Supervised Machine Learning Classifiers}
+To classify the extracted spatial-spectral representations, ensemble tree-based models and kernel machines are considered:
+\begin{itemize}
+    \item \textbf{Extremely Randomized Trees (ExtraTrees):} Ensembles randomized decision trees where cut-points are chosen completely at random for each candidate feature \cite{geurts2006extremely}. This extreme randomization minimizes model variance, suppresses overfitting, and achieves superior training speeds compared to standard Random Forest.
+    \item \textbf{Random Forest (RF):} Builds an ensemble of de-correlated decision trees via bootstrap bagging and random feature subsampling \cite{breiman2001random}.
+    \item \textbf{Support Vector Machines (SVM):} Constructs maximum-margin hyperplanes in high-dimensional reproducing kernel Hilbert spaces using Radial Basis Function (RBF) kernels \cite{cortes1995support}.
+    \item \textbf{K-Nearest Neighbors (KNN):} Non-parametric instance-based classifier assigning class labels based on majority voting among the $k$ nearest Euclidean neighbors.
+\end{itemize}
+
+\section{Related Research}
+Substantial research has focused on resolving the spectral redundancy and spatial modeling in HSI:
+Plaza et al. \cite{plaza2009recent} provided a seminal overview of spectral-spatial approaches, emphasizing the necessity of integrating mathematical morphology or spatial neighborhoods with spectral vectors. 
+Roy et al. \cite{roy2020hybridsn} proposed HybridSN, cascading 3D-CNNs and 2D-CNNs to learn spatial-spectral features automatically. While HybridSN achieves high accuracy, its computational burden, reliance on high-end GPUs, and extensive training latency hinder practical deployment.
+Ahmed et al. \cite{ahmed2021band} explored correlation-based spectral segmentation combined with simple classifiers, showing that partitioning hyperspectral bands improves class separability while keeping models lightweight. However, prior works rarely explore the non-linear interaction between localized extraction, information-theoretic filtering, metaheuristic subset selection, and spatial scaling in an integrated Cartesian framework.
+
+\section{Research Gap Analysis}
+Table~\ref{tab:gap_analysis} summarizes the limitations identified in prior works and details how the proposed framework addresses them.
+
+\begin{table}[htbp]
+\centering
+\caption{Comparative Research Gap Analysis in Hyperspectral Image Classification}
+\label{tab:gap_analysis}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|p{3.5cm}|p{4.5cm}|p{4.5cm}|p{4.5cm}|}
+\hline
+\textbf{Existing Work} & \textbf{Limitations} & \textbf{Identified Gap} & \textbf{Proposed Solution} \\
+\hline
+Standard Global PCA / FA \cite{jolliffe2002principal} & Smears subtle localized absorption bands across the global spectrum; treats noise and signal uniformly. & Inability to preserve localized diagnostic spectral absorption dips across distinct spectral regimes. & Correlation-based spectral segmentation isolating distinct contiguous physical regions before PCA/FA. \\
+\hline
+Pure Filter Feature Selection (e.g., standalone mRMR) \cite{peng2005feature} & Ranks features individually or in pairs without accounting for non-linear downstream classifier feedback. & Suboptimal feature subsets that miss high-order combinatorial feature interactions. & Hybrid cascade: mRMR pre-filters candidate features, followed by metaheuristic (PSO) wrapper search. \\
+\hline
+Pure Wrapper Metaheuristics (e.g., GA/PSO over all bands) & Massive search space ($2^B$, $B > 200$); extreme computational latency and risk of stagnation. & Combinatorial explosion making convergence slow and impractical on raw spectral cubes. & Reducing search space to top $K$ features via mRMR before launching swarm optimization. \\
+\hline
+Pixel-wise Spectral Classification & Disregards spatial correlation; produces noisy, salt-and-pepper classification maps. & Lack of contextual spatial boundary and texture modeling. & 3D spatial-spectral neighborhood tensor patch extraction ($25 \times 25$) capturing local contextual semantics. \\
+\hline
+Deep Learning 3D/2D CNNs (e.g., HybridSN) \cite{roy2020hybridsn} & Heavy GPU requirements, slow training latencies, prone to overfitting with small labeled sample sizes, high carbon emissions. & Lack of lightweight, green computing solutions deployable on low-power edge remote sensing platforms. & Lightweight ExtraTrees ensemble achieving $>99.9\%$ OA with $<2$~s training latency and ultra-low carbon footprint. \\
+\hline
+\end{tabular}%
+}
+\end{table}
+
+\section{Summary}
+This chapter reviewed the physical and mathematical fundamentals of hyperspectral imaging, contrasted global versus segmented dimensionality reduction, detailed filter and wrapper feature selection paradigms, and examined spatial-spectral neighborhood modeling. The identified research gaps highlight the urgent need for a cohesive, computationally efficient spatial-spectral pipeline that preserves localized spectral characteristics while eliminating combinatorial search overhead. The next chapter presents the complete system architecture and detailed mathematical formulation of the proposed methodology.
+
