@@ -1,0 +1,148 @@
+{
+  "records": [
+    {
+      "Class ID": 1,
+      "Class Name": "Brocoli_green_weeds_1",
+      "Samples": 2009,
+      "Accuracy (%)": 100.0,
+      "Precision (%)": 100.0,
+      "Recall (%)": 100.0,
+      "F1-Score (%)": 100.0
+    },
+    {
+      "Class ID": 2,
+      "Class Name": "Brocoli_green_weeds_2",
+      "Samples": 3726,
+      "Accuracy (%)": 100.0,
+      "Precision (%)": 100.0,
+      "Recall (%)": 100.0,
+      "F1-Score (%)": 100.0
+    },
+    {
+      "Class ID": 3,
+      "Class Name": "Fallow",
+      "Samples": 1976,
+      "Accuracy (%)": 100.0,
+      "Precision (%)": 100.0,
+      "Recall (%)": 100.0,
+      "F1-Score (%)": 100.0
+    },
+    {
+      "Class ID": 4,
+      "Class Name": "Fallow_rough_plow",
+      "Samples": 1394,
+      "Accuracy (%)": 100.0,
+      "Precision (%)": 100.0,
+      "Recall (%)": 100.0,
+      "F1-Score (%)": 100.0
+    },
+    {
+      "Class ID": 5,
+      "Class Name": "Fallow_smooth",
+      "Samples": 2678,
+      "Accuracy (%)": 100.0,
+      "Precision (%)": 100.0,
+      "Recall (%)": 100.0,
+      "F1-Score (%)": 100.0
+    },
+    {
+      "Class ID": 6,
+      "Class Name": "Stubble",
+      "Samples": 3959,
+      "Accuracy (%)": 100.0,
+      "Precision (%)": 100.0,
+      "Recall (%)": 100.0,
+      "F1-Score (%)": 100.0
+    },
+    {
+      "Class ID": 7,
+      "Class Name": "Celery",
+      "Samples": 3579,
+      "Accuracy (%)": 100.0,
+      "Precision (%)": 100.0,
+      "Recall (%)": 100.0,
+      "F1-Score (%)": 100.0
+    },
+    {
+      "Class ID": 8,
+      "Class Name": "Grapes_untrained",
+      "Samples": 11271,
+      "Accuracy (%)": 100.0,
+      "Precision (%)": 99.89,
+      "Recall (%)": 100.0,
+      "F1-Score (%)": 99.95
+    },
+    {
+      "Class ID": 9,
+      "Class Name": "Soil_vinyard_develop",
+      "Samples": 6203,
+      "Accuracy (%)": 100.0,
+      "Precision (%)": 100.0,
+      "Recall (%)": 100.0,
+      "F1-Score (%)": 100.0
+    },
+    {
+      "Class ID": 10,
+      "Class Name": "Corn_senesced_green_weeds",
+      "Samples": 3278,
+      "Accuracy (%)": 100.0,
+      "Precision (%)": 100.0,
+      "Recall (%)": 100.0,
+      "F1-Score (%)": 100.0
+    },
+    {
+      "Class ID": 11,
+      "Class Name": "Lettuce_romaine_4wk",
+      "Samples": 1068,
+      "Accuracy (%)": 100.0,
+      "Precision (%)": 100.0,
+      "Recall (%)": 100.0,
+      "F1-Score (%)": 100.0
+    },
+    {
+      "Class ID": 12,
+      "Class Name": "Lettuce_romaine_5wk",
+      "Samples": 1927,
+      "Accuracy (%)": 100.0,
+      "Precision (%)": 100.0,
+      "Recall (%)": 100.0,
+      "F1-Score (%)": 100.0
+    },
+    {
+      "Class ID": 13,
+      "Class Name": "Lettuce_romaine_6wk",
+      "Samples": 916,
+      "Accuracy (%)": 100.0,
+      "Precision (%)": 100.0,
+      "Recall (%)": 100.0,
+      "F1-Score (%)": 100.0
+    },
+    {
+      "Class ID": 14,
+      "Class Name": "Lettuce_romaine_7wk",
+      "Samples": 1070,
+      "Accuracy (%)": 100.0,
+      "Precision (%)": 100.0,
+      "Recall (%)": 100.0,
+      "F1-Score (%)": 100.0
+    },
+    {
+      "Class ID": 15,
+      "Class Name": "Vinyard_untrained",
+      "Samples": 7268,
+      "Accuracy (%)": 99.83,
+      "Precision (%)": 100.0,
+      "Recall (%)": 99.83,
+      "F1-Score (%)": 99.92
+    },
+    {
+      "Class ID": 16,
+      "Class Name": "Vinyard_vertical_trellis",
+      "Samples": 1807,
+      "Accuracy (%)": 100.0,
+      "Precision (%)": 100.0,
+      "Recall (%)": 100.0,
+      "F1-Score (%)": 100.0
+    }
+  ]
+}

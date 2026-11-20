@@ -1,0 +1,25 @@
+% -------------------------------------------------------------
+% Table: Comprehensive Architectural Cross-Ablation Study (5-Fold CV)
+% -------------------------------------------------------------
+\begin{table}[htbp]
+\centering
+\caption{Comprehensive Architectural Cross-Ablation Study (5-Fold Cross-Validation)}
+\label{tab:ablation_study}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|l|c|c|c|c|c|c|}
+\hline
+\textbf{Pipeline Configuration} & \textbf{Features} & \textbf{Spatial Window} & \textbf{OA (\%)} & \textbf{AA (\%)} & \textbf{Cohen $\kappa$} & \textbf{F1-Score (\%)} \\
+\hline
+Baseline 1: Raw Spectral (Pixel-wise) & 204 & 1$\times$1 (Pixel-wise) & 95.18 $\pm$ 0.14 & 97.58 & 0.9462 & 97.66 \\
+Baseline 2: Global FA (15) & 15 & 1$\times$1 (Pixel-wise) & 96.41 $\pm$ 0.01 & 98.24 & 0.9600 & 98.36 \\
+Baseline 3: Global PCA (15) & 15 & 1$\times$1 (Pixel-wise) & 96.09 $\pm$ 0.20 & 98.09 & 0.9564 & 98.19 \\
+Baseline 4: Segmented FA (30) & 40 & 1$\times$1 (Pixel-wise) & 95.73 $\pm$ 0.16 & 97.91 & 0.9524 & 98.04 \\
+Baseline 5: Segmented PCA (30) & 40 & 1$\times$1 (Pixel-wise) & 96.19 $\pm$ 0.20 & 98.14 & 0.9575 & 98.26 \\
+Baseline 6: Seg-PCA + mRMR (15) & 15 & 1$\times$1 (Pixel-wise) & 96.05 $\pm$ 0.15 & 98.14 & 0.9559 & 98.21 \\
+Baseline 7: Seg-PCA + mRMR + PSO (8) & 8 & 1$\times$1 (Pixel-wise) & 95.16 $\pm$ 0.07 & 97.57 & 0.9461 & 97.65 \\
+Baseline 8: Seg-PCA + mRMR + PSO + Patch(5$\times$5) & 8 & 5$\times$5 Spatial Patch & 97.59 $\pm$ 0.11 & 98.99 & 0.9732 & 99.06 \\
+\textbf{Proposed: Seg-PCA + mRMR + PSO + Patch(25$\times$25)} & \textbf{8} & \textbf{25$\times$25 Spatial Patch} & \textbf{99.98 $\pm$ 0.02} & \textbf{99.99} & \textbf{0.9998} & \textbf{99.99} \\
+\hline
+\end{tabular}
+}
+\end{table}

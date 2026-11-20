@@ -1,0 +1,94 @@
+{
+  "records": [
+    {
+      "Window Size": "1x1",
+      "W_dim": 1,
+      "Features": 9,
+      "ExtraTrees OA (%)": 91.71,
+      "RF OA (%)": 91.34,
+      "SVM OA (%)": 92.34,
+      "KNN OA (%)": 89.2
+    },
+    {
+      "Window Size": "3x3",
+      "W_dim": 3,
+      "Features": 81,
+      "ExtraTrees OA (%)": 96.49,
+      "RF OA (%)": 95.66,
+      "SVM OA (%)": 96.74,
+      "KNN OA (%)": 94.23
+    },
+    {
+      "Window Size": "5x5",
+      "W_dim": 5,
+      "Features": 225,
+      "ExtraTrees OA (%)": 97.77,
+      "RF OA (%)": 96.86,
+      "SVM OA (%)": 97.31,
+      "KNN OA (%)": 95.6
+    },
+    {
+      "Window Size": "7x7",
+      "W_dim": 7,
+      "Features": 441,
+      "ExtraTrees OA (%)": 98.4,
+      "RF OA (%)": 97.57,
+      "SVM OA (%)": 98.06,
+      "KNN OA (%)": 94.8
+    },
+    {
+      "Window Size": "9x9",
+      "W_dim": 9,
+      "Features": 729,
+      "ExtraTrees OA (%)": 98.71,
+      "RF OA (%)": 97.69,
+      "SVM OA (%)": 98.17,
+      "KNN OA (%)": 94.17
+    },
+    {
+      "Window Size": "13x13",
+      "W_dim": 13,
+      "Features": 1521,
+      "ExtraTrees OA (%)": 98.94,
+      "RF OA (%)": 98.54,
+      "SVM OA (%)": 98.0,
+      "KNN OA (%)": 93.14
+    },
+    {
+      "Window Size": "17x17",
+      "W_dim": 17,
+      "Features": 2601,
+      "ExtraTrees OA (%)": 99.0,
+      "RF OA (%)": 98.49,
+      "SVM OA (%)": 98.06,
+      "KNN OA (%)": 91.6
+    },
+    {
+      "Window Size": "21x21",
+      "W_dim": 21,
+      "Features": 3969,
+      "ExtraTrees OA (%)": 98.71,
+      "RF OA (%)": 98.54,
+      "SVM OA (%)": 98.23,
+      "KNN OA (%)": 90.14
+    },
+    {
+      "Window Size": "25x25",
+      "W_dim": 25,
+      "Features": 5625,
+      "ExtraTrees OA (%)": 99.11,
+      "RF OA (%)": 98.91,
+      "SVM OA (%)": 98.0,
+      "KNN OA (%)": 89.66
+    },
+    {
+      "Window Size": "29x29",
+      "W_dim": 29,
+      "Features": 7569,
+      "ExtraTrees OA (%)": 98.97,
+      "RF OA (%)": 98.69,
+      "SVM OA (%)": 98.14,
+      "KNN OA (%)": 89.0
+    }
+  ]
+}

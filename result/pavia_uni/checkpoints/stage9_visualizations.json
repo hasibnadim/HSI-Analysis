@@ -1,0 +1,85 @@
+{
+  "records": [
+    {
+      "Class ID": 1,
+      "Class Name": "Asphalt",
+      "Samples": 6631,
+      "Accuracy (%)": 100.0,
+      "Precision (%)": 99.94,
+      "Recall (%)": 100.0,
+      "F1-Score (%)": 99.97
+    },
+    {
+      "Class ID": 2,
+      "Class Name": "Meadows",
+      "Samples": 18649,
+      "Accuracy (%)": 100.0,
+      "Precision (%)": 99.99,
+      "Recall (%)": 100.0,
+      "F1-Score (%)": 99.99
+    },
+    {
+      "Class ID": 3,
+      "Class Name": "Gravel",
+      "Samples": 2099,
+      "Accuracy (%)": 99.9,
+      "Precision (%)": 99.95,
+      "Recall (%)": 99.9,
+      "F1-Score (%)": 99.93
+    },
+    {
+      "Class ID": 4,
+      "Class Name": "Trees",
+      "Samples": 3064,
+      "Accuracy (%)": 99.87,
+      "Precision (%)": 100.0,
+      "Recall (%)": 99.87,
+      "F1-Score (%)": 99.93
+    },
+    {
+      "Class ID": 5,
+      "Class Name": "Painted metal sheets",
+      "Samples": 1345,
+      "Accuracy (%)": 100.0,
+      "Precision (%)": 100.0,
+      "Recall (%)": 100.0,
+      "F1-Score (%)": 100.0
+    },
+    {
+      "Class ID": 6,
+      "Class Name": "Bare Soil",
+      "Samples": 5029,
+      "Accuracy (%)": 100.0,
+      "Precision (%)": 100.0,
+      "Recall (%)": 100.0,
+      "F1-Score (%)": 100.0
+    },
+    {
+      "Class ID": 7,
+      "Class Name": "Bitumen",
+      "Samples": 1330,
+      "Accuracy (%)": 100.0,
+      "Precision (%)": 100.0,
+      "Recall (%)": 100.0,
+      "F1-Score (%)": 100.0
+    },
+    {
+      "Class ID": 8,
+      "Class Name": "Self-Blocking Bricks",
+      "Samples": 3682,
+      "Accuracy (%)": 99.95,
+      "Precision (%)": 99.97,
+      "Recall (%)": 99.95,
+      "F1-Score (%)": 99.96
+    },
+    {
+      "Class ID": 9,
+      "Class Name": "Shadows",
+      "Samples": 947,
+      "Accuracy (%)": 100.0,
+      "Precision (%)": 100.0,
+      "Recall (%)": 100.0,
+      "F1-Score (%)": 100.0
+    }
+  ]
+}

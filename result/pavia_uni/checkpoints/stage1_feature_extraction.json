@@ -80,7 +80,23 @@
     {
       "Components": 25,
       "Global PCA OA (%)": 92.26,
-      "Segmented PCA OA (%)": 91.41
+      "Segmented PCA OA (%)": 91.41,
+      "Global FA OA (%)": 91.96,
+      "Segmented FA OA (%)": 90.15
+    },
+    {
+      "Components": 28,
+      "Global PCA OA (%)": 91.34,
+      "Segmented PCA OA (%)": 91.35,
+      "Global FA OA (%)": 90.53,
+      "Segmented FA OA (%)": 90.58
+    },
+    {
+      "Components": 30,
+      "Global PCA OA (%)": 90.64,
+      "Segmented PCA OA (%)": 90.72,
+      "Global FA OA (%)": 89.04,
+      "Segmented FA OA (%)": 89.49
     }
   ],
   "records_all_classifiers": [
@@ -1893,6 +1909,436 @@
       "Mean AA (%)": 85.9,
       "Mean Kappa": 0.8841,
       "Mean F1 (%)": 88.53
+    },
+    {
+      "Components": 25,
+      "Method": "Segmented PCA",
+      "Classifier": "RF",
+      "Mean OA (%)": 94.15,
+      "Std OA (%)": 0.12,
+      "Mean AA (%)": 90.53,
+      "Mean Kappa": 0.9219,
+      "Mean F1 (%)": 92.0
+    },
+    {
+      "Components": 25,
+      "Method": "Segmented PCA",
+      "Classifier": "SVM",
+      "Mean OA (%)": 87.49,
+      "Std OA (%)": 1.42,
+      "Mean AA (%)": 80.07,
+      "Mean Kappa": 0.8318,
+      "Mean F1 (%)": 81.97
+    },
+    {
+      "Components": 25,
+      "Method": "Segmented PCA",
+      "Classifier": "KNN",
+      "Mean OA (%)": 71.66,
+      "Std OA (%)": 1.38,
+      "Mean AA (%)": 59.74,
+      "Mean Kappa": 0.6019,
+      "Mean F1 (%)": 62.31
+    },
+    {
+      "Components": 25,
+      "Method": "Global FA",
+      "Classifier": "ExtraTrees",
+      "Mean OA (%)": 91.96,
+      "Std OA (%)": 0.21,
+      "Mean AA (%)": 87.32,
+      "Mean Kappa": 0.8914,
+      "Mean F1 (%)": 89.95
+    },
+    {
+      "Components": 25,
+      "Method": "Global FA",
+      "Classifier": "RF",
+      "Mean OA (%)": 93.18,
+      "Std OA (%)": 0.23,
+      "Mean AA (%)": 89.39,
+      "Mean Kappa": 0.9086,
+      "Mean F1 (%)": 91.25
+    },
+    {
+      "Components": 25,
+      "Method": "Global FA",
+      "Classifier": "SVM",
+      "Mean OA (%)": 90.91,
+      "Std OA (%)": 1.39,
+      "Mean AA (%)": 87.25,
+      "Mean Kappa": 0.8787,
+      "Mean F1 (%)": 88.27
+    },
+    {
+      "Components": 25,
+      "Method": "Global FA",
+      "Classifier": "KNN",
+      "Mean OA (%)": 78.6,
+      "Std OA (%)": 1.35,
+      "Mean AA (%)": 69.38,
+      "Mean Kappa": 0.705,
+      "Mean F1 (%)": 72.74
+    },
+    {
+      "Components": 25,
+      "Method": "Segmented FA",
+      "Classifier": "ExtraTrees",
+      "Mean OA (%)": 90.15,
+      "Std OA (%)": 0.24,
+      "Mean AA (%)": 83.93,
+      "Mean Kappa": 0.8664,
+      "Mean F1 (%)": 86.8
+    },
+    {
+      "Components": 25,
+      "Method": "Segmented FA",
+      "Classifier": "RF",
+      "Mean OA (%)": 93.35,
+      "Std OA (%)": 0.27,
+      "Mean AA (%)": 89.45,
+      "Mean Kappa": 0.9111,
+      "Mean F1 (%)": 91.14
+    },
+    {
+      "Components": 25,
+      "Method": "Segmented FA",
+      "Classifier": "SVM",
+      "Mean OA (%)": 87.11,
+      "Std OA (%)": 1.19,
+      "Mean AA (%)": 79.24,
+      "Mean Kappa": 0.8265,
+      "Mean F1 (%)": 81.09
+    },
+    {
+      "Components": 25,
+      "Method": "Segmented FA",
+      "Classifier": "KNN",
+      "Mean OA (%)": 71.49,
+      "Std OA (%)": 0.78,
+      "Mean AA (%)": 58.56,
+      "Mean Kappa": 0.5985,
+      "Mean F1 (%)": 60.84
+    },
+    {
+      "Components": 28,
+      "Method": "Global PCA",
+      "Classifier": "ExtraTrees",
+      "Mean OA (%)": 91.34,
+      "Std OA (%)": 0.27,
+      "Mean AA (%)": 86.9,
+      "Mean Kappa": 0.8828,
+      "Mean F1 (%)": 89.57
+    },
+    {
+      "Components": 28,
+      "Method": "Global PCA",
+      "Classifier": "RF",
+      "Mean OA (%)": 93.0,
+      "Std OA (%)": 0.27,
+      "Mean AA (%)": 89.43,
+      "Mean Kappa": 0.906,
+      "Mean F1 (%)": 91.36
+    },
+    {
+      "Components": 28,
+      "Method": "Global PCA",
+      "Classifier": "SVM",
+      "Mean OA (%)": 90.14,
+      "Std OA (%)": 0.81,
+      "Mean AA (%)": 86.38,
+      "Mean Kappa": 0.8681,
+      "Mean F1 (%)": 87.65
+    },
+    {
+      "Components": 28,
+      "Method": "Global PCA",
+      "Classifier": "KNN",
+      "Mean OA (%)": 76.94,
+      "Std OA (%)": 1.33,
+      "Mean AA (%)": 67.92,
+      "Mean Kappa": 0.6813,
+      "Mean F1 (%)": 71.46
+    },
+    {
+      "Components": 28,
+      "Method": "Segmented PCA",
+      "Classifier": "ExtraTrees",
+      "Mean OA (%)": 91.35,
+      "Std OA (%)": 0.38,
+      "Mean AA (%)": 85.81,
+      "Mean Kappa": 0.8832,
+      "Mean F1 (%)": 88.47
+    },
+    {
+      "Components": 28,
+      "Method": "Segmented PCA",
+      "Classifier": "RF",
+      "Mean OA (%)": 94.11,
+      "Std OA (%)": 0.15,
+      "Mean AA (%)": 90.44,
+      "Mean Kappa": 0.9214,
+      "Mean F1 (%)": 91.92
+    },
+    {
+      "Components": 28,
+      "Method": "Segmented PCA",
+      "Classifier": "SVM",
+      "Mean OA (%)": 87.37,
+      "Std OA (%)": 1.18,
+      "Mean AA (%)": 79.05,
+      "Mean Kappa": 0.83,
+      "Mean F1 (%)": 80.93
+    },
+    {
+      "Components": 28,
+      "Method": "Segmented PCA",
+      "Classifier": "KNN",
+      "Mean OA (%)": 68.8,
+      "Std OA (%)": 1.32,
+      "Mean AA (%)": 56.11,
+      "Mean Kappa": 0.5564,
+      "Mean F1 (%)": 58.3
+    },
+    {
+      "Components": 28,
+      "Method": "Global FA",
+      "Classifier": "ExtraTrees",
+      "Mean OA (%)": 90.53,
+      "Std OA (%)": 0.16,
+      "Mean AA (%)": 85.07,
+      "Mean Kappa": 0.8716,
+      "Mean F1 (%)": 88.08
+    },
+    {
+      "Components": 28,
+      "Method": "Global FA",
+      "Classifier": "RF",
+      "Mean OA (%)": 92.75,
+      "Std OA (%)": 0.2,
+      "Mean AA (%)": 88.51,
+      "Mean Kappa": 0.9027,
+      "Mean F1 (%)": 90.66
+    },
+    {
+      "Components": 28,
+      "Method": "Global FA",
+      "Classifier": "SVM",
+      "Mean OA (%)": 89.77,
+      "Std OA (%)": 0.7,
+      "Mean AA (%)": 85.46,
+      "Mean Kappa": 0.8632,
+      "Mean F1 (%)": 86.65
+    },
+    {
+      "Components": 28,
+      "Method": "Global FA",
+      "Classifier": "KNN",
+      "Mean OA (%)": 75.66,
+      "Std OA (%)": 0.85,
+      "Mean AA (%)": 66.43,
+      "Mean Kappa": 0.6637,
+      "Mean F1 (%)": 69.66
+    },
+    {
+      "Components": 28,
+      "Method": "Segmented FA",
+      "Classifier": "ExtraTrees",
+      "Mean OA (%)": 90.58,
+      "Std OA (%)": 0.2,
+      "Mean AA (%)": 84.48,
+      "Mean Kappa": 0.8725,
+      "Mean F1 (%)": 87.34
+    },
+    {
+      "Components": 28,
+      "Method": "Segmented FA",
+      "Classifier": "RF",
+      "Mean OA (%)": 93.34,
+      "Std OA (%)": 0.2,
+      "Mean AA (%)": 89.27,
+      "Mean Kappa": 0.9109,
+      "Mean F1 (%)": 90.96
+    },
+    {
+      "Components": 28,
+      "Method": "Segmented FA",
+      "Classifier": "SVM",
+      "Mean OA (%)": 86.94,
+      "Std OA (%)": 1.52,
+      "Mean AA (%)": 78.32,
+      "Mean Kappa": 0.824,
+      "Mean F1 (%)": 80.23
+    },
+    {
+      "Components": 28,
+      "Method": "Segmented FA",
+      "Classifier": "KNN",
+      "Mean OA (%)": 69.54,
+      "Std OA (%)": 1.44,
+      "Mean AA (%)": 56.02,
+      "Mean Kappa": 0.5674,
+      "Mean F1 (%)": 57.96
+    },
+    {
+      "Components": 30,
+      "Method": "Global PCA",
+      "Classifier": "ExtraTrees",
+      "Mean OA (%)": 90.64,
+      "Std OA (%)": 0.26,
+      "Mean AA (%)": 85.91,
+      "Mean Kappa": 0.8731,
+      "Mean F1 (%)": 88.76
+    },
+    {
+      "Components": 30,
+      "Method": "Global PCA",
+      "Classifier": "RF",
+      "Mean OA (%)": 92.83,
+      "Std OA (%)": 0.31,
+      "Mean AA (%)": 89.25,
+      "Mean Kappa": 0.9037,
+      "Mean F1 (%)": 91.24
+    },
+    {
+      "Components": 30,
+      "Method": "Global PCA",
+      "Classifier": "SVM",
+      "Mean OA (%)": 89.37,
+      "Std OA (%)": 1.41,
+      "Mean AA (%)": 85.05,
+      "Mean Kappa": 0.8576,
+      "Mean F1 (%)": 86.5
+    },
+    {
+      "Components": 30,
+      "Method": "Global PCA",
+      "Classifier": "KNN",
+      "Mean OA (%)": 75.34,
+      "Std OA (%)": 2.05,
+      "Mean AA (%)": 66.05,
+      "Mean Kappa": 0.6559,
+      "Mean F1 (%)": 69.67
+    },
+    {
+      "Components": 30,
+      "Method": "Segmented PCA",
+      "Classifier": "ExtraTrees",
+      "Mean OA (%)": 90.72,
+      "Std OA (%)": 0.41,
+      "Mean AA (%)": 84.57,
+      "Mean Kappa": 0.8744,
+      "Mean F1 (%)": 87.42
+    },
+    {
+      "Components": 30,
+      "Method": "Segmented PCA",
+      "Classifier": "RF",
+      "Mean OA (%)": 93.87,
+      "Std OA (%)": 0.16,
+      "Mean AA (%)": 89.99,
+      "Mean Kappa": 0.9181,
+      "Mean F1 (%)": 91.59
+    },
+    {
+      "Components": 30,
+      "Method": "Segmented PCA",
+      "Classifier": "SVM",
+      "Mean OA (%)": 86.74,
+      "Std OA (%)": 1.31,
+      "Mean AA (%)": 78.12,
+      "Mean Kappa": 0.8216,
+      "Mean F1 (%)": 79.88
+    },
+    {
+      "Components": 30,
+      "Method": "Segmented PCA",
+      "Classifier": "KNN",
+      "Mean OA (%)": 68.51,
+      "Std OA (%)": 0.39,
+      "Mean AA (%)": 55.14,
+      "Mean Kappa": 0.5506,
+      "Mean F1 (%)": 57.72
+    },
+    {
+      "Components": 30,
+      "Method": "Global FA",
+      "Classifier": "ExtraTrees",
+      "Mean OA (%)": 89.04,
+      "Std OA (%)": 0.35,
+      "Mean AA (%)": 82.88,
+      "Mean Kappa": 0.8506,
+      "Mean F1 (%)": 86.13
+    },
+    {
+      "Components": 30,
+      "Method": "Global FA",
+      "Classifier": "RF",
+      "Mean OA (%)": 91.22,
+      "Std OA (%)": 0.26,
+      "Mean AA (%)": 86.57,
+      "Mean Kappa": 0.8816,
+      "Mean F1 (%)": 88.97
+    },
+    {
+      "Components": 30,
+      "Method": "Global FA",
+      "Classifier": "SVM",
+      "Mean OA (%)": 89.31,
+      "Std OA (%)": 0.72,
+      "Mean AA (%)": 84.34,
+      "Mean Kappa": 0.8569,
+      "Mean F1 (%)": 85.77
+    },
+    {
+      "Components": 30,
+      "Method": "Global FA",
+      "Classifier": "KNN",
+      "Mean OA (%)": 75.69,
+      "Std OA (%)": 1.23,
+      "Mean AA (%)": 65.45,
+      "Mean Kappa": 0.6616,
+      "Mean F1 (%)": 69.51
+    },
+    {
+      "Components": 30,
+      "Method": "Segmented FA",
+      "Classifier": "ExtraTrees",
+      "Mean OA (%)": 89.49,
+      "Std OA (%)": 0.25,
+      "Mean AA (%)": 82.45,
+      "Mean Kappa": 0.8573,
+      "Mean F1 (%)": 85.48
+    },
+    {
+      "Components": 30,
+      "Method": "Segmented FA",
+      "Classifier": "RF",
+      "Mean OA (%)": 93.15,
+      "Std OA (%)": 0.06,
+      "Mean AA (%)": 88.86,
+      "Mean Kappa": 0.9083,
+      "Mean F1 (%)": 90.61
+    },
+    {
+      "Components": 30,
+      "Method": "Segmented FA",
+      "Classifier": "SVM",
+      "Mean OA (%)": 87.63,
+      "Std OA (%)": 1.18,
+      "Mean AA (%)": 79.45,
+      "Mean Kappa": 0.8334,
+      "Mean F1 (%)": 81.46
+    },
+    {
+      "Components": 30,
+      "Method": "Segmented FA",
+      "Classifier": "KNN",
+      "Mean OA (%)": 68.71,
+      "Std OA (%)": 0.91,
+      "Mean AA (%)": 55.54,
+      "Mean Kappa": 0.5529,
+      "Mean F1 (%)": 58.01
     }
   ]
 }

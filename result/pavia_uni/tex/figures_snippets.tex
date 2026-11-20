@@ -1,0 +1,130 @@
+% =============================================================
+% LaTeX Snippets for All Experimental Figures
+% =============================================================
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{PU_feature_extraction_comparison_1to30.png}
+\caption{Comparative evaluation of Feature Extraction paradigms (Global PCA, Segmented PCA, Global FA, Segmented FA) sweeping from 1 to 30 components.}
+\label{fig:feature_extraction_1to30}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{PU_stage1_extraction_sweep_all_classifiers.png}
+\caption{Dimensionality sweep of all 4 Feature Extraction methods evaluated across ExtraTrees, Random Forest, SVM, and KNN.}
+\label{fig:stage1_all_clfs}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{PU_heatmap_seg_pca_mrmr.png}
+\caption{2D accuracy landscape: Segmented PCA components (P) $\times$ mRMR features (K) via 5-Fold CV.}
+\label{fig:heatmap_seg_pca}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{PU_heatmap_global_pca_mrmr.png}
+\caption{2D accuracy landscape: Global PCA components (P) $\times$ mRMR features (K) via 5-Fold CV.}
+\label{fig:heatmap_global_pca}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{PU_heatmap_seg_fa_mrmr.png}
+\caption{2D accuracy landscape: Segmented FA components (P) $\times$ mRMR features (K) via 5-Fold CV.}
+\label{fig:heatmap_seg_fa}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{PU_heatmap_global_fa_mrmr.png}
+\caption{2D accuracy landscape: Global FA components (P) $\times$ mRMR features (K) via 5-Fold CV.}
+\label{fig:heatmap_global_fa}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{PU_mrmr_sweep_1to29.png}
+\caption{mRMR feature selection sensitivity (all 4 extraction methods) at P=10, sweeping K from 1 to 29.}
+\label{fig:mrmr_sweep}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{PU_mrmr_sweep_classifiers_p10.png}
+\caption{mRMR sensitivity across 4 diverse machine learning classifiers at P=10 (Segmented PCA).}
+\label{fig:mrmr_sweep_classifiers}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{PU_optimizer_convergence_25epochs.png}
+\caption{Convergence fitness trajectory comparing PSO with GA, GWO, and MFO over 25 full optimization epochs.}
+\label{fig:optimizer_convergence}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{PU_stage3_best_wins_heatmap_seg_pca.png}
+\caption{Stage 3 Best-Wins Landscape: Highest Overall Accuracy achieved across all metaheuristic optimizers per (P, K) cell for Segmented PCA.}
+\label{fig:stage3_best_wins_seg_pca}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{PU_stage3_optimizer_win_counts.png}
+\caption{Distribution of winning cells across the Cartesian grid for PSO, GA, GWO, and MFO optimizers.}
+\label{fig:stage3_win_counts}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{PU_spatial_patch_sweep_all_classifiers.png}
+\caption{Spatial patch window size sensitivity ($W \in [1, 29]$) evaluated across ExtraTrees, Random Forest, SVM, and KNN.}
+\label{fig:spatial_patch_classifiers}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{PU_stage4_best_wins_heatmap_patch25.png}
+\caption{Stage 4 Best-Wins Accuracy Landscape with optimal spatial window ($25\times 25$).}
+\label{fig:stage4_best_wins_patch25}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{PU_stage4_patch_growth_curve.png}
+\caption{Spatial window scaling comparison ($W \in [1, 29]$) across all 4 feature extraction methods.}
+\label{fig:stage4_patch_growth}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{PU_sample_efficiency_curve.png}
+\caption{Classification performance retention under restricted training sample proportions (5\% to 50\%).}
+\label{fig:sample_efficiency}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{PU_per_class_metrics_barchart.png}
+\caption{Per-class precision, recall, and F1-score across all land-cover classes.}
+\label{fig:per_class_barchart}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{PU_confusion_matrix.png}
+\caption{Normalized confusion matrix for the proposed pipeline (5-Fold CV).}
+\label{fig:confusion_matrix}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{PU_classification_map.png}
+\caption{Thematic classification map: (Left) Ground truth; (Right) Predicted map via 50/50 pixel-level stratified split.}
+\label{fig:classification_map}
+\end{figure}
+

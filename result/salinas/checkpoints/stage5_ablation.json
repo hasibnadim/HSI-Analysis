@@ -1,0 +1,94 @@
+{
+  "records": [
+    {
+      "Configuration": "Baseline 1: Raw Spectral (Pixel-wise)",
+      "Spectral Features": 204,
+      "Spatial Context": "1x1 (Pixel-wise)",
+      "Mean OA (%)": 95.17633820556023,
+      "Std OA (%)": 0.14150188692005441,
+      "Mean AA (%)": 97.5793181283654,
+      "Mean Kappa": 0.946230119844239,
+      "Mean F1 (%)": 97.65661841948982
+    },
+    {
+      "Configuration": "Baseline 2: Global FA (15)",
+      "Spectral Features": 15,
+      "Spatial Context": "1x1 (Pixel-wise)",
+      "Mean OA (%)": 96.4104270405392,
+      "Std OA (%)": 0.013976637002386301,
+      "Mean AA (%)": 98.24439217572758,
+      "Mean Kappa": 0.9599831769242053,
+      "Mean F1 (%)": 98.35559586757392
+    },
+    {
+      "Configuration": "Baseline 3: Global PCA (15)",
+      "Spectral Features": 15,
+      "Spatial Context": "1x1 (Pixel-wise)",
+      "Mean OA (%)": 96.0889715077337,
+      "Std OA (%)": 0.19647547482557512,
+      "Mean AA (%)": 98.08901345433057,
+      "Mean Kappa": 0.9563941481824209,
+      "Mean F1 (%)": 98.18877518392046
+    },
+    {
+      "Configuration": "Baseline 4: Segmented FA (30)",
+      "Spectral Features": 40,
+      "Spatial Context": "1x1 (Pixel-wise)",
+      "Mean OA (%)": 95.73056942293998,
+      "Std OA (%)": 0.16097812594031477,
+      "Mean AA (%)": 97.90874428886725,
+      "Mean Kappa": 0.9523799252313662,
+      "Mean F1 (%)": 98.04443198255242
+    },
+    {
+      "Configuration": "Baseline 5: Segmented PCA (30)",
+      "Spectral Features": 40,
+      "Spatial Context": "1x1 (Pixel-wise)",
+      "Mean OA (%)": 96.19058011484626,
+      "Std OA (%)": 0.19528983145344048,
+      "Mean AA (%)": 98.13872155798146,
+      "Mean Kappa": 0.9575179488972643,
+      "Mean F1 (%)": 98.26303797248393
+    },
+    {
+      "Configuration": "Baseline 6: Seg-PCA + mRMR (15)",
+      "Spectral Features": 15,
+      "Spatial Context": "1x1 (Pixel-wise)",
+      "Mean OA (%)": 96.04648154792861,
+      "Std OA (%)": 0.14965694988618225,
+      "Mean AA (%)": 98.14130864915319,
+      "Mean Kappa": 0.9559281457015704,
+      "Mean F1 (%)": 98.21449144241203
+    },
+    {
+      "Configuration": "Baseline 7: Seg-PCA + mRMR + PSO (8)",
+      "Spectral Features": 8,
+      "Spatial Context": "1x1 (Pixel-wise)",
+      "Mean OA (%)": 95.16155709311559,
+      "Std OA (%)": 0.06557763864817077,
+      "Mean AA (%)": 97.57220758696322,
+      "Mean Kappa": 0.9460657017167733,
+      "Mean F1 (%)": 97.64735497576427
+    },
+    {
+      "Configuration": "Baseline 8: Seg-PCA + mRMR + PSO + Patch(5x5)",
+      "Spectral Features": 8,
+      "Spatial Context": "5x5 Spatial Patch",
+      "Mean OA (%)": 97.5909402947058,
+      "Std OA (%)": 0.11149300118924171,
+      "Mean AA (%)": 98.98964091394616,
+      "Mean Kappa": 0.973154292194,
+      "Mean F1 (%)": 99.05919380737555
+    },
+    {
+      "Configuration": "Proposed: Seg-PCA + mRMR + PSO + Patch(25x25)",
+      "Spectral Features": 8,
+      "Spatial Context": "25x25 Spatial Patch",
+      "Mean OA (%)": 99.97783114723813,
+      "Std OA (%)": 0.023184741174968135,
+      "Mean AA (%)": 99.98968008133814,
+      "Mean Kappa": 0.9997531448535029,
+      "Mean F1 (%)": 99.99150867247133
+    }
+  ]
+}
