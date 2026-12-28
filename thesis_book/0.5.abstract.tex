@@ -1,16 +1,12 @@
-% Abstract
 \setlength{\headheight}{14pt}
 \begin{center}
-	{\huge \bf Abstract}
-	\line(1,0){430}
+    {\huge \bf Abstract}
+    \line(1,0){400}
 \end{center}
 
 \vspace{1.5em}
 
-Hyperspectral Imaging (HSI) captures hundreds of contiguous, narrow spectral bands across electromagnetic wavelengths, enabling precise discrimination of fine land-cover classes in remote sensing applications such as precision agriculture, environmental monitoring, and urban planning. However, the high dimensionality of hyperspectral cubes introduces substantial spectral redundancy, severe inter-band multicollinearity, and the curse of dimensionality (Hughes phenomenon), compounded by the scarcity of ground-truth labeled training samples. To address these interconnected challenges, this thesis presents an integrated multi-stage spatial-spectral classification framework. The proposed pipeline systematically cascades: (1) spectral correlation-driven band segmentation into distinct contiguous regions; (2) localized per-segment feature extraction via Principal Component Analysis (PCA) and Factor Analysis (FA); (3) information-theoretic feature pre-filtering using Minimum Redundancy Maximum Relevance (mRMR); (4) global wrapper-based feature subset optimization using Particle Swarm Optimization (PSO) and comparative metaheuristic algorithms (GA, GWO, MFO); (5) 3D spatial-spectral neighborhood patch extraction ($25 \times 25$); and (6) robust classification using Extremely Randomized Trees (ExtraTrees) under a rigorous 5-Fold Stratified Cross-Validation protocol. 
-
-In this initial phase of the thesis, the architecture is comprehensively investigated on the challenging AVIRIS Indian Pines benchmark dataset ($145 \times 145$ pixels, 200 spectral bands, 16 agricultural and forest classes). Extensive empirical benchmarking—encompassing 1D dimensionality sweeps, exhaustive 2D Cartesian interaction heatmaps ($P \times K$), optimizer convergence trajectories, spatial window scaling, and sample efficiency tests—demonstrates that the proposed pipeline achieves an exceptional Overall Accuracy (OA) of \textbf{99.94\% $\pm$ 0.06\%}, Average Accuracy (AA) of \textbf{99.89\%}, and Cohen's Kappa coefficient ($\kappa$) of \textbf{0.9993}, while reducing the feature set from 200 raw bands to just 9 optimal components. Furthermore, the framework exhibits outstanding computational efficiency (1.80~s training latency) and environmental sustainability, requiring only 0.0045~kWh of energy and emitting approximately 0.003~kg CO$_2$. This initial report details the foundational formulation, methodology, and Indian Pines results; subsequent extensions will incorporate multi-scene generalization across the Pavia University (PU) and Salinas (SA) benchmark datasets.
+Hyperspectral image classification uses contiguous spectral measurements to distinguish land-cover classes, but high dimensionality, spectral redundancy, limited labels, and spatial dependence complicate reliable evaluation. This thesis studies a multi-stage pipeline combining dataset-specific band segments, global or per-segment Principal Component Analysis (PCA) or Factor Analysis (FA), Minimum Redundancy Maximum Relevance (mRMR), metaheuristic selection, spatial-spectral patches, and conventional classifiers. Experiments cover Indian Pines, Pavia University, and Salinas, including extraction and mRMR sweeps, optimizer and patch comparisons, ablations, classifier benchmarks, sample-efficiency studies, and computing-impact estimates. The existing Stage 6 tables report ExtraTrees mean overall accuracy of 98.57\% $\pm$ 0.70, 99.11\% $\pm$ 0.27, and 99.29\% $\pm$ 0.44, respectively. These are outputs of the current pixel-level protocol, not spatially independent generalization estimates: label-informed selection precedes some classifier folds, and neighboring patches can overlap across random folds. The results are therefore presented as exploratory benchmarks. Spatially separated folds and fold-local feature selection are needed before stronger generalization claims can be made.
 
 \clearpage
-\setlength{\headheight}{12pt}
-
+\setlength{\headheight}{14pt}

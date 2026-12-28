@@ -12,7 +12,7 @@ Gordon Hughes.
 
 \bibitem{jolliffe2002principal}
 Ian~T Jolliffe.
-\newblock {\em Principal component analysis for special types of data}.
+\newblock {\em Principal Component Analysis}.
 \newblock Springer, 2002.
 
 \bibitem{ahmed2021band}
@@ -97,5 +97,18 @@ MF~Baumgardner, LL~Biehl, and DA~Landgrebe.
 \newblock 220 band aviris hyperspectral image data of june 12, 1992 indian pine
   test site 3.
 \newblock {\em Purdue University Research Repository}, 10, 2015.
+
+\bibitem{hsiBenchmarkScenes}
+{Hyperspectral Remote Sensing Scenes}.
+\newblock Hyperspectral remote sensing scenes.
+\newblock
+  \url{https://www.ehu.eus/ccwintco/index.php/Hyperspectral_Remote_Sensing_Scenes}.
+\newblock Accessed December 24, 2026.
+
+\bibitem{nalepa2019validating}
+Jakub Nalepa, Michal Myller, and Michal Kawulok.
+\newblock Validating hyperspectral image segmentation.
+\newblock {\em IEEE Geoscience and Remote Sensing Letters}, 16(8):1264--1268,
+  2019.
 
 \end{thebibliography}

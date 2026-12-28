@@ -1,32 +1,28 @@
 \chapter{Conclusion and Future Work}
 
-This chapter summarizes the core contributions and empirical findings of the research, acknowledges current practical limitations, and details the future research roadmap toward multi-scene generalization and edge computing deployment.
+This chapter summarizes the completed three-dataset experiment set, states the limits of the current evidence, and identifies the work needed for stronger conclusions.
 
-\section{Summary of Contributions}
-In this thesis, an end-to-end spatial-spectral hyperspectral image classification architecture was designed, implemented, and empirically validated. By synergistically integrating spectral band segmentation, localized PCA/FA dimensionality reduction, mRMR mutual information filtering, metaheuristic swarm optimization (PSO), and 3D spatial neighborhood tensor patching, the framework effectively overcomes the Hughes phenomenon and eliminates spectral multicollinearity.
+\section{Conclusion}
+This thesis documents a hyperspectral classification pipeline combining dataset-specific contiguous band slices, global and segmented PCA/FA, mRMR, metaheuristic feature selection, spatial patches, and conventional classifiers. Completed outputs are available for Indian Pines, Pavia University, and Salinas. The generated Stage 6 ExtraTrees benchmark reports OA of 98.57\% $\pm$ 0.70, 99.11\% $\pm$ 0.27, and 99.29\% $\pm$ 0.44, respectively. Within the Indian Pines Stage 6 classifier table, SVM has a higher OA than ExtraTrees; the optimizer and patch studies also show that rankings and trends vary by scene and study configuration.
 
-The key accomplishments of this initial phase include:
-\begin{enumerate}
-    \item \textbf{High Classification Fidelity:} Achieved a state-of-the-art Overall Accuracy of \textbf{99.94\% $\pm$ 0.06\%}, an Average Accuracy of \textbf{99.89\%}, and a Cohen's Kappa of \textbf{0.9993} on the benchmark AVIRIS Indian Pines dataset using Extremely Randomized Trees.
-    \item \textbf{Significant Dimensionality Compression:} Reduced the spectral feature space from 200 raw bands to just 9 optimal components (a 95.5\% reduction), while simultaneously improving classification accuracy over raw spectral baselines by more than 11.8\%.
-    \item \textbf{High Sample Efficiency:} Maintained over 95.7\% Overall Accuracy when trained with as little as 5\% of labeled ground-truth samples, demonstrating robustness in scarce-label remote sensing environments.
-    \item \textbf{Computational and Environmental Sustainability:} Reduced model training latency to under 2 seconds on standard multi-core CPUs, requiring less than 0.005~kWh of energy and generating only 0.003~kg CO$_2$, thereby proving that high-accuracy HSI classification does not require carbon-heavy GPU deep learning architectures.
-\end{enumerate}
+The results establish what the current implementation produced under its configured experiments. They do not establish unbiased spatial generalization, and they should not be described as state-of-the-art or as proof of deployment-level performance.
 
 \section{Limitations}
-Despite the outstanding performance demonstrated on Indian Pines, several limitations remain to be addressed in subsequent work:
 \begin{itemize}
-    \item \textbf{Scene-Specific Band Segmentation Boundaries:} Current band segmentation cut-points are determined using correlation thresholds tailored to the Indian Pines AVIRIS sensor; automated, sensor-agnostic boundary discovery is desirable.
-    \item \textbf{Initial Single-Dataset Scope:} While Indian Pines offers a diverse agricultural challenge, comprehensive validation requires cross-scene evaluation across urban (Pavia University) and mixed agricultural (Salinas) benchmarks.
-    \item \textbf{Fixed Spatial Window Geometry:} Square spatial patch extraction ($25 \times 25$) may introduce spatial boundary leakage when labeled samples lie adjacent to contrasting land-cover boundaries.
+    \item Random pixel-level validation does not separate spatially adjacent samples, and extracted neighborhoods may overlap across folds.
+    \item Some label-informed selection steps occur before classifier validation folds, creating potential information leakage.
+    \item Several studies use different feature settings, sample caps, and validation details, so their numbers are not directly interchangeable.
+    \item The 25-by-25 window is not the accuracy maximum in the generated Stage 4 summaries; its selection criterion needs explicit justification.
+    \item Carbon figures are assumption-based estimates, and the exported memory figures are not confirmed peak-RAM measurements.
+    \item The implemented spectral segments are fixed dataset-specific ranges rather than automatically discovered correlation boundaries.
 \end{itemize}
 
 \section{Future Work}
-Building upon this initial thesis foundation, future research will explore the following planned extensions:
 \begin{enumerate}
-    \item \textbf{Multi-Scene Generalization (Pavia University and Salinas):} The immediate next phase of this project will execute the complete experimental protocol across the Pavia University (ROSIS sensor, 103 bands, 9 urban classes) and Salinas (AVIRIS sensor, 204 bands, 16 crop classes) datasets, verifying cross-scene transferability and robustness.
-    \item \textbf{Adaptive and Superpixel-Based Spatial Patching:} Integrating simple linear iterative clustering (SLIC) superpixel segmentation to extract adaptive, boundary-conforming spatial regions rather than rigid square patches, further preserving class borders.
-    \item \textbf{Hybrid Lightweight Vision Transformers:} Exploring hybrid architectures that feed the metaheuristically optimized spatial-spectral patches into lightweight linear attention transformers for edge inference.
-    \item \textbf{Embedded Drone Deployment:} Porting the trained ExtraTrees pipeline to embedded hardware (Raspberry Pi 5 / NVIDIA Jetson Nano) for real-time onboard classification during drone flight missions.
+    \item Re-evaluate the pipeline with spatially disjoint folds and buffers appropriate to the patch radius.
+    \item Fit mRMR ranking, metaheuristic selection, scaling, and any learned transformations within each training fold, then evaluate once on held-out spatial regions.
+    \item Define one comparable protocol and report per-class metrics, uncertainty, sample counts, and stage-specific runtimes consistently across all datasets.
+    \item Measure peak memory and energy directly or clearly retain assumption-based estimates with complete calculation details.
+    \item Validate the selected patch size using an explicit accuracy-cost criterion and avoid post-hoc claims of optimality.
+    \item Extend evaluation to additional scenes or sensors only after establishing a leakage-aware protocol.
 \end{enumerate}
-

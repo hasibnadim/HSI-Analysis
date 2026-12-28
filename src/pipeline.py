@@ -122,10 +122,21 @@ def optimize_metaheuristic(cube, y_labels, method='PSO', n_features=15, epoch=25
       - Fully self-contained, publication-grade, reproducible implementations.
       - Fast stratified sub-sample evaluation with memoization cache (evaluates 50x faster).
       - Thread-safe and process-safe for multi-core parallel execution.
+    Accepts either an H×W×C cube with 1-based spatial labels or a labeled
+    N×C feature matrix with 0-based class labels.
     """
-    mask = y_labels > 0
-    y_clean = y_labels[mask] - 1
-    X_clean = cube[mask]
+    if cube.ndim == 2:
+        if y_labels.ndim != 1 or cube.shape[0] != y_labels.shape[0]:
+            raise ValueError("A labeled feature matrix requires one class label per row.")
+        X_clean = cube
+        y_clean = y_labels
+    elif cube.ndim == 3:
+        mask = y_labels > 0
+        y_clean = y_labels[mask] - 1
+        X_clean = cube[mask]
+    else:
+        raise ValueError("Expected a 2D labeled feature matrix or a 3D feature cube.")
+
     n_total = len(y_clean)
 
     # Subsample labeled pixels for fast fitness computation during search

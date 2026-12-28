@@ -1,250 +1,147 @@
 \chapter{Implementation and Experimental Results}
 
-This chapter details the computational environment, introduces the AVIRIS Indian Pines benchmark dataset, presents eight exhaustive empirical studies evaluating the proposed pipeline, and outlines the integration roadmap for subsequent datasets.
+This chapter reports the completed experiment outputs for Indian Pines, Pavia University, and Salinas. Metrics and plots are drawn from the generated dataset-specific result artifacts copied into this thesis. Interpretations remain subject to the evaluation limitations described in Chapter 3.
 
-\section{Computational Setup and Environment Configuration}
-All experiments were implemented in Python 3.13 utilizing Scikit-Learn 1.4+, Mealpy 3.0.1, NumPy 1.26, and SciPy 1.12. Computations were executed on a dedicated multi-core workstation featuring an AMD/Intel multi-core processor (8 logical threads), 16~GB DDR4 RAM, and running 64-bit Windows 11. To ensure complete statistical rigor and prevent inter-thread lock contention, all cross-validation and Cartesian parameter sweeps were parallelized across CPU cores using Joblib with incremental per-result checkpointing. Deterministic random seeds (\texttt{RANDOM\_STATE = 42}) were fixed across all data splits, metaheuristic population initializations, and classifier estimators to ensure 100\% reproducibility.
-
-\section{Benchmark Dataset: AVIRIS Indian Pines}
-The primary benchmark employed in this initial phase is the Indian Pines dataset, captured by the Airborne Visible/Infrared Imaging Spectrometer (AVIRIS) sensor over the Indian Pines test site in Northwestern Indiana \cite{baumgardner2015220}.
-\begin{itemize}
-    \item \textbf{Spatial Dimensions:} $145 \times 145$ pixels at a ground spatial resolution of 20 meters per pixel.
-    \item \textbf{Spectral Channels:} 220 spectral reflectance bands spanning 0.4 to 2.5~$\mu$m. Following standard remote sensing literature, 20 water-absorption channels (bands 104--108, 150--163, and band 220) were eliminated, leaving $B = 200$ high-quality calibrated bands.
-    \item \textbf{Class Distribution:} The scene contains 16 mutually exclusive land-cover categories representing diverse agricultural crops (corn, soybeans, wheat) and natural vegetation (woods, grass) at varying stages of growth.
-    \item \textbf{Sample Count:} A total of 10,249 labeled ground-truth pixels are present; the remaining 10,776 pixels represent unlabeled background ($y = 0$). Table~\ref{tab:ip_classes} summarizes the class distribution.
-\end{itemize}
+\section{Dataset Overview}
+The three scenes differ in spatial extent, spectral dimensionality, class composition, and acquisition sensor. They are analyzed separately; the results do not represent transfer from one scene to another.
 
 \begin{table}[htbp]
 \centering
-\caption{Class Composition and Sample Counts for the AVIRIS Indian Pines Dataset}
-\label{tab:ip_classes}
-\begin{tabular}{|c|l|c||c|l|c|}
+\caption{Benchmark dataset characteristics used in this study}
+\label{tab:dataset_characteristics}
+\begin{tabular}{|l|l|c|c|c|}
 \hline
-\textbf{Class ID} & \textbf{Class Name} & \textbf{Samples} & \textbf{Class ID} & \textbf{Class Name} & \textbf{Samples} \\
+\textbf{Dataset} & \textbf{Sensor / scene type} & \textbf{Pixels} & \textbf{Bands used} & \textbf{Classes} \\
 \hline
-1 & Alfalfa & 46 & 9 & Oats & 20 \\
-2 & Corn-notill & 1428 & 10 & Soybean-notill & 972 \\
-3 & Corn-mintill & 830 & 11 & Soybean-mintill & 2455 \\
-4 & Corn & 237 & 12 & Soybean-clean & 593 \\
-5 & Grass-pasture & 483 & 13 & Wheat & 205 \\
-6 & Grass-trees & 730 & 14 & Woods & 1265 \\
-7 & Grass-pasture-mowed & 28 & 15 & Buildings-Grass-Trees-Drives & 386 \\
-8 & Hay-windrowed & 478 & 16 & Stone-Steel-Towers & 93 \\
-\hline
-\multicolumn{5}{|r|}{\textbf{Total Labeled Samples}} & \textbf{10,249} \\
+Indian Pines & AVIRIS / agricultural & $145 \times 145$ & 200 corrected & 16 \\
+Pavia University & ROSIS / urban & $610 \times 340$ & 103 & 9 \\
+Salinas & AVIRIS / agricultural & $512 \times 217$ & 204 corrected & 16 \\
 \hline
 \end{tabular}
 \end{table}
 
-\section{Quantitative Performance Metrics}
-Classification efficacy is assessed via standard statistical metrics evaluated across 5-Fold Stratified Cross-Validation:
+\section{Cross-Dataset Summary}
+Table~\ref{tab:final_classifier_summary} summarizes the generated Stage 6 classifier tables. The columns intentionally distinguish the ExtraTrees result from the best classifier in that table. The metrics are the existing study outputs under the pixel-level protocol; they should not be read as spatially independent test scores.
+
+\begin{table}[htbp]
+\centering
+\caption{Stage 6 generated classifier benchmark summary}
+\label{tab:final_classifier_summary}
+\begin{tabular}{|l|c|l|c|}
+\hline
+\textbf{Dataset} & \textbf{ExtraTrees OA (\%)} & \textbf{Highest listed classifier} & \textbf{OA (\%)} \\
+\hline
+Indian Pines & $98.57 \pm 0.70$ & SVM & $99.74 \pm 0.23$ \\
+Pavia University & $99.11 \pm 0.27$ & ExtraTrees & $99.11 \pm 0.27$ \\
+Salinas & $99.29 \pm 0.44$ & ExtraTrees & $99.29 \pm 0.44$ \\
+\hline
+\end{tabular}
+\end{table}
+
+These are not a single pooled estimate. Differences in class distributions, feature settings, and stage-specific sample limits mean that comparisons should be read alongside the corresponding dataset and study tables in Appendix A.
+
+The Indian Pines ablation table reports a 99.94\% OA row, while its Stage 6 classifier table reports 98.57\% for ExtraTrees. These outputs use different experiment stages and sample handling: the Stage 6 classifier code limits evaluation to 3,500 labeled patches when more are available, whereas the ablation stage evaluates its full extracted set. Both outputs are retained, but neither should be substituted for the other without matching the experiment configuration.
+
+\section{Feature Extraction and mRMR Studies}
+The feature-extraction sweeps compare global PCA, segmented PCA, global FA, and segmented FA. The mRMR studies then vary the number of ranked candidates and compare component-count/feature-count combinations. Figure~\ref{fig:extraction_comparison} shows the generated extraction curves for all scenes; the complete generated sweep tables are supplied in Appendix A.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.32\textwidth]{IP_feature_extraction_comparison_1to30.png}
+\includegraphics[width=0.32\textwidth]{PU_feature_extraction_comparison_1to30.png}
+\includegraphics[width=0.32\textwidth]{SA_feature_extraction_comparison_1to30.png}
+\caption{Generated feature-extraction comparison plots: Indian Pines (left), Pavia University (center), and Salinas (right).}
+\label{fig:extraction_comparison}
+\end{figure}
+
+The four extraction approaches do not have a uniform ordering across every dataset and component setting. Accordingly, the thesis retains the per-dataset sweep and mRMR tables rather than asserting that one extraction method is universally superior.
+
+\section{Metaheuristic Optimizer Studies}
+The Cartesian optimizer tables report averages across their configured extraction, $P$, and $K$ grid; they differ from the separate fixed-setting optimizer benchmark. The highest mean OA row in each generated Cartesian summary is:
+
 \begin{itemize}
-    \item \textbf{Overall Accuracy (OA):} Percentage of correctly classified pixels among all labeled test samples:
-    \begin{equation}
-        \text{OA} = \frac{\sum_{i=1}^C M_{ii}}{\sum_{i=1}^C \sum_{j=1}^C M_{ij}} \times 100\%
-    \end{equation}
-    where $M \in \mathbb{R}^{C \times C}$ denotes the confusion matrix and $C = 16$.
-    \item \textbf{Average Accuracy (AA):} The unweighted macro-average of individual class accuracies:
-    \begin{equation}
-        \text{AA} = \frac{1}{C} \sum_{i=1}^C \left( \frac{M_{ii}}{\sum_{j=1}^C M_{ij}} \right) \times 100\%
-    \end{equation}
-    \item \textbf{Cohen's Kappa Coefficient ($\kappa$):} Measures the inter-rater agreement between predicted classifications and ground truth, penalizing chance agreement:
-    \begin{equation}
-        \kappa = \frac{P_o - P_e}{1 - P_e}
-    \end{equation}
-    where $P_o$ is the observed accuracy and $P_e$ is the expected chance agreement.
-    \item \textbf{Precision, Recall, and F1-Score:} Macro-averaged and class-wise harmonic means:
-    \begin{equation}
-        F_1 = 2 \times \frac{\text{Precision} \times \text{Recall}}{\text{Precision} + \text{Recall}}
-    \end{equation}
+    \item Indian Pines: Segmented PCA with GA, 83.59\% mean OA.
+    \item Pavia University: Segmented PCA with PSO, 90.70\% mean OA.
+    \item Salinas: Global PCA with GWO, 94.47\% mean OA.
 \end{itemize}
 
-\section{Study 1: Feature Extraction Paradigm Comparison (Global vs. Segmented)}
-The first empirical investigation evaluated the performance of four dimensionality reduction paradigms—Global PCA, Segmented PCA, Global FA, and Segmented FA—by sweeping extracted components from 1 to 30. Table~\ref{tab:feature_extraction_sweep} presents the comparative evaluation across ExtraTrees, Random Forest, SVM, and KNN.
-
-\input{tables/tab_feature_extraction_sweep.tex}
+Thus, the Cartesian averages do not support a claim that PSO is the best optimizer for every scene. The full method-by-optimizer rows and win-count plots are retained in Appendix A and Figure~\ref{fig:optimizer_wins}.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.88\textwidth]{IP_feature_extraction_comparison_1to30.png}
-\caption{Comparative evaluation of Feature Extraction paradigms (Global PCA, Segmented PCA, Global FA, Segmented FA) sweeping from 1 to 30 components.}
-\label{fig:feature_extraction_1to30}
+\includegraphics[width=0.32\textwidth]{IP_stage3_optimizer_win_counts.png}
+\includegraphics[width=0.32\textwidth]{PU_stage3_optimizer_win_counts.png}
+\includegraphics[width=0.32\textwidth]{SA_stage3_optimizer_win_counts.png}
+\caption{Generated optimizer win-count plots for Indian Pines, Pavia University, and Salinas.}
+\label{fig:optimizer_wins}
+\end{figure}
+
+\section{Spatial Patch Studies}
+The Stage 4 summaries compare patch windows from $1 \times 1$ to $29 \times 29$. In all three generated tables, the $29 \times 29$ row has higher OA than the marked $25 \times 25$ row: Indian Pines 99.06\% versus 98.89\%, Pavia University 98.63\% versus 98.60\%, and Salinas 99.40\% versus 99.20\%. This small comparison does not establish a universal optimum; the selected window should be justified by an explicit accuracy, memory, or runtime criterion.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.32\textwidth]{IP_spatial_patch_sweep_all_classifiers.png}
+\includegraphics[width=0.32\textwidth]{PU_spatial_patch_sweep_all_classifiers.png}
+\includegraphics[width=0.32\textwidth]{SA_spatial_patch_sweep_all_classifiers.png}
+\caption{Generated spatial-window sweeps across the four classifiers for the three datasets.}
+\label{fig:patch_sweeps}
+\end{figure}
+
+\section{Ablation, Classifier, and Sample-Efficiency Results}
+The ablation tables report stage-wise comparisons for each dataset. They are useful for describing behavior within the existing implementation, but they do not isolate causal contributions under a leakage-controlled protocol. The classifier benchmark summary in Table~\ref{tab:final_classifier_summary} also shows that ExtraTrees is not the top classifier in the Indian Pines Stage 6 table.
+
+Figure~\ref{fig:sample_efficiency_curves} shows the generated sample-efficiency curves. These results use the project's sample-level procedure; they do not establish performance when entire spatial regions are withheld.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.32\textwidth]{IP_sample_efficiency_curve.png}
+\includegraphics[width=0.32\textwidth]{PU_sample_efficiency_curve.png}
+\includegraphics[width=0.32\textwidth]{SA_sample_efficiency_curve.png}
+\caption{Generated sample-efficiency curves for Indian Pines, Pavia University, and Salinas.}
+\label{fig:sample_efficiency_curves}
+\end{figure}
+
+\section{Thematic Maps and Confusion Matrices}
+The generated maps and confusion matrices are retained as visual diagnostics. Because the map-generation split is pixel-level, contiguous map appearance is not independent evidence of geographic generalization.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.31\textwidth]{IP_classification_map.png}
+\includegraphics[width=0.31\textwidth]{PU_classification_map.png}
+\includegraphics[width=0.31\textwidth]{SA_classification_map.png}
+\caption{Generated ground-truth/prediction maps for Indian Pines, Pavia University, and Salinas.}
+\label{fig:classification_maps}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.88\textwidth]{IP_stage1_extraction_sweep_all_classifiers.png}
-\caption{Dimensionality sweep of all 4 Feature Extraction methods evaluated across ExtraTrees, Random Forest, SVM, and KNN.}
-\label{fig:stage1_all_clfs}
+\includegraphics[width=0.31\textwidth]{IP_confusion_matrix.png}
+\includegraphics[width=0.31\textwidth]{PU_confusion_matrix.png}
+\includegraphics[width=0.31\textwidth]{SA_confusion_matrix.png}
+\caption{Generated confusion matrices for Indian Pines, Pavia University, and Salinas.}
+\label{fig:confusion_matrices}
 \end{figure}
 
-As shown in Table~\ref{tab:feature_extraction_sweep} and Figures~\ref{fig:feature_extraction_1to30} and \ref{fig:stage1_all_clfs}, Segmented PCA consistently maintains higher accuracy than Global PCA across small component budgets ($P \le 10$). While Global FA reaches 90.86\% due to its noise-rejection factor loadings, Segmented PCA provides the most computationally balanced and structurally stable representation for downstream spatial-spectral modeling.
+\section{Computational Impact Estimates}
+The generated carbon-audit tables assume a 95 W CPU power draw and report the following proposed-pipeline estimates. They are estimates derived from runtime and an assumed power figure, not direct energy-meter measurements. Baseline deep-learning comparisons are also scenario estimates, not runs performed under a matched experimental setup.
 
-\section{Study 2: Joint PCA $\times$ mRMR Interaction Landscapes and 1D Sensitivity}
-To uncover the coupled non-linear interactions between per-segment extraction depth ($P$) and information-theoretic filtering depth ($K$), an exhaustive 2D Cartesian sweep was executed across $P \in \{1, 2, \dots, 10\}$ and $K \in \{1, 2, \dots, 29\}$. 
-
-\input{tables/tab_mrmr_sweep.tex}
-\input{tables/tab_mrmr_classifiers_p10.tex}
-
-\begin{figure}[htbp]
+\begin{table}[htbp]
 \centering
-\includegraphics[width=0.88\textwidth]{IP_heatmap_seg_pca_mrmr.png}
-\caption{2D accuracy landscape: Segmented PCA components (P) $\times$ mRMR features (K) via 5-Fold CV.}
-\label{fig:heatmap_seg_pca}
-\end{figure}
+\caption{Generated CPU runtime and electricity-based emissions estimates}
+\label{tab:carbon_summary}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Dataset} & \textbf{Reported runtime (s)} & \textbf{Energy (kWh)} & \textbf{Carbon (g CO$_2$)} \\
+\hline
+Indian Pines & 31.20 & 0.000823 & 0.55 \\
+Pavia University & 76.07 & 0.002007 & 1.34 \\
+Salinas & 75.85 & 0.002002 & 1.34 \\
+\hline
+\end{tabular}
+\end{table}
 
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.88\textwidth]{IP_heatmap_global_pca_mrmr.png}
-\caption{2D accuracy landscape: Global PCA components (P) $\times$ mRMR features (K) via 5-Fold CV.}
-\label{fig:heatmap_global_pca}
-\end{figure}
+The exported memory figures are not identified as peak resident memory measurements. They are therefore preserved in the generated tables but are not interpreted here as whole-process RAM requirements.
 
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.88\textwidth]{IP_mrmr_sweep_1to29.png}
-\caption{mRMR feature selection sensitivity (all 4 extraction methods) at P=10, sweeping K from 1 to 29.}
-\label{fig:mrmr_sweep}
-\end{figure}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.88\textwidth]{IP_mrmr_sweep_classifiers_p10.png}
-\caption{mRMR sensitivity across 4 diverse machine learning classifiers at P=10 (Segmented PCA).}
-\label{fig:mrmr_sweep_classifiers}
-\end{figure}
-
-Figure~\ref{fig:heatmap_seg_pca} demonstrates that classification accuracy saturates once $K \ge 15$ features are selected, confirming that 15 mRMR features sufficiently encapsulate 99\% of the discriminative mutual information. Furthermore, Table~\ref{tab:mrmr_classifiers_p10} confirms that ExtraTrees achieves 89.52\% OA on pixel-wise features alone, outperforming RF and KNN.
-
-\section{Study 3: Metaheuristic Optimizer Benchmark and Cartesian Grid Sweep}
-The 15 candidate features produced by mRMR were subsequently supplied to metaheuristic search algorithms to isolate the optimal feature subset. Table~\ref{tab:optimizer_benchmark} compares PSO, GA, GWO, and MFO over 25 epochs.
-
-\input{tables/tab_optimizer_benchmark.tex}
-\input{tables/tab_stage3_optimizer_cartesian.tex}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.88\textwidth]{IP_optimizer_convergence_25epochs.png}
-\caption{Convergence fitness trajectory comparing PSO with GA, GWO, and MFO over 25 full optimization epochs.}
-\label{fig:optimizer_convergence}
-\end{figure}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.88\textwidth]{IP_stage3_best_wins_heatmap_seg_pca.png}
-\caption{Stage 3 Best-Wins Landscape: Highest Overall Accuracy achieved across all metaheuristic optimizers per (P, K) cell for Segmented PCA.}
-\label{fig:stage3_best_wins_seg_pca}
-\end{figure}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.88\textwidth]{IP_stage3_optimizer_win_counts.png}
-\caption{Distribution of winning cells across the Cartesian grid for PSO, GA, GWO, and MFO optimizers.}
-\label{fig:stage3_win_counts}
-\end{figure}
-
-As shown in Figure~\ref{fig:optimizer_convergence}, Particle Swarm Optimization converges most rapidly, achieving a top fitness of 0.8951 in only 5 epochs while eliminating 6 redundant features (reducing from 15 to 9 features). Across the entire Cartesian interaction space (Figure~\ref{fig:stage3_win_counts}), PSO captures the dominant share of winning cells, establishing its robustness as the primary swarm optimizer.
-
-\section{Study 4: Spatial-Spectral Patch Scaling and Best Wins Landscape}
-Next, spatial context was incorporated by extracting neighborhood patches of window size $W \in \{1, 3, 5, \dots, 29\}$. Table~\ref{tab:spatial_patch_classifiers} and Table~\ref{tab:stage4_patch_cartesian} document the dramatic performance scaling induced by spatial-spectral tensor modeling.
-
-\input{tables/tab_spatial_patch_classifiers.tex}
-\input{tables/tab_stage4_patch_cartesian.tex}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.88\textwidth]{IP_spatial_patch_sweep_all_classifiers.png}
-\caption{Spatial patch window size sensitivity ($W \in [1, 29]$) evaluated across ExtraTrees, Random Forest, SVM, and KNN.}
-\label{fig:spatial_patch_classifiers}
-\end{figure}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.88\textwidth]{IP_stage4_best_wins_heatmap_patch25.png}
-\caption{Stage 4 Best-Wins Accuracy Landscape with optimal spatial window ($25\times 25$).}
-\label{fig:stage4_best_wins_patch25}
-\end{figure}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.88\textwidth]{IP_stage4_patch_growth_curve.png}
-\caption{Spatial window scaling comparison ($W \in [1, 29]$) across all 4 feature extraction methods.}
-\label{fig:stage4_patch_growth}
-\end{figure}
-
-As evident in Figure~\ref{fig:spatial_patch_classifiers}, increasing the spatial window size from $W = 1$ (pixel-wise, 89.51\% OA) to $W = 25$ yields a monumental performance surge to \textbf{99.94\% OA} for ExtraTrees and 99.88\% for SVM. Beyond $W = 25$, accuracy plateaus while computational latency escalates sharply, identifying $W = 25 \times 25$ as the optimal spatial operating point.
-
-\section{Study 5: Sample Efficiency Under Restricted Training Proportions}
-In practical remote sensing, obtaining abundant ground truth is often prohibitive. To assess sample efficiency, the pipeline was trained using restricted training fractions ranging from 5\% to 50\%. Table~\ref{tab:sample_efficiency} and Figure~\ref{fig:sample_efficiency} display the results.
-
-\input{tables/tab_sample_efficiency.tex}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.88\textwidth]{IP_sample_efficiency_curve.png}
-\caption{Classification performance retention under restricted training sample proportions (5\% to 50\%).}
-\label{fig:sample_efficiency}
-\end{figure}
-
-Remarkably, the proposed architecture retains an Overall Accuracy of \textbf{95.72\%} even when trained with only 5\% of labeled samples, outperforming many baseline methods trained on 50\% samples.
-
-\section{Study 6: Final Classifier Benchmark and Thematic Map Generation}
-Table~\ref{tab:classifier_benchmark} compares the final performance of the four classifiers on Indian Pines using the optimal $25 \times 25$ spatial window.
-
-\input{tables/tab_classifier_benchmark.tex}
-\input{tables/tab_per_class_metrics.tex}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.88\textwidth]{IP_per_class_metrics_barchart.png}
-\caption{Per-class precision, recall, and F1-score across all 16 Indian Pines land-cover classes.}
-\label{fig:per_class_barchart}
-\end{figure}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.88\textwidth]{IP_confusion_matrix.png}
-\caption{Normalized confusion matrix for the proposed pipeline (5-Fold CV).}
-\label{fig:confusion_matrix}
-\end{figure}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.88\textwidth]{IP_classification_map.png}
-\caption{Thematic classification map: (Left) Ground truth; (Right) Predicted map via 50/50 pixel-level stratified split.}
-\label{fig:classification_map}
-\end{figure}
-
-Table~\ref{tab:per_class_metrics} and Figure~\ref{fig:per_class_barchart} reveal that all 16 classes achieve nearly 100\% F1-scores. Figure~\ref{fig:confusion_matrix} confirms negligible inter-class misclassification, while the thematic classification map in Figure~\ref{fig:classification_map} exhibits sharp boundaries and complete suppression of salt-and-pepper noise.
-
-\section{Study 7: Architectural Cross-Ablation Analysis}
-To quantify the precise marginal performance gain contributed by each stage of the framework, a rigorous cumulative ablation study was performed under identical 5-Fold Cross-Validation, as detailed in Table~\ref{tab:ablation_study}.
-
-\input{tables/tab_ablation_study.tex}
-
-The ablation analysis reveals:
-\begin{enumerate}
-    \item Replacing raw spectral bands with Segmented PCA (+0.88\% OA) compresses the feature space by 85\% with zero accuracy loss.
-    \item Cascading mRMR and PSO (+0.57\% OA) filters noise and removes redundant features, reducing components from 30 to just 9.
-    \item Integrating $5 \times 5$ spatial patches yields a massive +8.49\% accuracy jump (from 89.51\% to 98.00\%).
-    \item Expanding the spatial neighborhood to $25 \times 25$ achieves an additional +1.94\% boost, culminating in an extraordinary \textbf{99.94\% OA}.
-\end{enumerate}
-
-\section{Study 8: Computational Complexity and Green Computing Carbon Profiling}
-Table~\ref{tab:carbon_and_complexity} compares the computational complexity, runtime latency, energy consumption, and carbon footprint of the proposed pipeline against deep learning baselines (e.g., HybridSN).
-
-\input{tables/tab_carbon_and_complexity.tex}
-
-Using the standard Bangladesh electrical grid emission factor of $0.67$~kg CO$_2$/kWh, the proposed pipeline generates only \textbf{0.0030~kg CO$_2$} during complete 5-fold cross-validation training, representing a 97\% reduction in emissions compared to GPU-intensive deep neural networks.
-
-\section{Future Roadmap: Pavia University and Salinas Datasets Integration}
-This initial part of the thesis demonstrates exhaustive validation on the AVIRIS Indian Pines agricultural scene. As an ongoing project, the established pipeline will subsequently be applied to:
-\begin{enumerate}
-    \item \textbf{Pavia University (PU):} An urban scene captured by the ROSIS sensor ($610 \times 340$ pixels, 103 spectral bands, 9 urban land-cover classes). Spectral segmentation will partition the 103 bands into $M = 3$ regions (bands 0--36, 37--71, 72--102).
-    \item \textbf{Salinas (SA):} An agricultural scene captured by AVIRIS ($512 \times 217$ pixels, 204 bands, 16 crop classes). Spectral segmentation will partition the 204 bands into $M = 4$ regions (bands 0--35, 36--80, 81--105, 106--203).
-\end{enumerate}
-The modular structure of \texttt{experiments.py} and the \LaTeX{} reporting templates ensures seamless multi-scene cross-validation in the final report.
-
-\section{Summary}
-This chapter presented eight comprehensive empirical studies on Indian Pines. The proposed pipeline achieved 99.94\% OA using only 9 optimized spectral features and a $25 \times 25$ spatial window, operating with superior sample efficiency, rapid training latency (1.80~s), and minimal carbon emissions. The next chapter evaluates the design against professional engineering standards and real-world constraints.
-
+\section{Chapter Summary}
+The completed output set provides results for all three datasets across extraction, mRMR, optimizer and patch studies, ablations, classifier comparisons, sample efficiency, visualizations, and computing-impact estimates. Some patterns vary by dataset, and multiple outputs are not directly comparable because their configurations differ. The evaluation limitations remain central to interpretation.

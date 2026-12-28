@@ -1,24 +1,48 @@
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {2.1}{\ignorespaces Comparative Research Gap Analysis in Hyperspectral Image Classification}}{10}{table.2.1}%
+\contentsline {table}{\numberline {2.1}{\ignorespaces Comparative Research Gap Analysis in Hyperspectral Image Classification}}{8}{table.2.1}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {3.1}{\ignorespaces Software Tools, Frameworks, and Libraries Employed}}{15}{table.3.1}%
-\contentsline {table}{\numberline {3.2}{\ignorespaces Work Division and Team Task Allocation}}{16}{table.3.2}%
-\contentsline {table}{\numberline {3.3}{\ignorespaces Project Execution Timeline and Milestone Phases}}{16}{table.3.3}%
+\contentsline {table}{\numberline {3.1}{\ignorespaces Datasets and the fixed contiguous band ranges used by the implementation}}{9}{table.3.1}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {4.1}{\ignorespaces Class Composition and Sample Counts for the AVIRIS Indian Pines Dataset}}{19}{table.4.1}%
-\contentsline {table}{\numberline {4.2}{\ignorespaces Comparison of Feature Extraction Paradigms (PCA vs. FA, Global vs. Segmented) from 1 to 30 Components (5-Fold CV)}}{20}{table.4.2}%
-\contentsline {table}{\numberline {4.3}{\ignorespaces mRMR Feature Count Sensitivity Analysis — Segmented PCA (P=10), 5-Fold CV}}{22}{table.4.3}%
-\contentsline {table}{\numberline {4.4}{\ignorespaces mRMR Feature Count Sensitivity Across Diverse Classifiers (Segmented PCA, P=10, 5-Fold CV)}}{23}{table.4.4}%
-\contentsline {table}{\numberline {4.5}{\ignorespaces Comparison of Metaheuristic Feature Selection Optimizers across 25 Epochs (5-Fold CV)}}{24}{table.4.5}%
-\contentsline {table}{\numberline {4.6}{\ignorespaces Stage 3 Cartesian Summary: Mean Performance across Grid for Each Optimizer and Extraction Method (5-Fold CV)}}{25}{table.4.6}%
-\contentsline {table}{\numberline {4.7}{\ignorespaces Spatial Window Size Sensitivity across Diverse Machine Learning Classifiers (5-Fold CV)}}{28}{table.4.7}%
-\contentsline {table}{\numberline {4.8}{\ignorespaces Stage 4 Cartesian Summary: Spatial Patch Growth Performance (Seg-PCA, P=10, K=15, PSO)}}{28}{table.4.8}%
-\contentsline {table}{\numberline {4.9}{\ignorespaces Sample Efficiency: Classification Performance Under Varying Training Data Proportions (5-Fold CV)}}{28}{table.4.9}%
-\contentsline {table}{\numberline {4.10}{\ignorespaces Performance Comparison of Diverse Machine Learning Classifiers (5-Fold Cross-Validation)}}{31}{table.4.10}%
-\contentsline {table}{\numberline {4.11}{\ignorespaces Per-Class Metrics — IP (16 Classes, 5-Fold CV)}}{31}{table.4.11}%
-\contentsline {table}{\numberline {4.12}{\ignorespaces Comprehensive Architectural Cross-Ablation Study (5-Fold Cross-Validation)}}{33}{table.4.12}%
-\contentsline {table}{\numberline {4.13}{\ignorespaces Green AI Analysis: Computational Complexity and Carbon Footprint ($0.67$ kg $\text {CO}_2$/kWh Bangladesh Grid Factor)}}{34}{table.4.13}%
+\contentsline {table}{\numberline {4.1}{\ignorespaces Benchmark dataset characteristics used in this study}}{12}{table.4.1}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces Stage 6 generated classifier benchmark summary}}{13}{table.4.2}%
+\contentsline {table}{\numberline {4.3}{\ignorespaces Generated CPU runtime and electricity-based emissions estimates}}{16}{table.4.3}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {5.1}{\ignorespaces Economic Cost-Benefit Analysis of the Proposed Framework}}{38}{table.5.1}%
 \addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {A.1}{\ignorespaces Comprehensive Architectural Cross-Ablation Study (5-Fold Cross-Validation)}}{22}{table.A.1}%
+\contentsline {table}{\numberline {A.2}{\ignorespaces Green AI Analysis: Computational Complexity and Carbon Footprint ($0.67$ kg $\text {CO}_2$/kWh Bangladesh Grid Factor)}}{22}{table.A.2}%
+\contentsline {table}{\numberline {A.3}{\ignorespaces Performance Comparison of Diverse Machine Learning Classifiers (5-Fold Cross-Validation)}}{22}{table.A.3}%
+\contentsline {table}{\numberline {A.4}{\ignorespaces Comparison of Feature Extraction Paradigms (PCA vs. FA, Global vs. Segmented) from 1 to 30 Components (5-Fold CV)}}{23}{table.A.4}%
+\contentsline {table}{\numberline {A.5}{\ignorespaces mRMR Feature Count Sensitivity Across Diverse Classifiers (Segmented PCA, P=10, 5-Fold CV)}}{23}{table.A.5}%
+\contentsline {table}{\numberline {A.6}{\ignorespaces mRMR Feature Count Sensitivity Analysis — Segmented PCA (P=10), 5-Fold CV}}{24}{table.A.6}%
+\contentsline {table}{\numberline {A.7}{\ignorespaces Comparison of Metaheuristic Feature Selection Optimizers across 25 Epochs (5-Fold CV)}}{24}{table.A.7}%
+\contentsline {table}{\numberline {A.8}{\ignorespaces Per-Class Metrics — IP (16 Classes, 5-Fold CV)}}{25}{table.A.8}%
+\contentsline {table}{\numberline {A.9}{\ignorespaces Sample Efficiency: Classification Performance Under Varying Training Data Proportions (5-Fold CV)}}{25}{table.A.9}%
+\contentsline {table}{\numberline {A.10}{\ignorespaces Spatial Window Size Sensitivity across Diverse Machine Learning Classifiers (5-Fold CV)}}{26}{table.A.10}%
+\contentsline {table}{\numberline {A.11}{\ignorespaces Stage 3 Cartesian Summary: Mean Performance across Grid for Each Optimizer and Extraction Method (5-Fold CV)}}{26}{table.A.11}%
+\contentsline {table}{\numberline {A.12}{\ignorespaces Stage 4 Cartesian Summary: Spatial Patch Growth Performance (Seg-PCA, P=10, K=15, PSO)}}{27}{table.A.12}%
+\contentsline {table}{\numberline {A.13}{\ignorespaces Comprehensive Architectural Cross-Ablation Study (5-Fold Cross-Validation)}}{27}{table.A.13}%
+\contentsline {table}{\numberline {A.14}{\ignorespaces Green AI Analysis: Computational Complexity and Carbon Footprint ($0.67$ kg $\text {CO}_2$/kWh Bangladesh Grid Factor)}}{27}{table.A.14}%
+\contentsline {table}{\numberline {A.15}{\ignorespaces Performance Comparison of Diverse Machine Learning Classifiers (5-Fold Cross-Validation)}}{28}{table.A.15}%
+\contentsline {table}{\numberline {A.16}{\ignorespaces Comparison of Feature Extraction Paradigms (PCA vs. FA, Global vs. Segmented) from 1 to 30 Components (5-Fold CV)}}{28}{table.A.16}%
+\contentsline {table}{\numberline {A.17}{\ignorespaces mRMR Feature Count Sensitivity Across Diverse Classifiers (Segmented PCA, P=10, 5-Fold CV)}}{29}{table.A.17}%
+\contentsline {table}{\numberline {A.18}{\ignorespaces mRMR Feature Count Sensitivity Analysis — Segmented PCA (P=10), 5-Fold CV}}{30}{table.A.18}%
+\contentsline {table}{\numberline {A.19}{\ignorespaces Comparison of Metaheuristic Feature Selection Optimizers across 25 Epochs (5-Fold CV)}}{30}{table.A.19}%
+\contentsline {table}{\numberline {A.20}{\ignorespaces Per-Class Metrics — PU (9 Classes, 5-Fold CV)}}{31}{table.A.20}%
+\contentsline {table}{\numberline {A.21}{\ignorespaces Sample Efficiency: Classification Performance Under Varying Training Data Proportions (5-Fold CV)}}{31}{table.A.21}%
+\contentsline {table}{\numberline {A.22}{\ignorespaces Spatial Window Size Sensitivity across Diverse Machine Learning Classifiers (5-Fold CV)}}{31}{table.A.22}%
+\contentsline {table}{\numberline {A.23}{\ignorespaces Stage 3 Cartesian Summary: Mean Performance across Grid for Each Optimizer and Extraction Method (5-Fold CV)}}{32}{table.A.23}%
+\contentsline {table}{\numberline {A.24}{\ignorespaces Stage 4 Cartesian Summary: Spatial Patch Growth Performance (Seg-PCA, P=10, K=15, PSO)}}{32}{table.A.24}%
+\contentsline {table}{\numberline {A.25}{\ignorespaces Comprehensive Architectural Cross-Ablation Study (5-Fold Cross-Validation)}}{32}{table.A.25}%
+\contentsline {table}{\numberline {A.26}{\ignorespaces Green AI Analysis: Computational Complexity and Carbon Footprint ($0.67$ kg $\text {CO}_2$/kWh Bangladesh Grid Factor)}}{33}{table.A.26}%
+\contentsline {table}{\numberline {A.27}{\ignorespaces Performance Comparison of Diverse Machine Learning Classifiers (5-Fold Cross-Validation)}}{33}{table.A.27}%
+\contentsline {table}{\numberline {A.28}{\ignorespaces Comparison of Feature Extraction Paradigms (PCA vs. FA, Global vs. Segmented) from 1 to 30 Components (5-Fold CV)}}{33}{table.A.28}%
+\contentsline {table}{\numberline {A.29}{\ignorespaces mRMR Feature Count Sensitivity Across Diverse Classifiers (Segmented PCA, P=10, 5-Fold CV)}}{34}{table.A.29}%
+\contentsline {table}{\numberline {A.30}{\ignorespaces mRMR Feature Count Sensitivity Analysis — Segmented PCA (P=10), 5-Fold CV}}{35}{table.A.30}%
+\contentsline {table}{\numberline {A.31}{\ignorespaces Comparison of Metaheuristic Feature Selection Optimizers across 25 Epochs (5-Fold CV)}}{35}{table.A.31}%
+\contentsline {table}{\numberline {A.32}{\ignorespaces Per-Class Metrics — SA (16 Classes, 5-Fold CV)}}{36}{table.A.32}%
+\contentsline {table}{\numberline {A.33}{\ignorespaces Sample Efficiency: Classification Performance Under Varying Training Data Proportions (5-Fold CV)}}{36}{table.A.33}%
+\contentsline {table}{\numberline {A.34}{\ignorespaces Spatial Window Size Sensitivity across Diverse Machine Learning Classifiers (5-Fold CV)}}{37}{table.A.34}%
+\contentsline {table}{\numberline {A.35}{\ignorespaces Stage 3 Cartesian Summary: Mean Performance across Grid for Each Optimizer and Extraction Method (5-Fold CV)}}{37}{table.A.35}%
+\contentsline {table}{\numberline {A.36}{\ignorespaces Stage 4 Cartesian Summary: Spatial Patch Growth Performance (Seg-PCA, P=10, K=15, PSO)}}{38}{table.A.36}%

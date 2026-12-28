@@ -1,0 +1,20 @@
+% -------------------------------------------------------------
+% Table: Classifier Comparison Benchmark (K-Fold Model Comparison)
+% -------------------------------------------------------------
+\begin{table}[htbp]
+\centering
+\caption{Performance Comparison of Diverse Machine Learning Classifiers (5-Fold Cross-Validation)}
+\label{tab:pu_classifier_benchmark}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|l|c|c|c|c|c|c|c|}
+\hline
+\textbf{Classifier} & \textbf{OA (\%)} & \textbf{AA (\%)} & \textbf{Cohen $\kappa$} & \textbf{Precision (\%)} & \textbf{F1-Score (\%)} & \textbf{Train (s)} & \textbf{Test (s)} \\
+\hline
+\textbf{ExtraTrees (Proposed)} & \textbf{99.11 $\pm$ 0.27} & \textbf{98.05 $\pm$ 0.77} & \textbf{0.9883 $\pm$ 0.0036} & \textbf{99.09 $\pm$ 0.18} & \textbf{98.52 $\pm$ 0.48} & 0.7663 & 0.0294 \\
+RF & 98.91 $\pm$ 0.39 & 97.51 $\pm$ 0.86 & 0.9856 $\pm$ 0.0051 & 98.97 $\pm$ 0.26 & 98.16 $\pm$ 0.57 & 1.3542 & 0.0279 \\
+SVM & 98.00 $\pm$ 0.56 & 96.55 $\pm$ 0.96 & 0.9734 $\pm$ 0.0075 & 97.70 $\pm$ 0.32 & 97.08 $\pm$ 0.63 & 9.0448 & 3.4016 \\
+KNN & 89.66 $\pm$ 1.03 & 82.48 $\pm$ 0.79 & 0.8589 $\pm$ 0.0143 & 92.60 $\pm$ 0.81 & 85.75 $\pm$ 0.94 & 0.0107 & 0.2325 \\
+\hline
+\end{tabular}
+}
+\end{table}

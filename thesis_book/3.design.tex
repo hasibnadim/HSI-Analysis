@@ -1,183 +1,49 @@
-\chapter{System Architecture and Proposed Methodology}
+\chapter{System Architecture and Experimental Method}
 
-This chapter details the architectural design, algorithmic workflow, and mathematical formulations of the proposed hyperspectral image classification pipeline, followed by requirement specifications, tool ecosystems, work division, and project scheduling.
+This chapter describes the dataset-specific inputs, implemented processing stages, experimental settings, and evaluation procedure. It distinguishes the implementation from stronger methodological claims that the current experiments do not establish.
 
-\section{Requirement Analysis}
-To ensure practical applicability in operational remote sensing and academic research, the framework satisfies rigorous functional and non-functional requirements.
-
-\subsection{Functional Requirements}
-\begin{itemize}
-    \item \textbf{FR-1 (Multi-Format HSI Ingestion):} The system must seamlessly load standard MAT/TIF/CSV hyperspectral data cubes and associated integer ground-truth matrices.
-    \item \textbf{FR-2 (Spectral Band Segmentation):} The system must partition continuous spectral channels into distinct physical regions based on correlation boundaries.
-    \item \textbf{FR-3 (Localized Subspace Extraction):} The system must independently fit and transform localized PCA and FA models for each segmented region, scaling features to normalized ranges.
-    \item \textbf{FR-4 (Information-Theoretic Filtering):} The system must compute mutual information criteria via mRMR to select top $K$ candidate features.
-    \item \textbf{FR-5 (Metaheuristic Optimization):} The system must support swarm and evolutionary optimizers (PSO, GA, GWO, MFO) with customizable swarm populations, epochs, and fitness penalties.
-    \item \textbf{FR-6 (Spatial-Spectral Neighborhood Patching):} The system must extract symmetrically padded 3D spatial neighborhood tensor patches across arbitrary window sizes ($W \times W$).
-    \item \textbf{FR-7 (Evaluation and Map Synthesis):} The system must compute 5-Fold Stratified Cross-Validation metrics (OA, AA, $\kappa$, Precision, Recall, F1) and reconstruct 2D full-scene thematic classification maps.
-\end{itemize}
-
-\subsection{Non-Functional Requirements}
-\begin{itemize}
-    \item \textbf{NFR-1 (Accuracy and Generalization):} Achieve an Overall Accuracy exceeding 98\% across benchmark land-cover scenes while mitigating overfitting on scarce training samples.
-    \item \textbf{NFR-2 (Computational Latency):} Total training and evaluation latency must remain under 30 seconds on standard multi-core commodity CPUs without mandatory GPU hardware.
-    \item \textbf{NFR-3 (Memory Footprint):} Peak RAM utilization must not exceed 8~GB during patch extraction and classifier fitting.
-    \item \textbf{NFR-4 (Reproducibility):} All stochastic processes (cross-validation folds, metaheuristic population seeding, classifier tree splits) must be strictly governed by deterministic random seeds.
-    \item \textbf{NFR-5 (Modularity and Extensibility):} The codebase must support plug-and-play addition of new hyperspectral datasets (Pavia University, Salinas) and novel metaheuristic search algorithms.
-\end{itemize}
-
-\section{System Architecture and Pipeline Workflow}
-Figure~\ref{fig:pipeline_architecture} presents the high-level functional dataflow diagram of the proposed end-to-end framework.
-
-\begin{figure}[htbp]
-\centering
-\begin{framed}
-\centering
-\textbf{Raw HSI Hypercube} $\mathbf{X} \in \mathbb{R}^{H \times W \times B}$ \\
-$\Downarrow$ \\
-\textbf{Phase 1: Spectral Correlation Band Segmentation} $\rightarrow \{\mathcal{R}_1, \mathcal{R}_2, \dots, \mathcal{R}_M\}$ \\
-$\Downarrow$ \\
-\textbf{Phase 2: Per-Segment Feature Extraction (PCA/FA)} $\rightarrow \mathbf{Z} \in \mathbb{R}^{H \times W \times (M \times P)}$ \\
-$\Downarrow$ \\
-\textbf{Phase 3: mRMR Information-Theoretic Ranking} $\rightarrow \mathbf{Z}_{\text{mRMR}} \in \mathbb{R}^{H \times W \times K}$ \\
-$\Downarrow$ \\
-\textbf{Phase 4: Metaheuristic Swarm Search (PSO/GA/GWO/MFO)} $\rightarrow \mathbf{Z}^* \in \mathbb{R}^{H \times W \times d^*}$ \\
-$\Downarrow$ \\
-\textbf{Phase 5: Symmetrical Zero-Padding \& Spatial Patching ($W \times W$)} $\rightarrow \mathcal{P} \in \mathbb{R}^{N \times (W \cdot W \cdot d^*)}$ \\
-$\Downarrow$ \\
-\textbf{Phase 6: ExtraTrees Ensemble Classification (5-Fold Stratified CV \& Whole-Scene Map)}
-\end{framed}
-\caption{End-to-end architectural workflow of the proposed spatial-spectral HSI classification pipeline.}
-\label{fig:pipeline_architecture}
-\end{figure}
-
-\section{Detailed Phase-Wise Mathematical Formulation}
-
-\subsection{Phase 1: Correlation-Based Band Segmentation}
-The spectral correlation coefficient $r(i, j)$ between band $i$ and band $j$ across all $N_{pix} = H \times W$ spatial pixels is defined as:
-\begin{equation}
-    r(i, j) = \frac{\sum_{k=1}^{N_{pix}} (x_{k, i} - \bar{x}_i)(x_{k, j} - \bar{x}_j)}{\sqrt{\sum_{k=1}^{N_{pix}} (x_{k, i} - \bar{x}_i)^2 \sum_{k=1}^{N_{pix}} (x_{k, j} - \bar{x}_j)^2}}
-\end{equation}
-Contiguous bands exhibiting high intra-block correlations are partitioned into $M$ disjoint spectral regions. For Indian Pines ($B = 200$ calibrated bands), correlation analysis partitions the hypercube into $M = 3$ natural sub-regions:
-\begin{align}
-    \mathcal{R}_1 &= \mathbf{X}[:, :, 0:36] \quad &(36 \text{ visible bands}) \\
-    \mathcal{R}_2 &= \mathbf{X}[:, :, 36:102] \quad &(66 \text{ near-infrared bands}) \\
-    \mathcal{R}_3 &= \mathbf{X}[:, :, 102:200] \quad &(98 \text{ shortwave-infrared bands})
-\end{align}
-
-\subsection{Phase 2: Per-Segment Localized Dimensionality Reduction}
-For each segment $\mathcal{R}_m$ ($m = 1, \dots, M$), spatial dimensions are reshaped to $\tilde{\mathbf{X}}_m \in \mathbb{R}^{N_{pix} \times B_m}$. PCA or Factor Analysis is fitted independently to extract $P$ components:
-\begin{equation}
-    \mathbf{Z}_m = \text{FitTransform}(\tilde{\mathbf{X}}_m, P) \in \mathbb{R}^{N_{pix} \times P}
-\end{equation}
-Features are scaled to $[0, 1]$ via min-max normalization, reshaped to spatial grid dimensions, and concatenated across spectral channels:
-\begin{equation}
-    \mathbf{Z}_{\text{concat}} = [\mathbf{Z}_1 \,\|\, \mathbf{Z}_2 \,\|\, \dots \,\|\, \mathbf{Z}_M] \in \mathbb{R}^{H \times W \times (M \cdot P)}
-\end{equation}
-For $M = 3$ and $P = 10$, this produces an intermediate cube of 30 localized components.
-
-\subsection{Phase 3: mRMR Information-Theoretic Pre-Selection}
-Using labeled ground-truth samples $(y > 0)$, the continuous component values are evaluated against discrete class labels. The mRMR algorithm greedily selects the top $K$ features that maximize Mutual Information with the ground-truth classes while minimizing redundancy among chosen features:
-\begin{equation}
-    \mathcal{S}_K = \arg \max_{\mathcal{S} \subset \mathcal{F}, |\mathcal{S}| = K} \left[ \frac{1}{|\mathcal{S}|} \sum_{f_i \in \mathcal{S}} I(f_i; C) - \frac{1}{|\mathcal{S}|^2} \sum_{f_i, f_j \in \mathcal{S}} I(f_i; f_j) \right]
-\end{equation}
-For $K = 15$, the 30 concatenated features are filtered down to the 15 most salient components $\mathbf{Z}_{\text{mRMR}} \in \mathbb{R}^{H \times W \times 15}$.
-
-\subsection{Phase 4: Metaheuristic Feature Selection}
-To resolve complex multi-feature interactions, metaheuristic optimization operates as a wrapper on the $K$ candidates. A continuous position vector $\mathbf{s} \in [0, 1]^K$ is thresholded into a binary feature mask $\mathbf{b} \in \{0, 1\}^K$:
-\begin{equation}
-    b_j = \begin{cases} 1 & \text{if } s_j \ge 0.5 \\ 0 & \text{otherwise} \end{cases}
-\end{equation}
-The multi-objective fitness function balances classification performance with feature parsimony:
-\begin{equation}
-    \text{Fitness}(\mathbf{s}) = \text{Accuracy}_{\text{3-Fold CV}}(\mathbf{b}) - \alpha \left( \frac{\sum_{j=1}^K b_j}{K} \right)
-\end{equation}
-where $\alpha = 0.01$ is the feature penalty coefficient. In this thesis, Particle Swarm Optimization (PSO) is deployed with population size 20 over 5--25 epochs, and rigorously benchmarked against Genetic Algorithm (GA), Grey Wolf Optimizer (GWO), and Moth-Flame Optimization (MFO). The optimal binary solution yields the final reduced cube $\mathbf{Z}^* \in \mathbb{R}^{H \times W \times d^*}$ ($d^* \le K$).
-
-\subsection{Phase 5: Spatial-Spectral Neighborhood Patch Extraction}
-To prevent border truncation during neighborhood window sampling, the optimized cube $\mathbf{Z}^*$ is symmetrically padded with margin $m = \lfloor(W - 1) / 2\rfloor$:
-\begin{equation}
-    \mathbf{Z}_{\text{pad}} \in \mathbb{R}^{(H + 2m) \times (W + 2m) \times d^*}
-\end{equation}
-For every labeled coordinate $(r, c)$ where $y(r, c) > 0$, a 3D sub-cube $\mathcal{P}_{r, c} \in \mathbb{R}^{W \times W \times d^*}$ is extracted and flattened into a 1D vector of length $D_{\text{patch}} = W \cdot W \cdot d^*$:
-\begin{equation}
-    \mathbf{p}_{r, c} = \text{vec}\left( \mathbf{Z}_{\text{pad}}[r : r + W, \; c : c + W, \; :] \right) \in \mathbb{R}^{D_{\text{patch}}}
-\end{equation}
-All sample patch vectors are standardized to zero mean and unit variance via StandardScaler.
-
-\subsection{Phase 6: Classifier Training and Stratified Validation}
-The standardized patch matrix $\mathbf{X}_{\text{patches}} \in \mathbb{R}^{N \times D_{\text{patch}}}$ is evaluated across $K_{\text{folds}} = 5$ stratified folds:
-\begin{itemize}
-    \item In each fold, 80\% of labeled samples train the Extremely Randomized Trees (ExtraTrees) classifier ($T = 100$ trees).
-    \item 20\% unseen holdout samples evaluate performance.
-    \item For spatial classification map visualization, a strict 50\% training / 50\% testing stratified split is trained, and whole-scene inference is mapped to generate the thematic map.
-\end{itemize}
-
-\section{Tools and Technologies Used}
-The implementation leverages modern scientific computing libraries within a Python 3.13 environment, as summarized in Table~\ref{tab:tools}.
+\section{Datasets}
+Three benchmark scenes are used. Dataset dimensions and spectral segmentation are summarized in Table~\ref{tab:datasets}. Indian Pines is the corrected 200-band AVIRIS cube. Pavia University contains 103 ROSIS bands. Salinas is the corrected 204-band AVIRIS cube. Class labels and scene sizes follow the project loader and the cited benchmark sources \cite{baumgardner2015220,hsiBenchmarkScenes}.
 
 \begin{table}[htbp]
 \centering
-\caption{Software Tools, Frameworks, and Libraries Employed}
-\label{tab:tools}
-\begin{tabular}{|l|l|p{7.5cm}|}
+\caption{Datasets and the fixed contiguous band ranges used by the implementation}
+\label{tab:datasets}
+\begin{tabular}{|l|c|c|c|l|}
 \hline
-\textbf{Category} & \textbf{Tool / Library} & \textbf{Role in Proposed Architecture} \\
+\textbf{Dataset} & \textbf{Scene size} & \textbf{Bands} & \textbf{Classes} & \textbf{Implemented ranges} \\
 \hline
-Programming Language & Python 3.13 & Core language for pipeline scripting, data handling, and experiments. \\
-Scientific Computing & NumPy \& SciPy & High-performance multi-dimensional array manipulation and MAT I/O. \\
-Dimensionality Reduction & Scikit-Learn & Implementation of PCA, Factor Analysis, StandardScaler, and MinMaxScaler. \\
-Information Theoretic & mRMR-selection & Efficient Mutual Information-based feature ranking and selection. \\
-Metaheuristic Engines & Mealpy 3.0+ & Unified implementations of PSO, GA, GWO, and MFO metaheuristics. \\
-Supervised Classifiers & Scikit-Learn & Implementations of ExtraTrees, Random Forest, SVM, and KNN classifiers. \\
-Evaluation \& Metrics & Scikit-Learn & Computation of OA, AA, Cohen's Kappa, Precision, Recall, and F1. \\
-Visualization & Matplotlib \& Seaborn & Plotting 2D heatmaps, convergence curves, and classification maps. \\
-Documentation & \LaTeX{} (TeX Live / MiKTeX) & Typesetting the publication-ready thesis book and report artifacts. \\
+Indian Pines & $145 \times 145$ & 200 & 16 & 0--35; 36--101; 102--199 \\
+Pavia University & $610 \times 340$ & 103 & 9 & 0--36; 37--71; 72--102 \\
+Salinas & $512 \times 217$ & 204 & 16 & 0--35; 36--80; 81--105; 106--203 \\
 \hline
 \end{tabular}
 \end{table}
 
-\section{Work Division and Team Management}
-To ensure structured and rigorous project execution, responsibilities were divided among team members according to Table~\ref{tab:work_division}.
+The ranges above are fixed dataset-specific slices in the implementation. They are not produced by a learned correlation-boundary detector. The segmentation names in plots and result tables refer to these predefined contiguous regions.
 
-\begin{table}[htbp]
-\centering
-\caption{Work Division and Team Task Allocation}
-\label{tab:work_division}
-\begin{tabular}{|p{4.5cm}|p{9.5cm}|}
-\hline
-\textbf{Team Member} & \textbf{Assigned Research and Implementation Responsibilities} \\
-\hline
-Student 1 Name (ID: 0000000001) & Dataset pre-processing, spectral correlation band segmentation, PCA/FA localized dimensionality reduction, and mRMR integration. \\
-\hline
-Student 2 Name (ID: 0000000002) & Metaheuristic optimization algorithms (PSO, GA, GWO, MFO), objective fitness formulation, and 2D Cartesian interaction heatmaps. \\
-\hline
-Student 3 Name (ID: 0000000003) & Spatial patch extraction module, ExtraTrees/RF/SVM/KNN classifier benchmarking, 5-fold CV evaluation, and \LaTeX{} documentation. \\
-\hline
-\end{tabular}
-\end{table}
+\section{Pipeline}
+\subsection{Data preparation}
+Each dataset loader returns a floating-point spectral cube, a two-dimensional integer ground-truth map, and a class-name list. Label zero denotes an unlabeled pixel; positive labels identify classes. The experiments use the supplied corrected cubes and do not claim a new atmospheric correction procedure.
 
-\section{Project Timeline and Milestone Schedule}
-The project timeline spanned across structured academic phases as outlined in Table~\ref{tab:timeline}.
+\subsection{Global and segmented feature extraction}
+PCA and FA are evaluated either on the full spectral cube or independently on the predefined segments. For a segmented setting, the requested number of components is extracted from each region and concatenated along the feature axis. The resulting components are min-max scaled by the implementation. Component limits depend on each region's band count and the study grid.
 
-\begin{table}[htbp]
-\centering
-\caption{Project Execution Timeline and Milestone Phases}
-\label{tab:timeline}
-\begin{tabular}{|l|l|p{7cm}|}
-\hline
-\textbf{Phase} & \textbf{Duration} & \textbf{Key Deliverables and Milestones} \\
-\hline
-Phase 1: Literature Review & Weeks 1--4 & Comprehensive study of HSI challenges, dimensionality reduction, and gap identification. \\
-Phase 2: Architectural Design & Weeks 5--8 & Mathematical formulation of segmented PCA/FA, mRMR filtering, and PSO fitness. \\
-Phase 3: Core Implementation & Weeks 9--14 & Building modular Python pipeline; multi-core parallelization and checkpointing. \\
-Phase 4: Indian Pines Benchmarking & Weeks 15--18 & Exhaustive empirical studies (8 distinct studies), Cartesian sweeps, and metric exports. \\
-Phase 5: Initial Thesis Book Draft & Weeks 19--20 & Synthesizing methodology, Indian Pines results, and \LaTeX{} book chapters (Current Phase). \\
-Phase 6: Multi-Dataset Extension & Weeks 21--24 & Incorporating Pavia University and Salinas datasets; cross-scene validation. \\
-Phase 7: Final Defense \& Publication & Weeks 25--26 & Final report refinement, journal submission, and final oral defense. \\
-\hline
-\end{tabular}
-\end{table}
+\subsection{mRMR and metaheuristic search}
+mRMR ranks labeled-pixel features and limits the candidate set to a selected count $K$. PSO, GA, GWO, and MFO then search binary subsets of those candidates. The Cartesian optimizer study varies extraction method, component count $P$, feature count $K$, and optimizer; it excludes configurations where $K>P$. The separate optimizer benchmark is a different study and should not be conflated with the Cartesian-grid averages.
 
-\section{Summary}
-This chapter presented the detailed functional architecture of the proposed multi-stage hyperspectral classification pipeline. Each phase—from correlation-based spectral segmentation to spatial-spectral neighborhood patching and ensemble classification—was mathematically formulated. Furthermore, tool stacks, work distributions, and development milestones were documented. The next chapter provides an extensive empirical evaluation and discusses the experimental findings on the Indian Pines benchmark dataset.
+\subsection{Spatial representation and classifiers}
+For each labeled pixel, a centered $W \times W$ neighborhood is taken from the reduced feature cube, padded at scene boundaries, and flattened for classifier input. The evaluated classifiers are ExtraTrees, Random Forest, Support Vector Machine (SVM), and K-Nearest Neighbors (KNN). The result tables include several study-specific feature counts and sample limits; therefore, a score from one stage is not automatically a replacement for a score from another stage.
 
+\section{Experimental Studies and Metrics}
+The completed artifacts cover: (1) feature-extraction sweeps; (2) mRMR sweeps and component/feature interactions; (3) optimizer benchmark and Cartesian optimizer studies; (4) spatial-patch sweeps and Cartesian patch comparisons; (5) architecture ablation; (6) classifier benchmark and thematic maps; (7) sample efficiency; and (8) computing-impact estimates. The study-level tables and figures are included locally in this thesis under \texttt{tables/} and \texttt{figures/}.
+
+Overall Accuracy (OA) is the proportion of correct predictions; Average Accuracy (AA) is the mean of per-class accuracies; Cohen's $\kappa$ adjusts agreement for chance; and macro precision, recall, and F1 summarize class-balanced performance. Reported $\pm$ values are the standard deviations stored in the corresponding generated table.
+
+\section{Existing Evaluation Protocol}
+The completed results were generated using the project's existing random stratified pixel-level splits. Several stages use five-fold cross-validation; sample-efficiency studies use repeated stratified random splits. Some feature transformations use the full scene, and mRMR ranking and metaheuristic selection use labeled data before the classifier folds. Spatial patches centered on nearby pixels can overlap even when their center pixels are assigned to different folds.
+
+These choices create possible information leakage and spatial dependence between training and test samples. The results in this thesis are therefore descriptive outputs of the existing protocol, not independent estimates of performance on unseen geographic areas. Spatially separated folds, a buffer at least as large as the patch radius, and fold-local fitting of label-informed feature selection would be needed for stronger generalization claims \cite{nalepa2019validating}. No such corrected rerun is claimed here.
+
+\section{Computing Environment}
+The project was developed in Python with NumPy, SciPy, scikit-learn, Joblib, Matplotlib, and related scientific-computing packages. The reported workstation class is an 8-core CPU system with 16 GB of RAM. Exact package versions and peak process memory should be recorded from the experiment environment before final submission; this thesis does not infer them from the result tables.

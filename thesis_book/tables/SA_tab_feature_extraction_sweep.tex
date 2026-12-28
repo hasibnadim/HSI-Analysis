@@ -1,0 +1,30 @@
+% -------------------------------------------------------------
+% Table: Feature Extraction Method & Dimensionality Sweep (1 to 30)
+% -------------------------------------------------------------
+\begin{table}[htbp]
+\centering
+\caption{Comparison of Feature Extraction Paradigms (PCA vs. FA, Global vs. Segmented) from 1 to 30 Components (5-Fold CV)}
+\label{tab:sa_feature_extraction_sweep}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Components ($k$)} & \textbf{Global PCA (\%)} & \textbf{Segmented PCA (\%)} & \textbf{Global FA (\%)} & \textbf{Segmented FA (\%)} \\
+\hline
+1 & 71.68 & 93.67 & 68.58 & 93.62 \\
+2 & 86.96 & 94.03 & 86.54 & 94.44 \\
+3 & 92.00 & 95.34 & 92.73 & 95.98 \\
+5 & 94.23 & 96.29 & 94.58 & 96.27 \\
+8 & 95.46 & 96.38 & 95.33 & 96.36 \\
+\textbf{10 (Selected)} & 95.58 & \textbf{96.21} & 95.92 & 95.91 \\
+12 & 95.41 & 95.98 & 96.24 & 95.61 \\
+15 & 96.09 & 95.91 & 95.80 & 95.20 \\
+18 & 96.35 & 95.67 & 96.17 & 94.62 \\
+20 & 96.28 & 95.49 & 96.02 & 94.57 \\
+22 & 96.19 & 95.51 & 95.79 & 94.54 \\
+25 & 96.16 & 95.43 & 95.72 & 94.68 \\
+28 & 96.11 & 95.28 & 95.58 & 94.69 \\
+30 & 96.00 & 95.17 & 95.59 & 94.63 \\
+\hline
+\end{tabular}%
+}
+\end{table}

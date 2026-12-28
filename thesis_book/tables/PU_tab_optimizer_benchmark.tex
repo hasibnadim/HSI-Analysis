@@ -1,0 +1,20 @@
+% -------------------------------------------------------------
+% Table: Metaheuristic Optimizer Benchmark (25 Epochs)
+% -------------------------------------------------------------
+\begin{table}[htbp]
+\centering
+\caption{Comparison of Metaheuristic Feature Selection Optimizers across 25 Epochs (5-Fold CV)}
+\label{tab:pu_optimizer_benchmark}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|l|c|c|c|c|c|c|}
+\hline
+\textbf{Optimizer Algorithm} & \textbf{Selected Count} & \textbf{Search Time (s)} & \textbf{OA (\%)} & \textbf{AA (\%)} & \textbf{Cohen $\kappa$} & \textbf{F1-Score (\%)} \\
+\hline
+\textbf{PSO (Proposed)} & \textbf{8} & 2.96 & \textbf{94.16 $\pm$ 0.42} & \textbf{91.99} & \textbf{0.9223} & \textbf{92.69} \\
+GWO & 11 & 6.34 & 94.86 $\pm$ 0.10 & 92.29 & 0.9316 & 93.04 \\
+GA & 10 & 10.28 & 94.83 $\pm$ 0.19 & 92.14 & 0.9313 & 92.72 \\
+MFO & 10 & 10.36 & 94.85 $\pm$ 0.26 & 92.56 & 0.9315 & 93.22 \\
+\hline
+\end{tabular}%
+}
+\end{table}

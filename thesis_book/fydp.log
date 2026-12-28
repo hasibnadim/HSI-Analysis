@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.2) (preloaded format=pdflatex 2026.3.8)  12 NOV 2026 18:14
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.2) (preloaded format=pdflatex 2026.3.8)  24 DEC 2026 21:07
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -474,24 +474,24 @@ File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
 ) (fydp.aux)
 \openout1 = `fydp.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 31.
-LaTeX Font Info:    ... okay on input line 31.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 31.
-LaTeX Font Info:    ... okay on input line 31.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 31.
-LaTeX Font Info:    ... okay on input line 31.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 31.
-LaTeX Font Info:    ... okay on input line 31.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 31.
-LaTeX Font Info:    ... okay on input line 31.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 31.
-LaTeX Font Info:    ... okay on input line 31.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 31.
-LaTeX Font Info:    ... okay on input line 31.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 31.
-LaTeX Font Info:    ... okay on input line 31.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 31.
-LaTeX Font Info:    ... okay on input line 31.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
 
 (C:\Users\Hasib Nadim\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-
 pdf.mkii
@@ -518,7 +518,7 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 -sys.cfg
 File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
-Package hyperref Info: Link coloring OFF on input line 31.
+Package hyperref Info: Link coloring OFF on input line 32.
  (fydp.out) (fydp.out)
 \@outlinefile=\write4
 \openout4 = `fydp.out'.
@@ -541,7 +541,7 @@ Package hyperref Info: Link coloring OFF on input line 31.
 * \oddsidemargin=13.08827pt
 * \evensidemargin=13.08827pt
 * \topmargin=-23.91173pt
-* \headheight=12.0pt
+* \headheight=14.0pt
 * \headsep=25.0pt
 * \topskip=11.0pt
 * \footskip=30.0pt
@@ -559,16 +559,16 @@ Package hyperref Info: Link coloring OFF on input line 31.
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
 (0.0.title.tex
-Overfull \hbox (3.20865pt too wide) in paragraph at lines 4--4
- | 
- []
+LaTeX Font Info:    Trying to load font information for U+msa on input line 6.
 
-
-Overfull \hbox (3.20865pt too wide) in paragraph at lines 8--9
- []| 
- []
-
-<./VU_Logo.png, id=323, 321.2pt x 321.2pt>
+(C:\Users\Hasib Nadim\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 6.
+(C:\Users\Hasib Nadim\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+)
+<./VU_Logo.png, id=267, 321.2pt x 321.2pt>
 File: ./VU_Logo.png Graphic file (type png)
 <use ./VU_Logo.png>
 Package pdftex.def Info: ./VU_Logo.png  used on input line 40.
@@ -581,35 +581,12 @@ File: ./VU_Logo.png Graphic file (type png)
 <use ./VU_Logo.png>
 Package pdftex.def Info: ./VU_Logo.png  used on input line 2.
 (pdftex.def)             Requested size: 112.42168pt x 112.42168pt.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 24.
-
-
-(C:\Users\Hasib Nadim\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
-File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 24.
-
-(C:\Users\Hasib Nadim\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
-File: umsb.fd 2013/01/14 v3.01 AMS symbols B
-)
-Overfull \hbox (23.99997pt too wide) in paragraph at lines 23--40
-[] 
- []
-
-)
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 13.59999pt, for example:
-(fancyhdr)                \setlength{\headheight}{13.59999pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
-
-
 pdfTeX warning (ext4): destination with the same identifier (name{page.i}) has 
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.46 \clearpage
+l.47 \clearpage
                 [1
 
 ] (0.2.cer.tex
@@ -617,61 +594,23 @@ File: ./VU_Logo.png Graphic file (type png)
 <use ./VU_Logo.png>
 Package pdftex.def Info: ./VU_Logo.png  used on input line 2.
 (pdftex.def)             Requested size: 112.42168pt x 112.42168pt.
-)
+) [2
 
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 13.59999pt, for example:
-(fancyhdr)                \setlength{\headheight}{13.59999pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
+] (0.3.ack.tex [3
 
-[2
-
-] (0.3.ack.tex
-Overfull \hbox (3.20865pt too wide) in paragraph at lines 3--5
- | 
- []
-
-[3
-
-]) (0.4.pub.tex
-Overfull \hbox (3.20865pt too wide) in paragraph at lines 3--5
- | 
- []
-
-[4
+]) (0.4.pub.tex [4
 
 
-]) (fydp.toc [5
+])
+(fydp.toc [5
 
 
 
-]
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 13.59999pt, for example:
-(fancyhdr)                \setlength{\headheight}{13.59999pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
-
-[6])
+] [6])
 \tf@toc=\write5
 \openout5 = `fydp.toc'.
 
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 13.59999pt, for example:
-(fancyhdr)                \setlength{\headheight}{13.59999pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
-
-[7] (abb.tex
-Overfull \hbox (3.20865pt too wide) in paragraph at lines 3--5
- | 
- []
-
-[8
+ [7] (abb.tex [8
 
 ]) (fydp.lof)
 \tf@lof=\write6
@@ -681,39 +620,15 @@ Overfull \hbox (3.20865pt too wide) in paragraph at lines 3--5
 
 
 
-]
+] (fydp.lot [10
 
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 13.59999pt, for example:
-(fancyhdr)                \setlength{\headheight}{13.59999pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
-[10] (fydp.lot)
+])
 \tf@lot=\write7
 \openout7 = `fydp.lot'.
 
- [11
-
-
-] (0.5.abstract.tex
-Overfull \hbox (3.20865pt too wide) in paragraph at lines 4--6
- | 
- []
-
-
-Overfull \hbox (8.49199pt too wide) in paragraph at lines 12--13
-\OT1/cmr/m/n/10.95 bands, 16 agri-cul-tural and for-est classes). Ex-ten-sive e
-m-pir-i-cal bench-mark-ing|encompassing
- []
-
-
-Overfull \hbox (29.36794pt too wide) in paragraph at lines 12--13
-\OT1/cmr/m/n/10.95 mizer con-ver-gence tra-jec-to-ries, spa-tial win-dow scal-i
-ng, and sam-ple ef-fi-ciency tests|demonstrates
- []
-
-[12
+ [11]
+(0.5.abstract.tex [12
 
 ]) (1.intro.tex
 Chapter 1.
@@ -722,77 +637,11 @@ Chapter 1.
 
 
 
-]
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 13.59999pt, for example:
-(fancyhdr)                \setlength{\headheight}{13.59999pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
-
-[2]
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 13.59999pt, for example:
-(fancyhdr)                \setlength{\headheight}{13.59999pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
-
-[3]
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 13.59999pt, for example:
-(fancyhdr)                \setlength{\headheight}{13.59999pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
-
-[4]
-Overfull \hbox (7.1841pt too wide) in paragraph at lines 61--62
-\OT1/cmr/m/n/10.95 tions of HSI, global vs. lo-cal-ized di-men-sion-al-ity re-d
-uc-tion, fea-ture se-lec-tion paradigms,
- []
-
-) (2.back.tex
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 13.59999pt, for example:
-(fancyhdr)                \setlength{\headheight}{13.59999pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
-
-[5]
+] [2]) (2.back.tex [3]
 Chapter 2.
-[6
+[4
 
-]
-Overfull \hbox (10.81332pt too wide) in paragraph at lines 33--35
-\OT1/cmr/m/n/10.95 The ex-tracted com-po-nents are then con-cate-nated along th
-e spec-tral axis: $\OT1/cmr/bx/n/10.95 Z \OT1/cmr/m/n/10.95 = [\OT1/cmr/bx/n/10
-.95 Z[]\OML/cmm/m/it/10.95 ; [] ; \OT1/cmr/bx/n/10.95 Z[]\OT1/cmr/m/n/10.95 ] \
-OMS/cmsy/m/n/10.95 2
- []
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 13.59999pt, for example:
-(fancyhdr)                \setlength{\headheight}{13.59999pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
-
-[7]
-Overfull \hbox (10.32709pt too wide) in paragraph at lines 51--52
-\OT1/cmr/m/n/10.95 Wrapper tech-niques eval-u-ate fea-ture sub-sets us-ing an a
-c-tual learn-ing model's cross-validation
- []
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 13.59999pt, for example:
-(fancyhdr)                \setlength{\headheight}{13.59999pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
-
-[8]
+] [5] [6]
 Underfull \hbox (badness 10000) in paragraph at lines 108--108
 []\OT1/cmr/m/n/10.95 Standard Global
  []
@@ -898,573 +747,238 @@ Underfull \hbox (badness 10000) in paragraph at lines 108--108
  []
 
 
+Underfull \hbox (badness 2065) in paragraph at lines 108--108
+[]\OT1/cmr/m/n/10.95 Computational and data
+ []
+
+
+Underfull \hbox (badness 4765) in paragraph at lines 108--108
+\OT1/cmr/m/n/10.95 re-quire-ments de-pend on
+ []
+
+
+Underfull \hbox (badness 5533) in paragraph at lines 108--108
+\OT1/cmr/m/n/10.95 not di-rectly com-pa-ra-ble
+ []
+
+
+Underfull \hbox (badness 1466) in paragraph at lines 108--108
+\OT1/cmr/m/n/10.95 pute, and val-i-da-tion as-
+ []
+
+
+Underfull \hbox (badness 5175) in paragraph at lines 108--108
+\OT1/cmr/m/n/10.95 si-fiers and re-port their
+ []
+
+
 Underfull \hbox (badness 10000) in paragraph at lines 108--108
-\OT1/cmr/m/n/10.95 slow train-ing la-ten-cies,
+\OT1/cmr/m/n/10.95 set-tings and es-ti-mated
  []
 
-
-Underfull \hbox (badness 5105) in paragraph at lines 108--108
-\OT1/cmr/m/n/10.95 com-put-ing so-lu-tions de-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 108--108
-[]\OT1/cmr/m/n/10.95 Lightweight Ex-tra-Trees
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 108--108
-\OT1/cmr/m/n/10.95 en-sem-ble achiev-ing
- []
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 13.59999pt, for example:
-(fancyhdr)                \setlength{\headheight}{13.59999pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
-
-[9]) (3.design.tex
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 13.59999pt, for example:
-(fancyhdr)                \setlength{\headheight}{13.59999pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
-
-[10]
+[7]) (3.design.tex [8]
 Chapter 3.
-[11
+[9
 
-]
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 13.59999pt, for example:
-(fancyhdr)                \setlength{\headheight}{13.59999pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
-
-[12]
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 13.59999pt, for example:
-(fancyhdr)                \setlength{\headheight}{13.59999pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
-
-[13]
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 13.59999pt, for example:
-(fancyhdr)                \setlength{\headheight}{13.59999pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
-
-[14]
-Underfull \hbox (badness 2073) in paragraph at lines 127--128
-[]\OT1/cmr/m/n/10.95 High-performance multi-dimensional ar-ray
- []
-
-
-Underfull \hbox (badness 2762) in paragraph at lines 131--132
-[]\OT1/cmr/m/n/10.95 Implementations of Ex-tra-Trees, Ran-dom
- []
-
-
-Underfull \hbox (badness 4673) in paragraph at lines 134--135
-[]\OT1/cmr/m/n/10.95 Typesetting the publication-ready the-sis
- []
-
-
-Overfull \hbox (85.3349pt too wide) in paragraph at lines 122--137
- [][] 
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 150--150
-[]\OT1/cmr/m/n/10.95 Student 1 Name (ID:
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 152--152
-[]\OT1/cmr/m/n/10.95 Student 2 Name (ID:
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 154--154
-[]\OT1/cmr/m/n/10.95 Student 3 Name (ID:
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 154--155
-[]\OT1/cmr/m/n/10.95 Spatial patch ex-trac-tion mod-ule, Ex-tra-
- []
-
-
-Underfull \hbox (badness 1762) in paragraph at lines 154--155
-\OT1/cmr/m/n/10.95 Trees/RF/SVM/KNN clas-si-fier bench-mark-ing, 5-fold
- []
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 13.59999pt, for example:
-(fancyhdr)                \setlength{\headheight}{13.59999pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
-
-[15]
-Overfull \hbox (50.67735pt too wide) in paragraph at lines 166--179
- [][] 
- []
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 13.59999pt, for example:
-(fancyhdr)                \setlength{\headheight}{13.59999pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
-
-[16]) (4.implementation.tex
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 13.59999pt, for example:
-(fancyhdr)                \setlength{\headheight}{13.59999pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
-
-[17]
+] [10]) (4.implementation.tex [11]
 Chapter 4.
-[18
+[12
 
 ]
-Overfull \hbox (72.53311pt too wide) in paragraph at lines 21--37
- [][] 
- []
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 13.59999pt, for example:
-(fancyhdr)                \setlength{\headheight}{13.59999pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
-
-[19]
-Overfull \hbox (3.03943pt too wide) in paragraph at lines 56--57
-[]\OT1/cmr/bx/n/10.95 Precision, Re-call, and F1-Score: \OT1/cmr/m/n/10.95 Macr
-o-averaged and class-wise har-monic means: 
- []
-
-
-Overfull \hbox (23.21474pt too wide) in paragraph at lines 62--62
-[]\OT1/cmr/bx/n/14.4 Study 1: Fea-ture Ex-trac-tion Paradigm Com-par-i-son (Glo
-bal
- []
-
-(tables/tab_feature_extraction_sweep.tex
-Overfull \hbox (115.21237pt too wide) in paragraph at lines 8--28
- [][] 
- []
-
-)
-<./figures/IP_feature_extraction_comparison_1to30.png, id=720, 686.565pt x 433.
+<./figures/IP_feature_extraction_comparison_1to30.png, id=617, 686.565pt x 433.
 62pt>
 File: ./figures/IP_feature_extraction_comparison_1to30.png Graphic file (type p
 ng)
 <use ./figures/IP_feature_extraction_comparison_1to30.png>
 Package pdftex.def Info: ./figures/IP_feature_extraction_comparison_1to30.png  
-used on input line 69.
-(pdftex.def)             Requested size: 375.57846pt x 237.20152pt.
-<./figures/IP_stage1_extraction_sweep_all_classifiers.png, id=722, 1011.78pt x 
-722.7pt>
-File: ./figures/IP_stage1_extraction_sweep_all_classifiers.png Graphic file (ty
-pe png)
-<use ./figures/IP_stage1_extraction_sweep_all_classifiers.png>
-Package pdftex.def Info: ./figures/IP_stage1_extraction_sweep_all_classifiers.p
-ng  used on input line 76.
-(pdftex.def)             Requested size: 375.57846pt x 268.27701pt.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 83.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\times' on input line 83.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 83.
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 13.59999pt, for example:
-(fancyhdr)                \setlength{\headheight}{13.59999pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
-
-[20]
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 13.59999pt, for example:
-(fancyhdr)                \setlength{\headheight}{13.59999pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
-
-[21 <./figures/IP_feature_extraction_comparison_1to30.png> <./figures/IP_stage1
-_extraction_sweep_all_classifiers.png>] (tables/tab_mrmr_sweep.tex)
-(tables/tab_mrmr_classifiers_p10.tex)
-<./figures/IP_heatmap_seg_pca_mrmr.png, id=738, 758.835pt x 505.89pt>
-File: ./figures/IP_heatmap_seg_pca_mrmr.png Graphic file (type png)
-<use ./figures/IP_heatmap_seg_pca_mrmr.png>
-Package pdftex.def Info: ./figures/IP_heatmap_seg_pca_mrmr.png  used on input l
-ine 91.
-(pdftex.def)             Requested size: 375.57846pt x 250.3893pt.
-<./figures/IP_heatmap_global_pca_mrmr.png, id=739, 758.835pt x 505.89pt>
-File: ./figures/IP_heatmap_global_pca_mrmr.png Graphic file (type png)
-<use ./figures/IP_heatmap_global_pca_mrmr.png>
-Package pdftex.def Info: ./figures/IP_heatmap_global_pca_mrmr.png  used on inpu
-t line 98.
-(pdftex.def)             Requested size: 375.57846pt x 250.3893pt.
-<./figures/IP_mrmr_sweep_1to29.png, id=740, 722.7pt x 397.485pt>
-File: ./figures/IP_mrmr_sweep_1to29.png Graphic file (type png)
-<use ./figures/IP_mrmr_sweep_1to29.png>
-Package pdftex.def Info: ./figures/IP_mrmr_sweep_1to29.png  used on input line 
-105.
-(pdftex.def)             Requested size: 375.57846pt x 206.56601pt.
-<./figures/IP_mrmr_sweep_classifiers_p10.png, id=741, 722.7pt x 397.485pt>
-File: ./figures/IP_mrmr_sweep_classifiers_p10.png Graphic file (type png)
-<use ./figures/IP_mrmr_sweep_classifiers_p10.png>
-Package pdftex.def Info: ./figures/IP_mrmr_sweep_classifiers_p10.png  used on i
-nput line 112.
-(pdftex.def)             Requested size: 375.57846pt x 206.56601pt.
-
-Overfull \hbox (9.22313pt too wide) in paragraph at lines 119--119
-[]\OT1/cmr/bx/n/14.4 Study 3: Meta-heuris-tic Op-ti-mizer Bench-mark and Carte-
-
- []
-
-(tables/tab_optimizer_benchmark.tex
-Overfull \hbox (174.82005pt too wide) in paragraph at lines 8--18
- [][] 
- []
-
-) (tables/tab_stage3_optimizer_cartesian.tex
-Overfull \hbox (106.25812pt too wide) in paragraph at lines 6--28
- [][] 
- []
-
-)
-<./figures/IP_optimizer_convergence_25epochs.png, id=745, 650.43pt x 397.485pt>
-
-File: ./figures/IP_optimizer_convergence_25epochs.png Graphic file (type png)
-<use ./figures/IP_optimizer_convergence_25epochs.png>
-Package pdftex.def Info: ./figures/IP_optimizer_convergence_25epochs.png  used 
-on input line 127.
-(pdftex.def)             Requested size: 375.57846pt x 229.5225pt.
-<./figures/IP_stage3_best_wins_heatmap_seg_pca.png, id=746, 686.565pt x 469.755
-pt>
-File: ./figures/IP_stage3_best_wins_heatmap_seg_pca.png Graphic file (type png)
-
-<use ./figures/IP_stage3_best_wins_heatmap_seg_pca.png>
-Package pdftex.def Info: ./figures/IP_stage3_best_wins_heatmap_seg_pca.png  use
-d on input line 134.
-(pdftex.def)             Requested size: 375.57846pt x 256.9683pt.
-<./figures/IP_stage3_optimizer_win_counts.png, id=747, 578.16pt x 361.35pt>
+used on input line 50.
+(pdftex.def)             Requested size: 136.57635pt x 86.25269pt.
+<./figures/PU_feature_extraction_comparison_1to30.png, id=619, 686.565pt x 433.
+62pt>
+File: ./figures/PU_feature_extraction_comparison_1to30.png Graphic file (type p
+ng)
+<use ./figures/PU_feature_extraction_comparison_1to30.png>
+Package pdftex.def Info: ./figures/PU_feature_extraction_comparison_1to30.png  
+used on input line 51.
+(pdftex.def)             Requested size: 136.57635pt x 86.25269pt.
+<./figures/SA_feature_extraction_comparison_1to30.png, id=620, 686.565pt x 433.
+62pt>
+File: ./figures/SA_feature_extraction_comparison_1to30.png Graphic file (type p
+ng)
+<use ./figures/SA_feature_extraction_comparison_1to30.png>
+Package pdftex.def Info: ./figures/SA_feature_extraction_comparison_1to30.png  
+used on input line 52.
+(pdftex.def)             Requested size: 136.57635pt x 86.25269pt.
+ [13 <./figures/IP_feature_extraction_comparison_1to30.png> <./figures/PU_featu
+re_extraction_comparison_1to30.png> <./figures/SA_feature_extraction_comparison
+_1to30.png>]
+<./figures/IP_stage3_optimizer_win_counts.png, id=629, 578.16pt x 361.35pt>
 File: ./figures/IP_stage3_optimizer_win_counts.png Graphic file (type png)
 <use ./figures/IP_stage3_optimizer_win_counts.png>
 Package pdftex.def Info: ./figures/IP_stage3_optimizer_win_counts.png  used on 
-input line 141.
-(pdftex.def)             Requested size: 375.57846pt x 234.73688pt.
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 13.59999pt, for example:
-(fancyhdr)                \setlength{\headheight}{13.59999pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
-
-[22]
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 13.59999pt, for example:
-(fancyhdr)                \setlength{\headheight}{13.59999pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
-
-[23 <./figures/IP_heatmap_seg_pca_mrmr.png>]
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 13.59999pt, for example:
-(fancyhdr)                \setlength{\headheight}{13.59999pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
-
-[24 <./figures/IP_heatmap_global_pca_mrmr.png> <./figures/IP_mrmr_sweep_1to29.p
-ng>]
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 13.59999pt, for example:
-(fancyhdr)                \setlength{\headheight}{13.59999pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
-
-[25 <./figures/IP_mrmr_sweep_classifiers_p10.png>]
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 13.59999pt, for example:
-(fancyhdr)                \setlength{\headheight}{13.59999pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
-
-[26 <./figures/IP_optimizer_convergence_25epochs.png> <./figures/IP_stage3_best
-_wins_heatmap_seg_pca.png>] (tables/tab_spatial_patch_classifiers.tex
-Overfull \hbox (138.43835pt too wide) in paragraph at lines 8--24
- [][] 
- []
-
-) (tables/tab_stage4_patch_cartesian.tex)
-<./figures/IP_spatial_patch_sweep_all_classifiers.png, id=779, 650.43pt x 397.4
+input line 72.
+(pdftex.def)             Requested size: 136.57635pt x 85.35835pt.
+<./figures/PU_stage3_optimizer_win_counts.png, id=630, 578.16pt x 361.35pt>
+File: ./figures/PU_stage3_optimizer_win_counts.png Graphic file (type png)
+<use ./figures/PU_stage3_optimizer_win_counts.png>
+Package pdftex.def Info: ./figures/PU_stage3_optimizer_win_counts.png  used on 
+input line 73.
+(pdftex.def)             Requested size: 136.57635pt x 85.35835pt.
+<./figures/SA_stage3_optimizer_win_counts.png, id=631, 578.16pt x 361.35pt>
+File: ./figures/SA_stage3_optimizer_win_counts.png Graphic file (type png)
+<use ./figures/SA_stage3_optimizer_win_counts.png>
+Package pdftex.def Info: ./figures/SA_stage3_optimizer_win_counts.png  used on 
+input line 74.
+(pdftex.def)             Requested size: 136.57635pt x 85.35835pt.
+<./figures/IP_spatial_patch_sweep_all_classifiers.png, id=632, 650.43pt x 397.4
 85pt>
 File: ./figures/IP_spatial_patch_sweep_all_classifiers.png Graphic file (type p
 ng)
 <use ./figures/IP_spatial_patch_sweep_all_classifiers.png>
 Package pdftex.def Info: ./figures/IP_spatial_patch_sweep_all_classifiers.png  
-used on input line 156.
-(pdftex.def)             Requested size: 375.57846pt x 229.5225pt.
-<./figures/IP_stage4_best_wins_heatmap_patch25.png, id=780, 650.43pt x 433.62pt
->
-File: ./figures/IP_stage4_best_wins_heatmap_patch25.png Graphic file (type png)
-
-<use ./figures/IP_stage4_best_wins_heatmap_patch25.png>
-Package pdftex.def Info: ./figures/IP_stage4_best_wins_heatmap_patch25.png  use
-d on input line 163.
-(pdftex.def)             Requested size: 375.57846pt x 250.3882pt.
-<./figures/IP_stage4_patch_growth_curve.png, id=781, 686.565pt x 397.485pt>
-File: ./figures/IP_stage4_patch_growth_curve.png Graphic file (type png)
-<use ./figures/IP_stage4_patch_growth_curve.png>
-Package pdftex.def Info: ./figures/IP_stage4_patch_growth_curve.png  used on in
-put line 170.
-(pdftex.def)             Requested size: 375.57846pt x 217.43472pt.
- (tables/tab_sample_efficiency.tex)
-<./figures/IP_sample_efficiency_curve.png, id=785, 578.16pt x 361.35pt>
+used on input line 84.
+(pdftex.def)             Requested size: 136.57635pt x 83.46217pt.
+<./figures/PU_spatial_patch_sweep_all_classifiers.png, id=633, 650.43pt x 397.4
+85pt>
+File: ./figures/PU_spatial_patch_sweep_all_classifiers.png Graphic file (type p
+ng)
+<use ./figures/PU_spatial_patch_sweep_all_classifiers.png>
+Package pdftex.def Info: ./figures/PU_spatial_patch_sweep_all_classifiers.png  
+used on input line 85.
+(pdftex.def)             Requested size: 136.57635pt x 83.46217pt.
+<./figures/SA_spatial_patch_sweep_all_classifiers.png, id=634, 650.43pt x 397.4
+85pt>
+File: ./figures/SA_spatial_patch_sweep_all_classifiers.png Graphic file (type p
+ng)
+<use ./figures/SA_spatial_patch_sweep_all_classifiers.png>
+Package pdftex.def Info: ./figures/SA_spatial_patch_sweep_all_classifiers.png  
+used on input line 86.
+(pdftex.def)             Requested size: 136.57635pt x 83.46217pt.
+<./figures/IP_sample_efficiency_curve.png, id=637, 578.16pt x 361.35pt>
 File: ./figures/IP_sample_efficiency_curve.png Graphic file (type png)
 <use ./figures/IP_sample_efficiency_curve.png>
 Package pdftex.def Info: ./figures/IP_sample_efficiency_curve.png  used on inpu
-t line 184.
-(pdftex.def)             Requested size: 375.57846pt x 234.73688pt.
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 13.59999pt, for example:
-(fancyhdr)                \setlength{\headheight}{13.59999pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
-
-[27 <./figures/IP_stage3_optimizer_win_counts.png>]
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 13.59999pt, for example:
-(fancyhdr)                \setlength{\headheight}{13.59999pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
-
-[28]
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 13.59999pt, for example:
-(fancyhdr)                \setlength{\headheight}{13.59999pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
-
-[29 <./figures/IP_spatial_patch_sweep_all_classifiers.png> <./figures/IP_stage4
-_best_wins_heatmap_patch25.png>]
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 13.59999pt, for example:
-(fancyhdr)                \setlength{\headheight}{13.59999pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
-
-[30 <./figures/IP_stage4_patch_growth_curve.png> <./figures/IP_sample_efficienc
-y_curve.png>] (tables/tab_classifier_benchmark.tex)
-(tables/tab_per_class_metrics.tex)
-<./figures/IP_per_class_metrics_barchart.png, id=809, 1011.78pt x 433.62pt>
-File: ./figures/IP_per_class_metrics_barchart.png Graphic file (type png)
-<use ./figures/IP_per_class_metrics_barchart.png>
-Package pdftex.def Info: ./figures/IP_per_class_metrics_barchart.png  used on i
-nput line 199.
-(pdftex.def)             Requested size: 375.57846pt x 160.9662pt.
-<./figures/IP_confusion_matrix.png, id=810, 867.24pt x 722.7pt>
-File: ./figures/IP_confusion_matrix.png Graphic file (type png)
-<use ./figures/IP_confusion_matrix.png>
-Package pdftex.def Info: ./figures/IP_confusion_matrix.png  used on input line 
-206.
-(pdftex.def)             Requested size: 375.57846pt x 312.9825pt.
-<./figures/IP_classification_map.png, id=811, 1011.78pt x 505.89pt>
+t line 98.
+(pdftex.def)             Requested size: 136.57635pt x 85.35835pt.
+<./figures/PU_sample_efficiency_curve.png, id=638, 578.16pt x 361.35pt>
+File: ./figures/PU_sample_efficiency_curve.png Graphic file (type png)
+<use ./figures/PU_sample_efficiency_curve.png>
+Package pdftex.def Info: ./figures/PU_sample_efficiency_curve.png  used on inpu
+t line 99.
+(pdftex.def)             Requested size: 136.57635pt x 85.35835pt.
+<./figures/SA_sample_efficiency_curve.png, id=639, 578.16pt x 361.35pt>
+File: ./figures/SA_sample_efficiency_curve.png Graphic file (type png)
+<use ./figures/SA_sample_efficiency_curve.png>
+Package pdftex.def Info: ./figures/SA_sample_efficiency_curve.png  used on inpu
+t line 100.
+(pdftex.def)             Requested size: 136.57635pt x 85.35835pt.
+ [14 <./figures/IP_stage3_optimizer_win_counts.png> <./figures/PU_stage3_optimi
+zer_win_counts.png> <./figures/SA_stage3_optimizer_win_counts.png> <./figures/I
+P_spatial_patch_sweep_all_classifiers.png> <./figures/PU_spatial_patch_sweep_al
+l_classifiers.png> <./figures/SA_spatial_patch_sweep_all_classifiers.png>]
+<./figures/IP_classification_map.png, id=650, 1011.78pt x 505.89pt>
 File: ./figures/IP_classification_map.png Graphic file (type png)
 <use ./figures/IP_classification_map.png>
 Package pdftex.def Info: ./figures/IP_classification_map.png  used on input lin
-e 213.
-(pdftex.def)             Requested size: 375.57846pt x 187.7939pt.
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 13.59999pt, for example:
-(fancyhdr)                \setlength{\headheight}{13.59999pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
-
-[31]
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 13.59999pt, for example:
-(fancyhdr)                \setlength{\headheight}{13.59999pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
-
-[32 <./figures/IP_per_class_metrics_barchart.png> <./figures/IP_confusion_matri
-x.png>] (tables/tab_ablation_study.tex)
-
-LaTeX Warning: Reference `tab:carbon_and_complexity' on page 33 undefined on in
-put line 234.
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 13.59999pt, for example:
-(fancyhdr)                \setlength{\headheight}{13.59999pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
-
-[33 <./figures/IP_classification_map.png>]
-(tables/tab_carbon_and_complexity.tex)
-Overfull \hbox (9.85147pt too wide) in paragraph at lines 240--240
-[]\OT1/cmr/bx/n/14.4 Future Roadmap: Pavia Uni-ver-sity and Sali-nas Datasets
- []
-
-) (5.sic.tex
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 13.59999pt, for example:
-(fancyhdr)                \setlength{\headheight}{13.59999pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
-
-[34]
+e 110.
+(pdftex.def)             Requested size: 132.30428pt x 66.14624pt.
+<./figures/PU_classification_map.png, id=651, 1011.78pt x 505.89pt>
+File: ./figures/PU_classification_map.png Graphic file (type png)
+<use ./figures/PU_classification_map.png>
+Package pdftex.def Info: ./figures/PU_classification_map.png  used on input lin
+e 111.
+(pdftex.def)             Requested size: 132.30428pt x 66.14624pt.
+<./figures/SA_classification_map.png, id=652, 1011.78pt x 505.89pt>
+File: ./figures/SA_classification_map.png Graphic file (type png)
+<use ./figures/SA_classification_map.png>
+Package pdftex.def Info: ./figures/SA_classification_map.png  used on input lin
+e 112.
+(pdftex.def)             Requested size: 132.30428pt x 66.14624pt.
+<./figures/IP_confusion_matrix.png, id=653, 867.24pt x 722.7pt>
+File: ./figures/IP_confusion_matrix.png Graphic file (type png)
+<use ./figures/IP_confusion_matrix.png>
+Package pdftex.def Info: ./figures/IP_confusion_matrix.png  used on input line 
+119.
+(pdftex.def)             Requested size: 132.30428pt x 110.25293pt.
+<./figures/PU_confusion_matrix.png, id=654, 867.24pt x 722.7pt>
+File: ./figures/PU_confusion_matrix.png Graphic file (type png)
+<use ./figures/PU_confusion_matrix.png>
+Package pdftex.def Info: ./figures/PU_confusion_matrix.png  used on input line 
+120.
+(pdftex.def)             Requested size: 132.30428pt x 110.25293pt.
+<./figures/SA_confusion_matrix.png, id=655, 867.24pt x 722.7pt>
+File: ./figures/SA_confusion_matrix.png Graphic file (type png)
+<use ./figures/SA_confusion_matrix.png>
+Package pdftex.def Info: ./figures/SA_confusion_matrix.png  used on input line 
+121.
+(pdftex.def)             Requested size: 132.30428pt x 110.25293pt.
+) (5.sic.tex [15 <./figures/IP_sample_efficiency_curve.png> <./figures/PU_sampl
+e_efficiency_curve.png> <./figures/SA_sample_efficiency_curve.png> <./figures/I
+P_classification_map.png> <./figures/PU_classification_map.png> <./figures/SA_c
+lassification_map.png> <./figures/IP_confusion_matrix.png> <./figures/PU_confus
+ion_matrix.png> <./figures/SA_confusion_matrix.png>] [16]
 Chapter 5.
+[17
 
-Overfull \hbox (12.59923pt too wide) in paragraph at lines 10--11
-[]\OT1/cmr/bx/n/10.95 PEP 8 (Style Guide for Python Code): \OT1/cmr/m/n/10.95 A
-ll source code mod-ules (\OT1/cmtt/m/n/10.95 data[]loader.py\OT1/cmr/m/n/10.95 
-,
- []
+]) (6.conclusion.tex [18] [19]
+Chapter 6.
+[20
 
-[35
+]) (7.appendix.tex [21]
+Appendix A.
+(tables/IP_tab_ablation_study.tex) (tables/IP_tab_carbon_and_complexity.tex)
+(tables/IP_tab_classifier_benchmark.tex)
+(tables/IP_tab_feature_extraction_sweep.tex)
+(tables/IP_tab_mrmr_classifiers_p10.tex) (tables/IP_tab_mrmr_sweep.tex)
+(tables/IP_tab_optimizer_benchmark.tex) (tables/IP_tab_per_class_metrics.tex)
+(tables/IP_tab_sample_efficiency.tex)
+(tables/IP_tab_spatial_patch_classifiers.tex)
+(tables/IP_tab_stage3_optimizer_cartesian.tex)
+(tables/IP_tab_stage4_patch_cartesian.tex) (tables/PU_tab_ablation_study.tex
+[22
+
+] [23] [24] [25] [26]) (tables/PU_tab_carbon_and_complexity.tex)
+(tables/PU_tab_classifier_benchmark.tex)
+(tables/PU_tab_feature_extraction_sweep.tex)
+(tables/PU_tab_mrmr_classifiers_p10.tex) (tables/PU_tab_mrmr_sweep.tex)
+(tables/PU_tab_optimizer_benchmark.tex) (tables/PU_tab_per_class_metrics.tex)
+(tables/PU_tab_sample_efficiency.tex)
+(tables/PU_tab_spatial_patch_classifiers.tex)
+(tables/PU_tab_stage3_optimizer_cartesian.tex)
+(tables/PU_tab_stage4_patch_cartesian.tex) (tables/SA_tab_ablation_study.tex)
+(tables/SA_tab_carbon_and_complexity.tex)
+(tables/SA_tab_classifier_benchmark.tex)
+(tables/SA_tab_feature_extraction_sweep.tex)
+(tables/SA_tab_mrmr_classifiers_p10.tex) (tables/SA_tab_mrmr_sweep.tex)
+(tables/SA_tab_optimizer_benchmark.tex) (tables/SA_tab_per_class_metrics.tex)
+(tables/SA_tab_sample_efficiency.tex)
+(tables/SA_tab_spatial_patch_classifiers.tex)
+(tables/SA_tab_stage3_optimizer_cartesian.tex)
+(tables/SA_tab_stage4_patch_cartesian.tex)) (fydp.bbl [27] [28] [29] [30]
+[31] [32] [33] [34] [35] [36] [37] [38] [39
 
 ]
-Overfull \hbox (5.39894pt too wide) in paragraph at lines 20--21
-[]\OT1/cmr/bx/n/10.95 Memory Spec-i-fi-ca-tions: \OT1/cmr/m/n/10.95 Peak mem-or
-y ceil-ing con-strained to $\OMS/cmsy/m/n/10.95 ^^T \OT1/cmr/m/n/10.95 8$ GB DD
-R4/DDR5
+Underfull \hbox (badness 10000) in paragraph at lines 102--107
+\OT1/cmtt/m/n/10.95 / / www . ehu . eus / ccwintco / index . php / Hyperspectra
+l _ Remote _ Sensing _ Scenes$[]\OT1/cmr/m/n/10.95 .
  []
 
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 13.59999pt, for example:
-(fancyhdr)                \setlength{\headheight}{13.59999pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
-
-[36]
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 13.59999pt, for example:
-(fancyhdr)                \setlength{\headheight}{13.59999pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
-
-[37]
-Overfull \hbox (34.42268pt too wide) in paragraph at lines 82--83
-[]\OT1/cmr/bx/n/10.95 Scientific Writ-ing and Aca-demic Com-mu-ni-ca-tion: \OT1
-/cmr/m/n/10.95 Struc-tur-ing schol-arly manuscripts,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 94--94
-[]\OT1/cmr/bx/n/10.95 Estimated Fi-nan-cial
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 100--101
-\OT1/cmr/m/n/10.95 con-sump-tion; en-vi-ron-men-tally
- []
-
-
-Underfull \hbox (badness 3179) in paragraph at lines 104--104
-[]\OT1/cmr/m/n/10.95 High (Pre-ci-sion Agri-cul-
- []
-
-
-Overfull \hbox (21.77359pt too wide) in paragraph at lines 92--107
- [][] 
- []
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 13.59999pt, for example:
-(fancyhdr)                \setlength{\headheight}{13.59999pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
-
-[38]) (6.conclusion.tex
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 13.59999pt, for example:
-(fancyhdr)                \setlength{\headheight}{13.59999pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
-
-[39]
-Chapter 6.
-[40
-
-]) (fydp.bbl
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 13.59999pt, for example:
-(fancyhdr)                \setlength{\headheight}{13.59999pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
-
-[41] [42
-
-])
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 13.59999pt, for example:
-(fancyhdr)                \setlength{\headheight}{13.59999pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
-
-[43] (fydp.aux)
+) [40] (fydp.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
-
-
-LaTeX Warning: There were undefined references.
-
 Package rerunfilecheck Info: File `fydp.out' has not changed.
-(rerunfilecheck)             Checksum: 627BE2DEB41EA377C53EA0CF62267324;17672.
+(rerunfilecheck)             Checksum: 5EC504324F211CCBC9B4355AACFD0615;11911.
  ) 
 Here is how much of TeX's memory you used:
- 13038 strings out of 467867
- 209873 string characters out of 5415395
- 652407 words of memory out of 5000000
- 41412 multiletter control sequences out of 15000+600000
- 641937 words of font info for 92 fonts, out of 8000000 for 9000
+ 13166 strings out of 467867
+ 217851 string characters out of 5415395
+ 785855 words of memory out of 5000000
+ 41510 multiletter control sequences out of 15000+600000
+ 643058 words of font info for 96 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,13n,79p,1435b,598s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,13n,79p,1355b,598s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\Hasib Nadim\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi60
 0\tcrm1095.pk><C:/Users/Hasib Nadim/AppData/Local/Programs/MiKTeX/fonts/type1/p
 ublic/amsfonts/cm/cmbx10.pfb><C:/Users/Hasib Nadim/AppData/Local/Programs/MiKTe
@@ -1482,15 +996,14 @@ pfb><C:/Users/Hasib Nadim/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsf
 onts/cm/cmr6.pfb><C:/Users/Hasib Nadim/AppData/Local/Programs/MiKTeX/fonts/type
 1/public/amsfonts/cm/cmr8.pfb><C:/Users/Hasib Nadim/AppData/Local/Programs/MiKT
 eX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/Hasib Nadim/AppData/Loca
-l/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy6.pfb><C:/Users/Hasib Nadi
-m/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Us
-ers/Hasib Nadim/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cm
-ti10.pfb><C:/Users/Hasib Nadim/AppData/Local/Programs/MiKTeX/fonts/type1/public
-/amsfonts/cm/cmtt10.pfb><C:/Users/Hasib Nadim/AppData/Local/Programs/MiKTeX/fon
-ts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on fydp.pdf (56 pages, 4198222 bytes).
+l/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Users/Hasib Nadi
+m/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmti10.pfb><C:/U
+sers/Hasib Nadim/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/c
+mtt10.pfb><C:/Users/Hasib Nadim/AppData/Local/Programs/MiKTeX/fonts/type1/publi
+c/amsfonts/symbols/msbm10.pfb>
+Output written on fydp.pdf (53 pages, 4134110 bytes).
 PDF statistics:
- 1030 PDF objects out of 1200 (max. 8388607)
- 255 named destinations out of 1000 (max. 500000)
- 726 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 904 PDF objects out of 1000 (max. 8388607)
+ 211 named destinations out of 1000 (max. 500000)
+ 624 words of extra memory for PDF output out of 10000 (max. 10000000)
 

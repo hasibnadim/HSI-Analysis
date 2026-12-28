@@ -1,0 +1,26 @@
+% -------------------------------------------------------------
+% Table: Spatial Window Size Sweep Across Classifiers
+% -------------------------------------------------------------
+\begin{table}[htbp]
+\centering
+\caption{Spatial Window Size Sensitivity across Diverse Machine Learning Classifiers (5-Fold CV)}
+\label{tab:sa_spatial_patch_classifiers}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Window Size} & \textbf{Features ($W^2 \times C$)} & \textbf{ExtraTrees (\%)} & \textbf{Random Forest (\%)} & \textbf{SVM (\%)} & \textbf{KNN (\%)} \\
+\hline
+1$\times$1 & 8 & 91.77 & 90.66 & 92.31 & 90.66 \\
+3$\times$3 & 72 & 94.69 & 93.66 & 94.40 & 93.66 \\
+5$\times$5 & 200 & 95.00 & 94.51 & 95.54 & 94.14 \\
+7$\times$7 & 392 & 95.71 & 95.34 & 95.91 & 94.74 \\
+9$\times$9 & 648 & 96.77 & 96.14 & 96.71 & 95.46 \\
+13$\times$13 & 1352 & 97.74 & 97.14 & 97.09 & 95.54 \\
+17$\times$17 & 2312 & 98.77 & 98.17 & 97.86 & 95.37 \\
+21$\times$21 & 3528 & 99.20 & 98.57 & 98.40 & 95.74 \\
+\textbf{25$\times$25 (Selected)} & \textbf{5000} & \textbf{99.29} & 98.86 & 98.63 & 95.86 \\
+29$\times$29 & 6728 & 99.37 & 98.94 & 98.89 & 95.69 \\
+\hline
+\end{tabular}%
+}
+\end{table}

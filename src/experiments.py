@@ -98,6 +98,7 @@ def save_checkpoint(output_dir, name, data, verbose=True):
     """
     ckpt_dir = get_checkpoint_dir(output_dir)
     path = os.path.join(ckpt_dir, f"{name}.json")
+    temp_path = None
     try:
         def convert(obj):
             if isinstance(obj, (np.integer, np.int64, np.int32)):
@@ -108,12 +109,25 @@ def save_checkpoint(output_dir, name, data, verbose=True):
                 return obj.tolist()
             return obj
 
-        with open(path, "w", encoding="utf-8") as f:
+        with tempfile.NamedTemporaryFile(
+            mode="w", encoding="utf-8", dir=ckpt_dir,
+            prefix=f".{name}.", suffix=".tmp", delete=False
+        ) as f:
+            temp_path = f.name
             json.dump(data, f, indent=2, default=convert)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(temp_path, path)
+        temp_path = None
         if verbose:
             print(f"  [Cache] Saved checkpoint: {path}")
     except Exception as e:
-        print(f"  [Cache] Warning: Failed to save checkpoint {name}: {e}")
+        if temp_path is not None and os.path.exists(temp_path):
+            try:
+                os.remove(temp_path)
+            except OSError:
+                pass
+        raise OSError(f"Failed to save checkpoint {name} to {path}") from e
 
 def load_checkpoint(output_dir, name):
     """
@@ -230,7 +244,7 @@ def _eval_single_optimizer_benchmark(opt_name, mrmr_cube, y, epoch, pop, random_
     }
     return rec, hist
 
-def _eval_single_optimizer_combination(m_name, p_val, k_val, opt_name, sub_cube, y, epoch, pop, random_state=42):
+def _eval_single_optimizer_combination(m_name, p_val, k_val, opt_name, sub_features, y_clean, epoch, pop, random_state=42):
     """
     Top-level picklable worker function for Stage 3 Cartesian optimizer evaluation.
     1. Runs native metaheuristic optimizer (PSO, GA, GWO, MFO).
@@ -238,14 +252,11 @@ def _eval_single_optimizer_combination(m_name, p_val, k_val, opt_name, sub_cube,
     """
     t0 = time.time()
     sel_idx, _ = optimize_metaheuristic(
-        sub_cube, y, method=opt_name, n_features=k_val, epoch=epoch, pop=pop, random_state=random_state
+        sub_features, y_clean, method=opt_name, n_features=k_val, epoch=epoch, pop=pop, random_state=random_state
     )
     search_time = time.time() - t0
 
-    mask = y > 0
-    y_clean = y[mask] - 1
-    opt_cube = sub_cube[:, :, sel_idx]
-    flat_feat = opt_cube[mask]
+    flat_feat = sub_features[:, sel_idx]
 
     scaler = StandardScaler()
     flat_scaled = scaler.fit_transform(flat_feat)
@@ -387,7 +398,13 @@ def run_feature_extraction_comparison_study(X, regions, y, output_dir, prefix="I
 
     methods = ['Global PCA', 'Segmented PCA', 'Global FA', 'Segmented FA']
     clfs = ['ExtraTrees', 'RF', 'SVM', 'KNN']
-    total_combinations = len(components_list) * len(methods) * len(clfs)
+    expected_keys = {
+        (int(k), method, clf)
+        for k in components_list
+        for method in methods
+        for clf in clfs
+    }
+    total_combinations = len(expected_keys)
 
     records = []
     records_all_clfs = []
@@ -396,10 +413,11 @@ def run_feature_extraction_comparison_study(X, regions, y, output_dir, prefix="I
         records = cached.get('records', [])
 
     completed_keys = set((int(r['Components']), r['Method'], r['Classifier']) for r in records_all_clfs)
+    completed_expected_keys = completed_keys.intersection(expected_keys)
     n_workers = os.cpu_count() if (n_jobs is None or n_jobs == -1) else n_jobs
 
-    if len(completed_keys) >= total_combinations:
-        print(f"\n✅ [Cache] Loading all {len(completed_keys)} completed Feature Extraction study results from checkpoints/{ckpt_name}.json (skipping recomputation)")
+    if completed_expected_keys == expected_keys:
+        print(f"\n✅ [Cache] Loading all {len(completed_expected_keys)} completed Feature Extraction study results from checkpoints/{ckpt_name}.json (skipping recomputation)")
     else:
         print("\n" + "=" * 65)
         print("RUNNING STAGE 1: FEATURE EXTRACTION COMPARISON SWEEP (MULTI-CORE)")
@@ -408,7 +426,7 @@ def run_feature_extraction_comparison_study(X, regions, y, output_dir, prefix="I
         print(f"  Classifiers:      {clfs} (5-Fold Stratified CV)")
         print(f"  Parallelization:  {n_workers} CPU Workers (100% CPU Utilization, Loky)")
         print(f"  Checkpointing:    Incremental save to checkpoints/{ckpt_name}.json after EVERY result")
-        print(f"  Total Combos:     {total_combinations} (Finished: {len(completed_keys)}, Remaining: {total_combinations - len(completed_keys)})")
+        print(f"  Total Combos:     {total_combinations} (Finished: {len(completed_expected_keys)}, Remaining: {total_combinations - len(completed_expected_keys)})")
         print("=" * 65)
 
         mask = y > 0
@@ -491,8 +509,9 @@ def run_feature_extraction_comparison_study(X, regions, y, output_dir, prefix="I
                     'records_all_classifiers': records_all_clfs
                 }, verbose=False)
 
-                pct = (len(completed_keys) / total_combinations) * 100.0
-                print(f"  [{len(completed_keys):3d}/{total_combinations}] ({pct:5.1f}%) "
+                completed_expected_keys.add((rec['Components'], rec['Method'], rec['Classifier']))
+                pct = (len(completed_expected_keys) / total_combinations) * 100.0
+                print(f"  [{len(completed_expected_keys):3d}/{total_combinations}] ({pct:5.1f}%) "
                       f"k={rec['Components']:2d} | {rec['Method']:14s} | {rec['Classifier']:10s} -> "
                       f"OA: {rec['Mean OA (%)']:5.2f}%, AA: {rec['Mean AA (%)']:5.2f}%, Kappa: {rec['Mean Kappa']:.4f} (Saved checkpoint)")
 
@@ -632,7 +651,26 @@ def run_mrmr_sensitivity_study(input_data, y, output_dir, prefix="IP", p_list=No
 
     methods = ['Seg-PCA', 'Global-PCA', 'Seg-FA', 'Global-FA']
     clfs = ['ExtraTrees', 'RF', 'SVM', 'KNN']
-    total_combinations = len(methods) * len(p_list) * len(k_list) * len(clfs)
+    if isinstance(input_data, list):
+        region_band_counts = [reg.shape[2] for reg in input_data]
+    else:
+        region_band_counts = [input_data.shape[2]]
+
+    global_band_count = sum(region_band_counts)
+    valid_combinations = set()
+    for p_val in p_list:
+        p_val_int = int(p_val)
+        segmented_components = sum(min(p_val_int, bands) for bands in region_band_counts)
+        global_components = min(p_val_int * len(region_band_counts), global_band_count)
+        for method in methods:
+            available_components = segmented_components if method.startswith('Seg-') else global_components
+            valid_combinations.update(
+                (method, p_val_int, int(k_val), clf)
+                for k_val in k_list
+                if int(k_val) <= available_components
+                for clf in clfs
+            )
+    total_combinations = len(valid_combinations)
 
     all_cartesian_records = []
     records_1d = []
@@ -643,10 +681,11 @@ def run_mrmr_sensitivity_study(input_data, y, output_dir, prefix="IP", p_list=No
         records_1d_classifiers = cached.get('records_1d_classifiers', [])
 
     completed_keys = set((r['Method'], int(r['PCA/FA Components (P)']), int(r['mRMR Features (K)']), r['Classifier']) for r in all_cartesian_records)
+    completed_valid_keys = completed_keys.intersection(valid_combinations)
     n_workers = os.cpu_count() if (n_jobs is None or n_jobs == -1) else n_jobs
 
-    if len(completed_keys) >= total_combinations:
-        print(f"\n✅ [Cache] Loading all {len(completed_keys)} completed 4-Method × mRMR results from checkpoints/{ckpt_name}.json (skipping recomputation)")
+    if completed_valid_keys == valid_combinations:
+        print(f"\n✅ [Cache] Loading all {len(completed_valid_keys)} feasible 4-Method × mRMR results from checkpoints/{ckpt_name}.json (skipping recomputation)")
     else:
         print("\n" + "=" * 65)
         print("RUNNING STAGE 2: FULL 4-METHOD × mRMR CARTESIAN COMBINATION STUDY (MULTI-CORE)")
@@ -656,7 +695,7 @@ def run_mrmr_sensitivity_study(input_data, y, output_dir, prefix="IP", p_list=No
         print(f"  mRMR Features (K):      {k_list}")
         print(f"  Parallelization:        {n_workers} CPU Workers (100% CPU Utilization, Loky)")
         print(f"  Checkpointing:          Incremental save to checkpoints/{ckpt_name}.json after EVERY result")
-        print(f"  Total Combos:           {total_combinations} (Finished: {len(completed_keys)}, Remaining: {total_combinations - len(completed_keys)})")
+        print(f"  Total Feasible Combos:  {total_combinations} (Finished: {len(completed_valid_keys)}, Remaining: {total_combinations - len(completed_valid_keys)})")
         print("=" * 65)
 
         if isinstance(input_data, list):
@@ -678,7 +717,7 @@ def run_mrmr_sensitivity_study(input_data, y, output_dir, prefix="IP", p_list=No
             sub_svm_idx = np.arange(len(y_clean))
 
         for p_val in p_list:
-            p_combos = [(m, p_val, k, c) for m in methods for k in k_list for c in clfs]
+            p_combos = [key for key in valid_combinations if key[1] == int(p_val)]
             if all(item in completed_keys for item in p_combos):
                 continue
 
@@ -738,7 +777,14 @@ def run_mrmr_sensitivity_study(input_data, y, output_dir, prefix="IP", p_list=No
                 delayed(_eval_single_stage2_combination)(*t) for t in tasks
             ):
                 all_cartesian_records.append(rec)
-                completed_keys.add((rec['Method'], rec['PCA/FA Components (P)'], rec['mRMR Features (K)'], rec['Classifier']))
+                rec_key = (
+                    rec['Method'],
+                    int(rec['PCA/FA Components (P)']),
+                    int(rec['mRMR Features (K)']),
+                    rec['Classifier']
+                )
+                completed_keys.add(rec_key)
+                completed_valid_keys.add(rec_key)
 
                 if rec['PCA/FA Components (P)'] == 10 and rec['Classifier'] == 'ExtraTrees':
                     records_1d.append(rec)
@@ -751,8 +797,8 @@ def run_mrmr_sensitivity_study(input_data, y, output_dir, prefix="IP", p_list=No
                     'records_1d_classifiers': records_1d_classifiers
                 }, verbose=False)
 
-                pct = (len(completed_keys) / total_combinations) * 100.0
-                print(f"  [{len(completed_keys):4d}/{total_combinations}] ({pct:5.1f}%) "
+                pct = (len(completed_valid_keys) / total_combinations) * 100.0
+                print(f"  [{len(completed_valid_keys):4d}/{total_combinations}] ({pct:5.1f}%) "
                       f"{rec['Method']:10s} | P={rec['PCA/FA Components (P)']:2d}, K={rec['mRMR Features (K)']:2d}, {rec['Classifier']:10s} -> "
                       f"OA: {rec['OA (%)']:5.2f}%, AA: {rec['AA (%)']:5.2f}%, Kappa: {rec['Kappa']:.4f} (Saved checkpoint)")
 
@@ -943,7 +989,7 @@ def run_optimizer_benchmark(mrmr_cube, y, output_dir, prefix="IP", epoch=25, pop
     missing_opts = [opt for opt in optimizers if opt not in completed_opts]
     n_workers = min(max(len(missing_opts), 1), os.cpu_count()) if (n_jobs is None or n_jobs == -1) else n_jobs
 
-    if len(completed_opts) >= len(optimizers):
+    if not missing_opts:
         print(f"\n✅ [Cache] Loading existing Optimizer Benchmark results from checkpoints/{ckpt_name}.json (skipping recomputation)")
     else:
         print("\n" + "=" * 65)
@@ -1030,7 +1076,7 @@ def run_optimizer_cartesian_study(regions, y, output_dir, prefix="IP", p_list=No
     Extraction (4 methods) × P × K (mRMR) × 4 Optimizers (PSO, GA, GWO, MFO)
     evaluated with ExtraTrees via 5-Fold Stratified Cross-Validation.
 
-    Multi-core parallelization across all available CPU cores (100% CPU utilization).
+    Processes one extraction method and mRMR feature count at a time to bound memory.
     Incremental checkpointing: Saves progress after EVERY single completed combination.
 
     Generates:
@@ -1038,8 +1084,11 @@ def run_optimizer_cartesian_study(regions, y, output_dir, prefix="IP", p_list=No
       2. Optimizer-Wins Bar Chart (overall win count / share across all cells)
       3. LaTeX Table: tab_stage3_optimizer_cartesian.tex
     """
-    ckpt_name = "stage3_optimizer_cartesian"
+    ckpt_name = "stage3_optimizer_cartesian_k_le_p"
     cached = load_checkpoint(output_dir, ckpt_name)
+    legacy_cached = None
+    if cached is None and not force:
+        legacy_cached = load_checkpoint(output_dir, "stage3_optimizer_cartesian")
 
     if p_list is None:
         p_list = [2, 5, 10, 15, 20, 25, 30]
@@ -1049,27 +1098,58 @@ def run_optimizer_cartesian_study(regions, y, output_dir, prefix="IP", p_list=No
         optimizers = ['PSO', 'GA', 'GWO', 'MFO']
 
     methods = ['Seg-PCA', 'Global-PCA', 'Seg-FA', 'Global-FA']
-    total_combinations = len(methods) * len(p_list) * len(k_list) * len(optimizers)
+    if isinstance(regions, list):
+        region_band_counts = [reg.shape[2] for reg in regions]
+    else:
+        region_band_counts = [regions.shape[2]]
+    total_bands = sum(region_band_counts)
+    expected_keys = set()
+    for p_val in p_list:
+        p_val_int = int(p_val)
+        segmented_components = sum(min(p_val_int, bands) for bands in region_band_counts)
+        global_components = min(p_val_int * len(region_band_counts), total_bands)
+        for method in methods:
+            available_components = segmented_components if method.startswith('Seg-') else global_components
+            expected_keys.update(
+                (method, p_val_int, int(k_val), optimizer)
+                for k_val in k_list
+                if int(k_val) <= min(available_components, p_val_int)
+                for optimizer in optimizers
+            )
+    total_combinations = len(expected_keys)
 
     existing_records = []
     if cached is not None and not force:
         existing_records = cached.get('records', [])
+    elif legacy_cached is not None:
+        existing_records = [
+            record for record in legacy_cached.get('records', [])
+            if (
+                record['Method'],
+                int(record['P']),
+                int(record['K']),
+                record['Optimizer']
+            ) in expected_keys
+        ]
+        if existing_records:
+            save_checkpoint(output_dir, ckpt_name, {'records': existing_records}, verbose=True)
 
     completed_keys = set((r['Method'], int(r['P']), int(r['K']), r['Optimizer']) for r in existing_records)
-    n_workers = os.cpu_count() if (n_jobs is None or n_jobs == -1) else n_jobs
+    completed_expected_keys = completed_keys.intersection(expected_keys)
+    n_workers = min(os.cpu_count() or 1, 8) if (n_jobs is None or n_jobs == -1) else max(1, int(n_jobs))
 
-    if len(completed_keys) >= total_combinations:
-        print(f"\n✅ [Cache] Loading all {len(existing_records)} completed Optimizer Cartesian results from checkpoints/{ckpt_name}.json (skipping recomputation)")
+    if completed_expected_keys == expected_keys:
+        print(f"\n✅ [Cache] Loading all {len(completed_expected_keys)} completed Optimizer Cartesian results from checkpoints/{ckpt_name}.json (skipping recomputation)")
     else:
         print("\n" + "=" * 65)
         print("RUNNING STAGE 3: FULL EXTRACTION × mRMR × OPTIMIZER CARTESIAN STUDY")
         print(f"  Extraction Methods: Seg-PCA, Global-PCA, Seg-FA, Global-FA")
         print(f"  P Components:       {p_list} ({len(p_list)} values)")
-        print(f"  K mRMR Features:    {k_list} ({len(k_list)} values)")
+        print(f"  K mRMR Features:    {k_list} (only K <= P combinations are evaluated)")
         print(f"  Optimizers:         {optimizers} ({epoch} epochs, pop={pop})")
-        print(f"  Parallelization:    {n_workers} CPU Workers (100% CPU Utilization, Loky)")
+        print(f"  Parallelization:    {n_workers} CPU Workers (bounded-memory batches, Loky)")
         print(f"  Checkpointing:      Granular save to checkpoints/{ckpt_name}.json after EVERY result")
-        print(f"  Total Combinations: {total_combinations} (Already finished: {len(completed_keys)}, Remaining: {total_combinations - len(completed_keys)})")
+        print(f"  Total Combinations: {total_combinations} (Already finished: {len(completed_expected_keys)}, Remaining: {total_combinations - len(completed_expected_keys)})")
         print("=" * 65)
 
         if isinstance(regions, list):
@@ -1079,66 +1159,92 @@ def run_optimizer_cartesian_study(regions, y, output_dir, prefix="IP", p_list=No
             X_global = regions
             regions = [regions]
 
+        labeled_mask = y > 0
+        y_clean = y[labeled_mask] - 1
+
         for p_val in p_list:
-            p_combos = [(m, p_val, k, opt) for m in methods for k in k_list for opt in optimizers]
+            p_combos = [key for key in expected_keys if key[1] == int(p_val)]
             if all(c in completed_keys for c in p_combos):
                 continue
 
             print(f"\n  -> Stage 3 Optimizer Cartesian: Computing P = {p_val:2d} ...")
-            pca_segs = [apply_pca_to_cube(reg, numComponents=min(p_val, reg.shape[2]))[0] for reg in regions]
-            spca_cube = np.concatenate(pca_segs, axis=2)
-
             k_glob = min(p_val * len(regions), X_global.shape[2])
-            gpca_cube, _ = apply_pca_to_cube(X_global, numComponents=k_glob)
-
-            fa_segs = [apply_fa_to_cube(reg, numComponents=min(p_val, reg.shape[2]))[0] for reg in regions]
-            sfa_cube = np.concatenate(fa_segs, axis=2)
-
-            gfa_cube, _ = apply_fa_to_cube(X_global, numComponents=k_glob)
-
-            method_cubes = {
-                'Seg-PCA': spca_cube,
-                'Global-PCA': gpca_cube,
-                'Seg-FA': sfa_cube,
-                'Global-FA': gfa_cube
-            }
-
-            for m_name, cube in method_cubes.items():
+            for m_name in methods:
                 missing_combos = [
                     (k_val, opt_name)
                     for k_val in k_list
                     for opt_name in optimizers
-                    if (m_name, p_val, k_val, opt_name) not in completed_keys
+                    if (m_name, int(p_val), int(k_val), opt_name) in expected_keys
+                    and (m_name, int(p_val), int(k_val), opt_name) not in completed_keys
                 ]
                 if not missing_combos:
                     continue
 
+                if m_name == 'Seg-PCA':
+                    reduced_segs = [apply_pca_to_cube(reg, numComponents=min(p_val, reg.shape[2]))[0]
+                                    for reg in regions]
+                    cube = np.concatenate(reduced_segs, axis=2)
+                    del reduced_segs
+                elif m_name == 'Global-PCA':
+                    cube, _ = apply_pca_to_cube(X_global, numComponents=k_glob)
+                elif m_name == 'Seg-FA':
+                    reduced_segs = [apply_fa_to_cube(reg, numComponents=min(p_val, reg.shape[2]))[0]
+                                    for reg in regions]
+                    cube = np.concatenate(reduced_segs, axis=2)
+                    del reduced_segs
+                else:
+                    cube, _ = apply_fa_to_cube(X_global, numComponents=k_glob)
+
                 max_avail = cube.shape[2]
                 max_k_search = min(max(k_list), max_avail)
                 ranked_mrmr = apply_mrmr(cube, y, K=max_k_search)
+                labeled_features = cube[labeled_mask]
+                del cube
 
-                tasks = []
-                for k_val, opt_name in missing_combos:
-                    if k_val > len(ranked_mrmr):
-                        continue
-                    sub_cube = cube[:, :, ranked_mrmr[:k_val]]
-                    tasks.append((m_name, p_val, k_val, opt_name, sub_cube, y, epoch, pop))
+                k_values_todo = [
+                    k_val for k_val in k_list
+                    if any(missing_k == k_val for missing_k, _ in missing_combos)
+                    and k_val <= len(ranked_mrmr)
+                ]
+                k_chunk_size = max(1, (n_workers + len(optimizers) - 1) // len(optimizers))
+                for chunk_start in range(0, len(k_values_todo), k_chunk_size):
+                    k_chunk = k_values_todo[chunk_start:chunk_start + k_chunk_size]
+                    chunk_features = {}
+                    tasks = []
+                    for k_val in k_chunk:
+                        missing_optimizers = [
+                            opt_name for missing_k, opt_name in missing_combos
+                            if missing_k == k_val
+                        ]
+                        sub_features = labeled_features[:, ranked_mrmr[:k_val]]
+                        chunk_features[k_val] = sub_features
+                        tasks.extend(
+                            (m_name, p_val, k_val, opt_name, sub_features, y_clean, epoch, pop)
+                            for opt_name in missing_optimizers
+                        )
 
-                if not tasks:
-                    continue
+                    for rec in Parallel(
+                        n_jobs=n_workers,
+                        return_as='generator',
+                        batch_size=1,
+                        pre_dispatch=n_workers
+                    )(
+                        delayed(_eval_single_optimizer_combination)(*task) for task in tasks
+                    ):
+                        existing_records.append(rec)
+                        rec_key = (rec['Method'], int(rec['P']), int(rec['K']), rec['Optimizer'])
+                        completed_keys.add(rec_key)
+                        completed_expected_keys.add(rec_key)
+                        save_checkpoint(output_dir, ckpt_name, {'records': existing_records}, verbose=False)
+                        pct = (len(completed_expected_keys) / total_combinations) * 100.0
+                        print(f"  [{len(completed_expected_keys):4d}/{total_combinations}] ({pct:5.1f}%) "
+                              f"{rec['Method']:10s} | P={rec['P']:2d}, K={rec['K']:2d}, {rec['Optimizer']:3s} -> "
+                              f"OA: {rec['OA (%)']:5.2f}%, AA: {rec['AA (%)']:5.2f}%, Kappa: {rec['Kappa']:.4f} | "
+                              f"Sel: {rec['Selected Features Count']:2d}/{rec['K']:2d} | "
+                              f"{rec['Search Runtime (s)']:4.2f}s (Saved checkpoint)")
+                    del tasks, chunk_features
 
-                for rec in Parallel(n_jobs=n_workers, return_as='generator')(
-                    delayed(_eval_single_optimizer_combination)(*t) for t in tasks
-                ):
-                    existing_records.append(rec)
-                    completed_keys.add((rec['Method'], rec['P'], rec['K'], rec['Optimizer']))
-                    save_checkpoint(output_dir, ckpt_name, {'records': existing_records}, verbose=False)
-                    pct = (len(existing_records) / total_combinations) * 100.0
-                    print(f"  [{len(existing_records):4d}/{total_combinations}] ({pct:5.1f}%) "
-                          f"{rec['Method']:10s} | P={rec['P']:2d}, K={rec['K']:2d}, {rec['Optimizer']:3s} -> "
-                          f"OA: {rec['OA (%)']:5.2f}%, AA: {rec['AA (%)']:5.2f}%, Kappa: {rec['Kappa']:.4f} | "
-                          f"Sel: {rec['Selected Features Count']:2d}/{rec['K']:2d} | "
-                          f"{rec['Search Runtime (s)']:4.2f}s (Saved checkpoint)")
+                del labeled_features, ranked_mrmr
 
     save_checkpoint(output_dir, ckpt_name, {'records': existing_records}, verbose=True)
 
@@ -1247,46 +1353,58 @@ def run_spatial_patch_classifier_sweep(cube_pso, y, output_dir, prefix="IP", win
     """
     ckpt_name = "stage4_spatial_patch_sweep"
     cached = load_checkpoint(output_dir, ckpt_name)
-    if cached is not None and not force:
-        print(f"\n✅ [Cache] Loading existing Spatial Patch study results from checkpoints/{ckpt_name}.json (skipping recomputation)")
-        return pd.DataFrame(cached['records'])
 
     if window_sizes is None:
         window_sizes = [1, 3, 5, 7, 9, 13, 17, 21, 25, 29]
 
-    print("\n" + "=" * 65)
-    print("RUNNING SPATIAL PATCH SWEEP ACROSS CLASSIFIERS (W in [1..29])")
-    print("=" * 65)
-
     clfs = ['ExtraTrees', 'RF', 'SVM', 'KNN']
-    results_by_clf = {c: [] for c in clfs}
+    records_by_window = {}
+    if cached is not None and not force:
+        records_by_window = {
+            int(record['W_dim']): dict(record)
+            for record in cached.get('records', [])
+        }
+
+    missing_count = sum(
+        1
+        for w in window_sizes
+        for clf_name in clfs
+        if f"{clf_name} OA (%)" not in records_by_window.get(int(w), {})
+    )
+    if missing_count:
+        print("\n" + "=" * 65)
+        print("RUNNING SPATIAL PATCH SWEEP ACROSS CLASSIFIERS (W in [1..29])")
+        print(f"  Checkpointing: {missing_count} classifier/window results remaining")
+        print("=" * 65)
 
     for w in window_sizes:
+        row = records_by_window.setdefault(int(w), {
+            'Window Size': f"{w}x{w}",
+            'W_dim': int(w),
+            'Features': w * w * cube_pso.shape[2]
+        })
+        missing_clfs = [clf_name for clf_name in clfs if f"{clf_name} OA (%)" not in row]
+        if not missing_clfs:
+            continue
+
         print(f"  -> Testing Spatial Patch Window: {w}x{w}...")
         patches, patch_y = extract_spatial_patches(cube_pso, y, window_size=w)
 
-        # Subsample if necessary for rapid evaluation of SVM/KNN
         if patches.shape[0] > 3500:
             X_eval, _, y_eval, _ = train_test_split(patches, patch_y, train_size=3500, random_state=42, stratify=patch_y)
         else:
             X_eval, y_eval = patches, patch_y
 
-        for clf_name in clfs:
+        for clf_name in missing_clfs:
             df_kfold, _, _ = train_and_evaluate_classifier(X_eval, y_eval, classifier_name=clf_name, n_folds=5)
             mean_oa = df_kfold['OA (%)'].mean()
-            results_by_clf[clf_name].append(mean_oa)
+            row[f"{clf_name} OA (%)"] = round(mean_oa, 2)
+            save_checkpoint(output_dir, ckpt_name, {
+                'records': [records_by_window[key] for key in sorted(records_by_window)]
+            }, verbose=False)
+            print(f"    [Cache] Saved W={w}, {clf_name} result")
 
-    # Build DataFrame
-    records = []
-    for i, w in enumerate(window_sizes):
-        row_dict = {
-            'Window Size': f"{w}x{w}",
-            'W_dim': w,
-            'Features': w * w * cube_pso.shape[2]
-        }
-        for clf_name in clfs:
-            row_dict[f"{clf_name} OA (%)"] = round(results_by_clf[clf_name][i], 2)
-        records.append(row_dict)
+    records = [records_by_window[int(w)] for w in window_sizes if int(w) in records_by_window]
 
     df_patch_clf = pd.DataFrame(records)
 
@@ -1385,17 +1503,37 @@ def run_patch_cartesian_study(regions, y, output_dir, prefix="IP", p_list=None, 
         k_list = [9, 15, 21]
 
     methods = ['Seg-PCA', 'Global-PCA', 'Seg-FA', 'Global-FA']
-    total_combinations = len(methods) * len(p_list) * len(k_list) * len(optimizers) * len(patch_list)
+    if isinstance(regions, list):
+        region_band_counts = [reg.shape[2] for reg in regions]
+    else:
+        region_band_counts = [regions.shape[2]]
+    total_bands = sum(region_band_counts)
+    expected_keys = set()
+    for p_val in p_list:
+        p_val_int = int(p_val)
+        segmented_components = sum(min(p_val_int, bands) for bands in region_band_counts)
+        global_components = min(p_val_int * len(region_band_counts), total_bands)
+        for method in methods:
+            available_components = segmented_components if method.startswith('Seg-') else global_components
+            expected_keys.update(
+                (method, p_val_int, int(k_val), optimizer, int(window))
+                for k_val in k_list
+                if int(k_val) <= available_components
+                for optimizer in optimizers
+                for window in patch_list
+            )
+    total_combinations = len(expected_keys)
 
     existing_records = []
     if cached is not None and not force:
         existing_records = cached.get('records', [])
 
     completed_keys = set((r['Method'], int(r['P']), int(r['K']), r['Optimizer'], int(r['Patch Window (W)'])) for r in existing_records)
+    completed_expected_keys = completed_keys.intersection(expected_keys)
     n_workers = os.cpu_count() if (n_jobs is None or n_jobs == -1) else n_jobs
 
-    if len(completed_keys) >= total_combinations:
-        print(f"\n✅ [Cache] Loading all {len(existing_records)} completed Stage 4 Patch results from checkpoints/{ckpt_name}.json (skipping recomputation)")
+    if completed_expected_keys == expected_keys:
+        print(f"\n✅ [Cache] Loading all {len(completed_expected_keys)} completed Stage 4 Patch results from checkpoints/{ckpt_name}.json (skipping recomputation)")
     else:
         print("\n" + "=" * 65)
         print("RUNNING STAGE 4: FULL EXTRACTION × mRMR × OPTIMIZER × SPATIAL PATCH STUDY")
@@ -1406,7 +1544,7 @@ def run_patch_cartesian_study(regions, y, output_dir, prefix="IP", p_list=None, 
         print(f"  Optimizers:               {optimizers}")
         print(f"  Parallelization:          {n_workers} CPU Workers (100% CPU Utilization, Loky)")
         print(f"  Checkpointing:            Granular save to checkpoints/{ckpt_name}.json after EVERY result")
-        print(f"  Total Combinations:       {total_combinations} (Already finished: {len(completed_keys)}, Remaining: {total_combinations - len(completed_keys)})")
+        print(f"  Total Feasible Combos:    {total_combinations} (Already finished: {len(completed_expected_keys)}, Remaining: {total_combinations - len(completed_expected_keys)})")
         print("=" * 65)
 
         if isinstance(regions, list):
@@ -1417,7 +1555,7 @@ def run_patch_cartesian_study(regions, y, output_dir, prefix="IP", p_list=None, 
             regions = [regions]
 
         for p_val in p_list:
-            p_combos = [(m, p_val, k, opt, w) for m in methods for k in k_list for opt in optimizers for w in patch_list]
+            p_combos = [key for key in expected_keys if key[1] == int(p_val)]
             if all(c in completed_keys for c in p_combos):
                 continue
 
@@ -1450,7 +1588,8 @@ def run_patch_cartesian_study(regions, y, output_dir, prefix="IP", p_list=None, 
                     sub_cube = cube[:, :, ranked_mrmr[:k_val]]
 
                     for opt_name in optimizers:
-                        missing_w = [w for w in patch_list if (m_name, p_val, k_val, opt_name, w) not in completed_keys]
+                        missing_w = [w for w in patch_list if (m_name, int(p_val), int(k_val), opt_name, int(w)) in expected_keys
+                                     and (m_name, int(p_val), int(k_val), opt_name, int(w)) not in completed_keys]
                         if not missing_w:
                             continue
 
@@ -1468,10 +1607,15 @@ def run_patch_cartesian_study(regions, y, output_dir, prefix="IP", p_list=None, 
                             delayed(_eval_single_patch_combination)(*t) for t in patch_tasks
                         ):
                             existing_records.append(rec)
-                            completed_keys.add((rec['Method'], rec['P'], rec['K'], rec['Optimizer'], rec['Patch Window (W)']))
+                            rec_key = (
+                                rec['Method'], int(rec['P']), int(rec['K']),
+                                rec['Optimizer'], int(rec['Patch Window (W)'])
+                            )
+                            completed_keys.add(rec_key)
+                            completed_expected_keys.add(rec_key)
                             save_checkpoint(output_dir, ckpt_name, {'records': existing_records}, verbose=False)
-                            pct = (len(existing_records) / total_combinations) * 100.0
-                            print(f"  [{len(existing_records):4d}/{total_combinations}] ({pct:5.1f}%) "
+                            pct = (len(completed_expected_keys) / total_combinations) * 100.0
+                            print(f"  [{len(completed_expected_keys):4d}/{total_combinations}] ({pct:5.1f}%) "
                                   f"{rec['Method']:10s} | P={rec['P']:2d}, K={rec['K']:2d}, {rec['Optimizer']:3s}, W={rec['Patch Window (W)']:2d} -> "
                                   f"OA: {rec['OA (%)']:5.2f}%, AA: {rec['AA (%)']:5.2f}%, Kappa: {rec['Kappa']:.4f} (Saved checkpoint)")
 
@@ -1796,13 +1940,6 @@ def run_classifier_benchmark(X_patches, y_labels, output_dir, prefix="IP", force
     """
     ckpt_name = "stage6_classifier_benchmark"
     cached = load_checkpoint(output_dir, ckpt_name)
-    if cached is not None and not force:
-        print(f"\n✅ [Cache] Loading existing Classifier Benchmark results from checkpoints/{ckpt_name}.json (skipping recomputation)")
-        return pd.DataFrame(cached['records'])
-
-    print("\n" + "=" * 65)
-    print("RUNNING CLASSIFIER BENCHMARK (Study 6 - K-Fold Model Comparison)")
-    print("=" * 65)
 
     if X_patches.shape[0] > 3500:
         X_bench, _, y_bench, _ = train_test_split(
@@ -1812,9 +1949,19 @@ def run_classifier_benchmark(X_patches, y_labels, output_dir, prefix="IP", force
         X_bench, y_bench = X_patches, y_labels
 
     clfs = ['ExtraTrees', 'RF', 'SVM', 'KNN']
-    clf_records = []
+    clf_records = cached.get('records', []) if cached is not None and not force else []
+    completed_classifiers = {record['Classifier'] for record in clf_records}
+    missing_classifiers = [clf_name for clf_name in clfs if clf_name not in completed_classifiers]
 
-    for clf_name in clfs:
+    if not missing_classifiers:
+        print(f"\n✅ [Cache] Loading all Classifier Benchmark results from checkpoints/{ckpt_name}.json")
+    else:
+        print("\n" + "=" * 65)
+        print("RUNNING CLASSIFIER BENCHMARK (Study 6 - K-Fold Model Comparison)")
+        print(f"  Checkpointing: {len(missing_classifiers)} classifiers remaining")
+        print("=" * 65)
+
+    for clf_name in missing_classifiers:
         print(f"  -> Benchmarking Classifier: {clf_name} (5-Fold CV)...")
         df_clf, _, _ = train_and_evaluate_classifier(X_bench, y_bench, classifier_name=clf_name, n_folds=5)
         clf_records.append({
@@ -1828,6 +1975,7 @@ def run_classifier_benchmark(X_patches, y_labels, output_dir, prefix="IP", force
             'Avg Train Time (s)': f"{df_clf['Train Time (s)'].mean():.4f}",
             'Avg Test Time (s)': f"{df_clf['Test Time (s)'].mean():.4f}"
         })
+        save_checkpoint(output_dir, ckpt_name, {'records': clf_records}, verbose=False)
 
     df_clf_bench = pd.DataFrame(clf_records)
 
@@ -1882,21 +2030,22 @@ def run_sample_efficiency_study(X_patches, y_labels, output_dir, prefix="IP", fo
     """
     ckpt_name = "stage7_sample_efficiency"
     cached = load_checkpoint(output_dir, ckpt_name)
-    if cached is not None and not force:
-        print(f"\n✅ [Cache] Loading existing Sample Efficiency results from checkpoints/{ckpt_name}.json (skipping recomputation)")
-        return pd.DataFrame(cached['records'])
-
-    print("\n" + "=" * 65)
-    print("RUNNING SAMPLE EFFICIENCY STUDY (Study 7 - Cross-Validation)")
-    print("=" * 65)
 
     ratios = [0.05, 0.10, 0.15, 0.20, 0.25, 0.50]
-    records = []
+    records = cached.get('records', []) if cached is not None and not force else []
+    completed_ratios = {int(record['Train Ratio (%)']) for record in records}
+    missing_ratios = [r for r in ratios if int(r * 100) not in completed_ratios]
 
-    scaler = StandardScaler()
-    X_scaled = scaler.fit_transform(X_patches)
+    if not missing_ratios:
+        print(f"\n✅ [Cache] Loading all Sample Efficiency results from checkpoints/{ckpt_name}.json")
+    else:
+        print("\n" + "=" * 65)
+        print("RUNNING SAMPLE EFFICIENCY STUDY (Study 7 - Cross-Validation)")
+        print(f"  Checkpointing: {len(missing_ratios)} training ratios remaining")
+        print("=" * 65)
 
-    for r in ratios:
+    X_scaled = StandardScaler().fit_transform(X_patches) if missing_ratios else None
+    for r in missing_ratios:
         print(f"  -> Testing Training Ratio: {int(r*100)}% per class...")
         sss = StratifiedShuffleSplit(n_splits=5, train_size=r, random_state=42)
         oa_list, aa_list, k_list, f1_list = [], [], [], []
@@ -1919,6 +2068,7 @@ def run_sample_efficiency_study(X_patches, y_labels, output_dir, prefix="IP", fo
             'Mean Kappa': round(np.mean(k_list), 4),
             'Mean F1 (%)': round(np.mean(f1_list), 2)
         })
+        save_checkpoint(output_dir, ckpt_name, {'records': records}, verbose=False)
 
     df_samp = pd.DataFrame(records)
 

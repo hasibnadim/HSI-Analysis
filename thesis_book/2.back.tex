@@ -5,7 +5,7 @@ This chapter establishes the theoretical foundations of hyperspectral imaging, e
 \section{Preliminaries of Hyperspectral Imaging}
 Hyperspectral Imaging (HSI) combines optical spectroscopy with two-dimensional spatial imaging, generating a three-dimensional data hypercube $\mathbf{X} \in \mathbb{R}^{H \times W \times B}$, where $H$ and $W$ denote spatial height and width, and $B$ represents the number of contiguous spectral channels \cite{landgrebe2005signal}. Each spatial pixel coordinate $(i, j)$ contains a continuous spectral reflectance vector $\mathbf{x}_{i, j} \in \mathbb{R}^B$ that serves as an optical ``fingerprint'' corresponding to the physical and chemical composition of the ground material.
 
-While the presence of hundreds of spectral channels enables discrimination of subtle land-cover categories, adjacent bands frequently exhibit correlation coefficients exceeding 0.95 due to sensor overlap and continuous atmospheric transmission windows. This high dimensionality causes the Hughes phenomenon \cite{hughes1968mean}: as dimensionality increases with fixed training samples $N$, the parameter space expands exponentially, causing supervised classifiers to severely overfit. Consequently, dimensionality reduction and feature selection are non-negotiable prerequisites in HSI processing.
+While hundreds of spectral channels can enable discrimination of subtle land-cover categories, neighboring bands are often correlated, with the amount of redundancy depending on the sensor and scene. With limited labeled samples, increasing dimensionality can also make reliable model estimation more difficult, a challenge associated with the Hughes phenomenon \cite{hughes1968mean}. Dimensionality reduction and feature selection are therefore useful strategies to evaluate, rather than guarantees of improved performance.
 
 \section{Dimensionality Reduction: Global vs. Segmented Approaches}
 Dimensionality reduction transforms the original high-dimensional space $\mathbb{R}^B$ into a lower-dimensional representation $\mathbb{R}^d$ ($d \ll B$). 
@@ -31,7 +31,7 @@ Segmented dimensionality reduction \cite{ahmed2021band} partitions the contiguou
 \begin{equation}
     \mathbf{Z}_m = \text{Extract}(\mathcal{R}_m, P), \quad m = 1, 2, \dots, M
 \end{equation}
-The extracted components are then concatenated along the spectral axis: $\mathbf{Z} = [\mathbf{Z}_1, \dots, \mathbf{Z}_M] \in \mathbb{R}^{H \times W \times (M \times P)}$. This localized strategy guarantees that significant spectral variations within each distinct spectral domain are faithfully preserved.
+The extracted components are concatenated along the spectral axis to form a cube with $M P$ channels. This localized strategy is intended to retain variation within each predefined spectral region; its benefits must be assessed empirically for each scene.
 
 \section{Feature Selection Paradigms}
 Feature selection isolates an optimal subset of features without altering their physical interpretation. Methodologies are categorized into filter, wrapper, and embedded strategies.
@@ -48,7 +48,7 @@ Given candidate feature set $\mathcal{F}$ and class labels $C$, mRMR maximizes t
 Features are greedily selected one by one, ensuring high discriminative power with minimal mutual redundancy.
 
 \subsection{Wrapper Methods and Metaheuristic Optimization}
-Wrapper techniques evaluate feature subsets using an actual learning model's cross-validation performance. Because evaluating all $2^K$ feature subsets is NP-hard, nature-inspired metaheuristics provide effective approximate global search:
+Wrapper techniques evaluate feature subsets using a learning model's validation performance. Evaluating all $2^K$ feature subsets is computationally expensive, so nature-inspired metaheuristics provide approximate search strategies:
 \begin{itemize}
     \item \textbf{Particle Swarm Optimization (PSO):} Inspired by the collective flocking of birds \cite{kennedy1995particle}. Particles update position $\mathbf{x}_i$ and velocity $\mathbf{v}_i$ guided by personal historical best $\mathbf{p}_i$ and global swarm best $\mathbf{g}^*$:
     \begin{align}
@@ -102,7 +102,7 @@ Pure Wrapper Metaheuristics (e.g., GA/PSO over all bands) & Massive search space
 \hline
 Pixel-wise Spectral Classification & Disregards spatial correlation; produces noisy, salt-and-pepper classification maps. & Lack of contextual spatial boundary and texture modeling. & 3D spatial-spectral neighborhood tensor patch extraction ($25 \times 25$) capturing local contextual semantics. \\
 \hline
-Deep Learning 3D/2D CNNs (e.g., HybridSN) \cite{roy2020hybridsn} & Heavy GPU requirements, slow training latencies, prone to overfitting with small labeled sample sizes, high carbon emissions. & Lack of lightweight, green computing solutions deployable on low-power edge remote sensing platforms. & Lightweight ExtraTrees ensemble achieving $>99.9\%$ OA with $<2$~s training latency and ultra-low carbon footprint. \\
+Deep Learning 3D/2D CNNs (e.g., HybridSN) \cite{roy2020hybridsn} & Computational and data requirements depend on implementation and hardware; reported values are not directly comparable across studies. & Need for transparent comparisons of accuracy, compute, and validation assumptions. & Evaluate lightweight classifiers and report their settings and estimated computing impact without claiming a matched deep-learning comparison. \\
 \hline
 \end{tabular}%
 }

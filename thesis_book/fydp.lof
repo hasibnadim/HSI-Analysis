@@ -1,23 +1,13 @@
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {3.1}{\ignorespaces End-to-end architectural workflow of the proposed spatial-spectral HSI classification pipeline.}}{13}{figure.3.1}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {4.1}{\ignorespaces Comparative evaluation of Feature Extraction paradigms (Global PCA, Segmented PCA, Global FA, Segmented FA) sweeping from 1 to 30 components.}}{21}{figure.4.1}%
-\contentsline {figure}{\numberline {4.2}{\ignorespaces Dimensionality sweep of all 4 Feature Extraction methods evaluated across ExtraTrees, Random Forest, SVM, and KNN.}}{21}{figure.4.2}%
-\contentsline {figure}{\numberline {4.3}{\ignorespaces 2D accuracy landscape: Segmented PCA components (P) $\times $ mRMR features (K) via 5-Fold CV.}}{23}{figure.4.3}%
-\contentsline {figure}{\numberline {4.4}{\ignorespaces 2D accuracy landscape: Global PCA components (P) $\times $ mRMR features (K) via 5-Fold CV.}}{24}{figure.4.4}%
-\contentsline {figure}{\numberline {4.5}{\ignorespaces mRMR feature selection sensitivity (all 4 extraction methods) at P=10, sweeping K from 1 to 29.}}{24}{figure.4.5}%
-\contentsline {figure}{\numberline {4.6}{\ignorespaces mRMR sensitivity across 4 diverse machine learning classifiers at P=10 (Segmented PCA).}}{25}{figure.4.6}%
-\contentsline {figure}{\numberline {4.7}{\ignorespaces Convergence fitness trajectory comparing PSO with GA, GWO, and MFO over 25 full optimization epochs.}}{26}{figure.4.7}%
-\contentsline {figure}{\numberline {4.8}{\ignorespaces Stage 3 Best-Wins Landscape: Highest Overall Accuracy achieved across all metaheuristic optimizers per (P, K) cell for Segmented PCA.}}{26}{figure.4.8}%
-\contentsline {figure}{\numberline {4.9}{\ignorespaces Distribution of winning cells across the Cartesian grid for PSO, GA, GWO, and MFO optimizers.}}{27}{figure.4.9}%
-\contentsline {figure}{\numberline {4.10}{\ignorespaces Spatial patch window size sensitivity ($W \in [1, 29]$) evaluated across ExtraTrees, Random Forest, SVM, and KNN.}}{29}{figure.4.10}%
-\contentsline {figure}{\numberline {4.11}{\ignorespaces Stage 4 Best-Wins Accuracy Landscape with optimal spatial window ($25\times 25$).}}{29}{figure.4.11}%
-\contentsline {figure}{\numberline {4.12}{\ignorespaces Spatial window scaling comparison ($W \in [1, 29]$) across all 4 feature extraction methods.}}{30}{figure.4.12}%
-\contentsline {figure}{\numberline {4.13}{\ignorespaces Classification performance retention under restricted training sample proportions (5\% to 50\%).}}{30}{figure.4.13}%
-\contentsline {figure}{\numberline {4.14}{\ignorespaces Per-class precision, recall, and F1-score across all 16 Indian Pines land-cover classes.}}{32}{figure.4.14}%
-\contentsline {figure}{\numberline {4.15}{\ignorespaces Normalized confusion matrix for the proposed pipeline (5-Fold CV).}}{32}{figure.4.15}%
-\contentsline {figure}{\numberline {4.16}{\ignorespaces Thematic classification map: (Left) Ground truth; (Right) Predicted map via 50/50 pixel-level stratified split.}}{33}{figure.4.16}%
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Generated feature-extraction comparison plots: Indian Pines (left), Pavia University (center), and Salinas (right).}}{13}{figure.4.1}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Generated optimizer win-count plots for Indian Pines, Pavia University, and Salinas.}}{14}{figure.4.2}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces Generated spatial-window sweeps across the four classifiers for the three datasets.}}{14}{figure.4.3}%
+\contentsline {figure}{\numberline {4.4}{\ignorespaces Generated sample-efficiency curves for Indian Pines, Pavia University, and Salinas.}}{15}{figure.4.4}%
+\contentsline {figure}{\numberline {4.5}{\ignorespaces Generated ground-truth/prediction maps for Indian Pines, Pavia University, and Salinas.}}{15}{figure.4.5}%
+\contentsline {figure}{\numberline {4.6}{\ignorespaces Generated confusion matrices for Indian Pines, Pavia University, and Salinas.}}{15}{figure.4.6}%
+\addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }

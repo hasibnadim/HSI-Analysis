@@ -1,111 +1,37 @@
-\chapter{Standards and Design Constraints}
+\chapter{Standards, Constraints, and Reproducibility}
 
-This chapter reviews compliance with international engineering standards, assesses practical design constraints across economic, environmental, ethical, and societal domains, and evaluates the project's cost-benefit feasibility and contribution to lifelong learning.
+This chapter records the practical constraints relevant to the research and separates measured outputs from assumptions. It does not claim certification against standards that were not independently audited.
 
-\section{Compliance with Engineering Standards}
-To guarantee software maintainability, reproducibility, and cross-platform compatibility, the system adheres to established international standards.
+\section{Software and Data Practices}
+The project uses Python scientific-computing libraries and JSON checkpoints for experiment outputs. A reproducible release should archive the exact source revision, dependency versions, dataset provenance, random seeds, and generated checkpoint files. The versions stated in earlier draft material were not independently tied to an environment lockfile, so exact versions should be recorded from the environment used for the final rerun or cited as unverified.
 
-\subsection{Software and Coding Standards}
+The three benchmark datasets are established research scenes. The thesis uses them for academic classification experiments and does not include personal data. Dataset names, sensor, dimensions, and class counts are reported from the project data loader and benchmark references.
+
+\section{Hardware and Computational Constraints}
+The intended machine has an 8-core CPU and 16 GB of RAM. This describes the available workstation class, not a measured upper bound for memory or runtime on every machine. Large scene transformations and patch construction can still require substantial time and memory. Reported run times are stage-specific and should not be presented as complete pipeline wall-clock times unless the measurement includes preprocessing and all evaluation stages.
+
+\section{Environmental Impact}
+The carbon tables use a simplified electricity-based estimate:
+\[
+E_{\mathrm{kWh}} = P_{\mathrm{W}} \times t_{\mathrm{hours}} / 1000,
+\qquad
+C_{\mathrm{kgCO_2}} = E_{\mathrm{kWh}} \times g,
+\]
+where $P$ is the assumed average power, $t$ is runtime, and $g$ is the grid emissions factor used in the generated table. The reported values assume 95 W and 0.67 kg CO$_2$/kWh. They are not direct power measurements and exclude unreported system overhead. The comparison with deep-learning baselines should be described as a modeled scenario, not a controlled benchmark.
+
+\section{Methodological Constraints}
 \begin{itemize}
-    \item \textbf{PEP 8 (Style Guide for Python Code):} All source code modules (\texttt{data\_loader.py}, \texttt{pipeline.py}, \texttt{experiments.py}) adhere to PEP 8 standards, including 4-space indentation, descriptive snake\_case variable and function naming, and explicit type hinting.
-    \item \textbf{IEEE 829 (Standard for Software Test Documentation):} Test cases and validation splits were systematically designed using 5-Fold Stratified Cross-Validation and deterministic pseudo-random seeds (\texttt{RANDOM\_STATE = 42}), ensuring that any third-party researcher can duplicate exact results.
-    \item \textbf{Semantic Versioning (SemVer 2.0.0):} Software dependencies (e.g., NumPy 1.26.0, Scikit-Learn 1.4.0, Mealpy 3.0.1) are locked via formal requirement specifications, eliminating API deprecation incompatibilities.
-    \item \textbf{ISO/IEC 25010 (Software Quality Model):} Evaluated across performance efficiency, reliability (handling missing/zero labels), and maintainability (modular decoupled stages).
+    \item Random pixel-level folds can place nearby samples, including overlapping patches, in both training and test partitions.
+    \item Label-informed mRMR ranking and metaheuristic selection are performed before the reported classifier folds in some studies.
+    \item Feature extraction may be performed on the full scene, and different experiment stages use different sample caps and configurations.
+    \item Consequently, reported scores may be optimistic and should not be interpreted as spatially independent generalization.
+    \item Results are from separate scenes; no cross-scene training or test experiment is claimed.
 \end{itemize}
 
-\subsection{Hardware and Interface Standards}
-The computational pipeline is designed to execute on generic x86-64 hardware architectures without proprietary GPU accelerator hardware dependencies:
-\begin{itemize}
-    \item \textbf{Processor Standards:} Compatible with standard Intel/AMD x86-64 processors supporting AVX2 instruction sets.
-    \item \textbf{Memory Specifications:} Peak memory ceiling constrained to $\le 8$~GB DDR4/DDR5 RAM, enabling execution on commodity laptops and embedded microcomputers.
-    \item \textbf{Storage Interfaces:} Standard POSIX-compliant file system read/write calls for MAT/HDF5/CSV data formats.
-\end{itemize}
+Spatially disjoint evaluation and fold-local feature selection are appropriate next steps for stronger performance claims \cite{nalepa2019validating}. This thesis reports the completed existing results as exploratory evidence and does not claim that those corrective experiments were performed.
 
-\subsection{Data and Communication Standards}
-\begin{itemize}
-    \item \textbf{OGC (Open Geospatial Consortium) GeoTIFF / HSI Standards:} The data loader handles multi-band raster data conforming to OGC standards.
-    \item \textbf{JSON / Checkpoint Standards:} Per-result experiment checkpoints are serialized using standard RFC 8259 JSON format, enabling interruption resilience and cross-language parsing.
-\end{itemize}
+\section{Ethics, Sustainability, and Limitations}
+The experiments use public benchmark scenes and report aggregate classification outputs. The work should avoid claims about operational agricultural or urban decisions without external validation. Sustainability statements are limited to the electricity-based estimates described above; they do not establish lifecycle environmental impact or deployment readiness.
 
-\section{Constraints and Limitations}
-
-\subsection{Economic Constraints}
-Developing machine learning solutions often entails high financial expenses related to cloud GPU instances, proprietary software licenses, and specialized sensor equipment. This project explicitly addresses economic constraints by:
-\begin{enumerate}
-    \item Relying entirely on open-source scientific software (Python, Scikit-Learn, Mealpy, Matplotlib) and free \LaTeX{} typesetting environments.
-    \item Eliminating costly cloud GPU requirements; all stages run on standard multi-core CPUs.
-    \item Utilizing publicly available NASA/AVIRIS benchmark datasets, eliminating the need for expensive aircraft charter flights during research development.
-\end{enumerate}
-
-\subsection{Environmental Constraints and Green Computing Model}
-Modern deep learning models demand immense electrical energy, exacerbating global carbon footprints. To quantify environmental impact, an electricity-based carbon emission model is applied:
-\begin{equation}
-    E = P_{\text{avg}} \times t \times 10^{-3} \quad (\text{kWh})
-\end{equation}
-\begin{equation}
-    \text{Carbon Footprint} = E \times \text{GEF} \quad (\text{kg CO}_2)
-\end{equation}
-where $P_{\text{avg}} = 65$~W is the average CPU package power draw, $t$ is training time in hours, and $\text{GEF} \approx 0.67$~kg CO$_2$/kWh represents the Bangladesh national grid emission factor. 
-
-For the complete 5-fold cross-validation of the proposed pipeline ($t \approx 0.007$~hours), total energy consumption is approximately $0.00045$~kWh, emitting just \textbf{0.0003~kg CO$_2$}. Even including exhaustive Cartesian sweeps (5 hours total CPU time), total emissions remain under \textbf{0.22~kg CO$_2$}, compared to $>5.5$~kg CO$_2$ for training multi-layer 3D-CNNs and vision transformers on high-end GPUs. This affirms the green computing credentials of the proposed architecture.
-
-\subsection{Ethical Constraints}
-Because remote sensing imagery can theoretically capture private geographic or industrial installations, strict ethical principles were maintained:
-\begin{itemize}
-    \item All hyperspectral scenes used in this study are publicly anonymized academic benchmarks.
-    \item The algorithms are intended for peaceful, environmental, and humanitarian applications (crop yield monitoring, disaster recovery, forest preservation).
-    \item Plagiarism and academic integrity were rigorously upheld, with all external libraries, mathematical formulations, and datasets duly cited.
-\end{itemize}
-
-\subsection{Health and Safety Constraints}
-From an ergonomics perspective, extended computing hours introduce risks of eye strain and repetitive strain injuries (RSI). All batch jobs, Cartesian sweeps, and benchmarking were automated with persistent background task managers and logging, allowing developers to execute experiments asynchronously without prolonged screen exposure.
-
-\subsection{Social and Societal Impact}
-Hyperspectral classification directly impacts critical societal challenges:
-\begin{itemize}
-    \item \textbf{Precision Agriculture:} Enables automated crop health monitoring, selective pesticide spraying, and early disease detection, reducing food waste and farming expenses.
-    \item \textbf{Climate and Forestry Resilience:} Provides automated mapping of forest species and detection of illegal deforestation or soil degradation.
-\end{itemize}
-
-\subsection{Sustainability}
-The developed pipeline is intrinsically sustainable:
-\begin{itemize}
-    \item It features high code modularity, allowing future researchers to swap individual components (e.g., replacing PSO with another metaheuristic or testing new classifiers) without refactoring the pipeline.
-    \item By requiring minimal computing power, it can be deployed on battery-powered edge devices mounted on agricultural drones or field monitoring robots.
-\end{itemize}
-
-\section{Lifelong Learning and Personal Development}
-Completing this thesis provided immense professional and personal growth:
-\begin{itemize}
-    \item \textbf{Theoretical Mastery:} In-depth mastery of statistical pattern recognition, information theory (Mutual Information, entropy), matrix decompositions (eigenvalues, PCA, factor loadings), and metaheuristic optimization.
-    \item \textbf{Software Engineering Rigor:} Designing high-throughput, fault-tolerant Python architectures using multi-core parallel processing, checkpointing, and clean object-oriented design.
-    \item \textbf{Scientific Writing and Academic Communication:} Structuring scholarly manuscripts, creating publication-grade \LaTeX{} tables and visualizations, and formulating research questions.
-\end{itemize}
-
-\section{Cost-Benefit Analysis}
-Table~\ref{tab:cost_benefit} presents an economic cost-benefit feasibility analysis of the developed system.
-
-\begin{table}[htbp]
-\centering
-\caption{Economic Cost-Benefit Analysis of the Proposed Framework}
-\label{tab:cost_benefit}
-\begin{tabular}{|p{4.5cm}|p{4.5cm}|p{5.5cm}|}
-\hline
-\textbf{Cost Component} & \textbf{Estimated Financial Cost} & \textbf{Derived Practical and Academic Benefit} \\
-\hline
-Software Licenses & BDT 0.00 (Open Source) & Zero recurring licensing fees; total freedom to modify and redistribute. \\
-\hline
-Hardware Infrastructure & BDT 0.00 (Standard PC) & Eliminates BDT 150,000+ specialized GPU workstation investment. \\
-\hline
-Energy / Electricity & $\sim$BDT 15.00 & Ultra-low computational energy consumption; environmentally friendly. \\
-\hline
-Development Effort & Academic Research Time & Reusable, modular codebase for future publications and degree defense. \\
-\hline
-Societal Utility & High (Precision Agriculture) & Potential to save farmers significant agricultural input costs. \\
-\hline
-\end{tabular}
-\end{table}
-
-\section{Summary}
-This chapter examined the engineering standards governing the system's software and data workflows. Analysis of practical constraints demonstrated that the proposed method is economically accessible, ethically responsible, socially beneficial, and environmentally sustainable. The final chapter summarizes the thesis contributions and outlines future research horizons.
-
+\section{Chapter Summary}
+The pipeline is designed to run on ordinary CPU hardware, but the available output does not establish a peak-memory bound or a direct energy measurement. Reproducibility requires environment and data provenance records, and the present random-pixel evaluation limits the strength of the accuracy claims.
